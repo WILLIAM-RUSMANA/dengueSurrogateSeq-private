@@ -1,0 +1,40 @@
+pmid,doi,year,journal,title,n_accessions,vaccine_term_hits,distance_term_hits,screen_score,grep_terms_found,fulltext
+41579705,10.1016/j.biopha.2026.119037,2026,Biomed Pharmacother,Preclinical evaluation of DENV1 mRNA vaccines in mice: Toward improved neutralizing antibody and T cell responses.,0,0,0,0,,NOT RETRIEVED
+41528889,10.1093/jtm/taaf127,2026,J Travel Med,"Comment on: Pettersson et al. Qdenga-induced dengue caused by minor DENV-2 subvariant(s) in the vaccine, with two amino acid substitutions in the E protein.",0,2,1,2,substitut,OK
+41441649,10.3390/vaccines13121182,2025,Vaccines (Basel),Optimizing Humoral Immunity for Durable and Broad Protection in Flavivirus Vaccines.,0,3,0,0,,OK
+40975348,10.1016/j.ijbiomac.2025.147688,2025,Int J Biol Macromol,A retrospective computational validation of a clinically evaluated recombinant envelope protein tetravalent dengue vaccine.,0,0,0,0,,NOT RETRIEVED
+40913469,10.1093/jtm/taaf091,2025,J Travel Med,"Qdenga-induced dengue caused by minor DENV-2 subvariant(s) in the vaccine, with two amino acid substitutions in the E protein.",1,1,1,1,PDK-53|substitut,OK
+40862147,10.3389/fmicb.2025.1607085,2025,Front Microbiol,The pre- and post-COVID-19 pandemic dengue fever patterns in southeastern coastal China in 2019 and 2024: molecular evolution and strain replacement.,4,7,4,28,substitut,OK
+40432141,10.3390/vaccines13050532,2025,Vaccines (Basel),Development of New Live-Attenuated Vaccine Candidates Lacking Antibody-Dependent Enhancement (ADE) Against Dengue.,0,6,2,12,16007|PDK-53|16562|1036|16681|substitut,OK
+40266131,10.3390/vaccines13030264,2025,Vaccines (Basel),"The Genetic Evolution of DENV2 in the French Territories of the Americas: A Retrospective Study from the 2000s to the 2024 Epidemic, Including a Comparison of Amino Acid Changes with Vaccine Strains.",26,7,5,35,16681|substitut,OK
+39700304,10.1371/journal.pntd.0012697,2024,PLoS Negl Trop Dis,Genetic diversity of dengue virus circulating in the Philippines (2014-2019) and comparison with dengue vaccine strains.,12,7,4,28,16007|PDK-13|PDK-53|16562|1036|16681|substitut,OK
+34489965,10.3389/fimmu.2021.715136,2021,Front Immunol,Comparison of Neutralizing Dengue Virus B Cell Epitopes and Protective T Cell Epitopes With Those in Three Main Dengue Virus Vaccines.,4,3,0,0,PDK-53|1036|16681,OK
+37933502,10.1080/22221751.2023.2281352,2023,Emerg Microbes Infect,Whole genome sequencing of outbreak strains from 2017 to 2018 reveals an endemic clade of dengue 1 virus in Cameroon.,3,6,2,12,substitut,OK
+42135747,10.1186/s12985-026-03194-2,2026,Virol J,Dengue virus genetic diversity and lineage dynamics in Thailand: implications for surveillance and vaccine implementation.,35,7,6,42,PDK-53|16681|substitut|unavailable,OK
+37896941,10.3390/vaccines11101537,2023,Vaccines (Basel),Molecular Evolution of Dengue Virus 3 in Senegal between 2009 and 2022: Dispersal Patterns and Implications for Prevention and Therapeutic Countermeasures.,3,4,4,16,substitut,OK
+37532611,10.1016/j.vaccine.2023.07.045,2023,Vaccine,"A Phase 1, double-blind, randomized, placebo-controlled study to evaluate the safety and immunogenicity of a tetravalent live attenuated dengue vaccine in adults.",0,0,0,0,,NOT RETRIEVED
+37011104,10.1371/journal.ppat.1010862,2023,PLoS Pathog,Evolutionary dynamics of dengue virus in India.,7,5,4,20,substitut,OK
+35608626,10.3201/eid2806.212491,2022,Emerg Infect Dis,"Retrospective Genomic Characterization of a 2017 Dengue Virus Outbreak, Burkina Faso.",3,6,5,30,substitut|could not obtain,OK
+34960621,10.3390/v13122352,2021,Viruses,West Nile Virus Vaccination Protects against Usutu Virus Disease in Mice.,4,1,0,0,PDK-53,OK
+42450282,10.3390/ijms27136014,2026,Int J Mol Sci,Epidemiological and Evolutionary Dynamics of Dengue Virus in Saudi Arabia: Insights from Three Decades of Molecular and Serological Surveillance.,12,6,6,36,substitut,OK
+41762122,10.1093/gbe/evag045,2026,Genome Biol Evol,"Genomic Characterization of Dengue Virus in the Ningxia Hui Autonomous Region, China (2019 and 2023).",6,6,4,24,substitut,OK
+41449326,10.1186/s12866-025-04584-2,2025,BMC Microbiol,Molecular epidemiology and evolutionary trends of dengue virus serotype-2 strains in Sri Lanka.,1,2,2,4,substitut,OK
+40678233,10.21203/rs.3.rs-6726277/v1,2025,Res Sq,Molecular Epidemiology and evolutionary characteristics of dengue virus serotype-2 strains in Sri Lanka.,6,2,1,2,substitut,OK
+40661290,10.1101/2025.05.20.25328031,2025,medRxiv,Molecular Epidemiology and evolutionary characteristics of dengue virus serotype-2 strains in Sri Lanka.,6,2,1,2,substitut,OK
+38416210,10.1007/s00253-024-13064-y,2024,Appl Microbiol Biotechnol,Low-temperature culture enhances production of flavivirus virus-like particles in mammalian cells.,0,0,0,0,unavailable,OK
+38185822,10.1017/S0950268823001991,2024,Epidemiol Infect,Intra-serotypic antigenic diversity of dengue virus serotype 3 in Thailand during 2004-2015.,0,1,0,0,16007|16562|1036|16681|substitut,OK
+37831184,10.1007/s00253-023-12817-5,2023,Appl Microbiol Biotechnol,Development of flavivirus subviral particles with low cross-reactivity by mutations of a distinct antigenic domain.,14,0,1,0,substitut,OK
+37272880,10.1080/07391102.2023.2218924,2024,J Biomol Struct Dyn,Characterization of host receptor interaction with envelop protein of Kyasanur forest disease virus and predicting suitable epitopes for vaccine candidate.,0,0,0,0,,NOT RETRIEVED
+36962260,10.1371/journal.pgph.0000122,2022,PLOS Glob Public Health,"March 2019 dengue fever outbreak at the Kenyan south coast involving dengue virus serotype 3, genotypes III and V.",7,2,4,8,surrogate|substitut|unavailable,OK
+35458433,10.3390/v14040703,2022,Viruses,Global Evolutionary History and Dynamics of Dengue Viruses Inferred from Whole Genome Sequences.,0,0,3,0,substitut,OK
+34549976,10.1128/JVI.00956-21,2021,J Virol,Dengue Virus Serotype 1 Conformational Dynamics Confers Virus Strain-Dependent Patterns of Neutralization by Polyclonal Sera.,0,0,0,0,,NOT RETRIEVED
+33568111,10.1186/s12879-021-05823-3,2021,BMC Infect Dis,"Molecular characterization of the viral structural protein genes in the first outbreak of dengue virus type 2 in Hunan Province, inland China in 2018.",18,0,1,0,substitut,OK
+33495898,10.1007/s00705-020-04942-7,2021,Arch Virol,"Molecular characterization of structural protein genes of dengue virus serotype 1 epidemic in Yunnan, Southwest China, in 2018.",59,0,2,0,substitut,OK
+38807894,10.1016/j.heliyon.2024.e31546,2024,Heliyon,"Distinct serum exosomal miRNA profiles detected in acute and asymptomatic dengue infections: A community-based study in Baiyun District, Guangzhou.",0,0,0,0,,OK
+37006270,10.3389/fimmu.2023.1071041,2023,Front Immunol,Diagnostic and vaccine potential of Zika virus envelope protein (E) derivates produced in bacterial and insect cells.,0,0,1,0,,OK
+34793238,10.1126/science.abk0058,2021,Science,Antigenic evolution of dengue viruses over 20 years.,14,0,0,0,,OK
+34144470,10.1016/j.bios.2021.113419,2021,Biosens Bioelectron,Rational selection of hidden epitopes for a molecularly imprinted electrochemical sensor in the recognition of heat-denatured dengue NS1 protein.,0,0,0,0,,NOT RETRIEVED
+33255202,10.3390/v12121346,2020,Viruses,Structural Basis of Zika Virus Specific Neutralization in Subsequent Flavivirus Infections.,4,0,0,0,,OK
+37808848,10.1101/2023.09.13.557606,2023,bioRxiv,The effect of single mutations in Zika virus envelope on escape from broadly neutralizing antibodies.,0,0,1,0,16681|substitut,OK
+35481749,10.1128/mbio.00386-22,2022,mBio,Generation of Mature DENVs via Genetic Modification and Directed Evolution.,1,1,1,1,substitut,OK
+34610295,10.1016/j.chom.2021.09.006,2021,Cell Host Microbe,"Implications of a highly divergent dengue virus strain for cross-neutralization, protection, and vaccine immunity.",0,5,5,25,,OK

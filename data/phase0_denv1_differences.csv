@@ -1,0 +1,23 @@
+level,region_group,region,genome_pos_1based,local_pos,AF180817,AF180818,change
+nt,E,E,1323,389,T,C,T->C
+nt,E,E,1541,607,G,A,G->A
+nt,E,E,1543,609,A,G,A->G
+nt,E,E,1545,611,G,A,G->A
+nt,E,E,1567,633,A,G,A->G
+nt,E,E,1608,674,C,T,C->T
+nt,E,E,2363,1429,A,G,A->G
+nt,rest,rest:nonstructural protein 1,2695,276,T,C,T->C
+nt,rest,rest:nonstructural protein 1,2782,363,C,T,C->T
+nt,rest,rest:nonstructural protein 3,5063,544,G,A,G->A
+nt,rest,rest:nonstructural protein 3,6048,1529,A,T,A->T
+nt,rest,rest:nonstructural protein 4A,6806,430,A,G,A->G
+nt,rest,rest:nonstructural protein 4B,7330,504,A,G,A->G
+nt,rest,rest:nonstructural protein 5,9445,1872,C,T,C->T
+aa,E,E,1322,130,V,A,E-130 Val->Ala
+aa,E,E,1541,203,E,K,E-203 Glu->Lys
+aa,E,E,1544,204,R,K,E-204 Arg->Lys
+aa,E,E,1607,225,S,L,E-225 Ser->Leu
+aa,E,E,2363,477,M,V,E-477 Met->Val
+aa,rest,rest:nonstructural protein 3,5063,182,E,K,nonstructural protein 3-182 Glu->Lys
+aa,rest,rest:nonstructural protein 3,6047,510,Y,F,nonstructural protein 3-510 Tyr->Phe
+aa,rest,rest:nonstructural protein 4A,6806,144,M,V,nonstructural protein 4A-144 Met->Val
