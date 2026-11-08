@@ -1,0 +1,23 @@
+brief_engineered,brief_wild_type,carries_engineered_residue,circulating_compared,circulating_differing,construct,fraction_differing,matches_wild_type,observed_in_reference,position,reference,reference_role,serotype,source_quote
+,,,770,513,epitope 1F4 (PMID 41762122),0.6662,,N,E-52,AF180818,"TAK-003 DENV-1, as used by PMIDs 39700304 & 42135747",DENV-1,'the N52D mutation within the epitope altered the paratope interaction'
+,,,770,657,epitope 1F4 (HMAb) (PMID 37933502),0.8532,,T,E-155,AF180818,"TAK-003 DENV-1, as used by PMIDs 39700304 & 42135747",DENV-1,'mismatches in aa residues at positions E155 and E161 located in the epitope of the human anti-DENV-1 monoclonal antibody HMAb 1F4'
+,,,770,6,epitope 1F4 (HMAb) (PMID 37933502),0.0078,,T,E-161,AF180818,"TAK-003 DENV-1, as used by PMIDs 39700304 & 42135747",DENV-1,'mismatches in aa residues at positions E155 and E161 ... HMAb 1F4'
+,,,770,658,epitope vaccine-strain comparison (PMID 42135747),0.8545,,S,E-171,AF180818,"TAK-003 DENV-1, as used by PMIDs 39700304 & 42135747",DENV-1,"'amino acid differences in the envelope protein at positions 52, 155, and 171'"
+,,,618,344,epitope mAb-targeted epitope site (PMID 40266131),0.5566,,E,E-71,U87412,"TAK-003 DENV-2, as used by PMIDs 39700304 & 42135747",DENV-2,"'mismatches at mAb-targeted epitope sites (E71, E149, and E226)'"
+,,,618,345,epitope mAb-targeted epitope site (PMID 40266131),0.5583,,H,E-149,U87412,"TAK-003 DENV-2, as used by PMIDs 39700304 & 42135747",DENV-2,"'mismatches at mAb-targeted epitope sites (E71, E149, and E226)'"
+,,,618,331,epitope mAb-targeted epitope site (PMID 40266131),0.5356,,T,E-226,U87412,"TAK-003 DENV-2, as used by PMIDs 39700304 & 42135747",DENV-2,"'mismatches at mAb-targeted epitope sites (E71, E149, and E226)'"
+,,,618,283,epitope vaccine-strain comparison (PMID 42135747),0.4579,,N,E-83,U87412,"TAK-003 DENV-2, as used by PMIDs 39700304 & 42135747",DENV-2,"'amino acid substitutions in the envelope protein at positions 71, 83, 149, 226, and 362'"
+,,,618,1,epitope vaccine-strain comparison (PMID 42135747),0.0016,,D,E-362,U87412,"TAK-003 DENV-2, as used by PMIDs 39700304 & 42135747",DENV-2,"'... positions 71, 83, 149, 226, and 362'"
+L,H,False,,,D2/3,,True,H,E-345,KU725665,"TAK-003 DENV-3, as used by PMIDs 39700304 & 42135747",DENV-3,
+L,H,False,,,D2/3,,True,H,E-345,KX239896,CYD-TDV DENV-3,DENV-3,
+L,H,False,,,D2/3,,True,H,E-345,AF349753,"CYD-TDV DENV-3 (PaH881/88), as used by PMID 36962260",DENV-3,
+L,H,False,,,D2/3,,True,H,E-345,NC_001475,DENV-3 RefSeq (extraction anchor),DENV-3,
+V,A,False,,,D2/4,,True,A,E-364,U18429,"TAK-003 DENV-4, as used by PMIDs 39700304 & 42135747; 1637 bp partial record",DENV-4,
+V,A,True,,,D2/4,,False,V,E-364,KX239897,CYD-TDV DENV-4,DENV-4,
+V,A,True,,,D2/4,,False,V,E-364,AF326827,TV003/Butantan DENV-4,DENV-4,
+V,A,True,,,D2/4,,False,V,E-364,NC_002640,DENV-4 RefSeq (extraction anchor),DENV-4,
+L,M,False,,,D2/4,,True,M,E-447,U18429,"TAK-003 DENV-4, as used by PMIDs 39700304 & 42135747; 1637 bp partial record",DENV-4,
+L,M,False,,,D2/4,,True,M,E-447,KX239897,CYD-TDV DENV-4,DENV-4,
+L,M,False,,,D2/4,,True,M,E-447,AF326827,TV003/Butantan DENV-4,DENV-4,
+L,M,False,,,D2/4,,True,M,E-447,NC_002640,DENV-4 RefSeq (extraction anchor),DENV-4,
+,,,386,4,epitope 5H2 (PMID 42135747),0.0104,,T,E-163,U18429,"TAK-003 DENV-4, as used by PMIDs 39700304 & 42135747; 1637 bp partial record",DENV-4,'amino acid changes in the envelope protein at position 163 of 5H2'

@@ -1,2 +1,4 @@
 data/fulltext/
 data/ncbi_virus/*.fasta
+__pycache__/
+*.pyc

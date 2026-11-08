@@ -1,0 +1,89 @@
+LOCUS       PV663128                1485 bp    RNA     linear   VRL 30-MAY-2025
+DEFINITION  Dengue virus type 2 isolate ID0244 polyprotein, envelope protein E
+            region, (POLY) gene, partial cds.
+ACCESSION   PV663128
+VERSION     PV663128.1
+KEYWORDS    .
+SOURCE      dengue virus type 2
+  ORGANISM  dengue virus type 2
+            Viruses; Riboviria; Orthornavirae; Kitrinoviricota; Flasuviricetes;
+            Amarillovirales; Flaviviridae; Orthoflavivirus; Euflavivirus;
+            Orthoflavivirus denguei.
+REFERENCE   1  (bases 1 to 1485)
+  AUTHORS   Sittikul,P., Wirasit,I., Taoma,K., Rattanamahaphoom,J.,
+            Sriburin,P., Nuprasert,W., Limkittikul,K., Rotejanaprasert,C. and
+            Chatchen,S.
+  TITLE     Genetic diversity study of dengue virus serotype 1-4 in Bangkok,
+            Thailand, 2023-2024
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1485)
+  AUTHORS   Sittikul,P., Wirasit,I., Taoma,K., Rattanamahaphoom,J.,
+            Sriburin,P., Nuprasert,W., Limkittikul,K., Rotejanaprasert,C. and
+            Chatchen,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-MAY-2025) Department of Tropical Pediatrics, Faculty
+            of Tropical Medicine, Mahidol university, Ratchawithi Road,
+            Ratchathewi, Bangkok 10400, Thailand
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Snippy v. v4.6.0
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1485
+                     /organism="dengue virus type 2"
+                     /mol_type="genomic RNA"
+                     /serotype="V"
+                     /isolate="ID0244"
+                     /isolation_source="serum"
+                     /host="Homo sapiens"
+                     /db_xref="taxon:11060"
+                     /geo_loc_name="Thailand: Bangkok"
+                     /collection_date="18-Mar-2024"
+                     /note="genotype: 2"
+     gene            <1..>1485
+                     /gene="POLY"
+     CDS             <1..>1485
+                     /gene="POLY"
+                     /codon_start=1
+                     /product="polyprotein"
+                     /protein_id="XTX75079.1"
+                     /translation="MRCIGMSNRDFVEGVSGGSWVDIVLEHGSCVTTMAKNKPTLDFE
+                     LIKTEAKQPATLRKYCIEAKLTNTTTESRCPTQGEPSLNEEQDKRFVCKHSMVDRGWG
+                     NGCGLFGKGGIVTCAMFICKKNMEGKVVQPENLEYTIVITPHSGEEHAVGNDTGKHGK
+                     EIKITPQSSITEAELTGYGTVTMECSPRTGLDFNEMVLLQMENKAWLVHRQWFLDLPL
+                     PWLPGADTQGSNWIQKETLVTFKNPHAKKQDVVVLGSQEGAMHTALTGATEIQMSSGN
+                     LLFTGHLKCRLRMDKLQLKGMSYSMCTGKFKVVKEIAETQHGTIVIRVQYEGDGSPCK
+                     IPFEIMDLEKRHVLGRLITVNPIVTEKDSPVNIEAEPPFGDSYIIIGVEPGQLKLNWF
+                     KKGSSIGQMFETTMRGAKRMAILGDTAWDFGSLGGVFTSIGKALHQVFGAIYGAAFSG
+                     VSWTMKILIGVIITWIGMNSRSTSLSVTLVLVGIVTLYLGVMVQA"
+     mat_peptide     1..1485
+                     /gene="POLY"
+                     /product="envelope protein E"
+ORIGIN      
+        1 atgcgttgca taggaatgtc aaatagagac tttgtggaag gggtttcagg aggaagctgg
+       61 gttgacatag tcttagaaca tggaagctgt gtgacgacga tggcaaaaaa caaaccaaca
+      121 ttggattttg aactgataaa aacagaagcc aaacagcctg ccaccctaag gaagtactgt
+      181 atagaggcaa agctaaccaa cacaacaaca gaatctcgct gcccaacaca aggggaaccc
+      241 agcctaaatg aagagcagga caaaaggttc gtctgcaaac actccatggt agacagagga
+      301 tggggaaatg gatgtggact atttggaaag ggaggcattg tgacctgtgc tatgttcata
+      361 tgcaaaaaga acatggaagg aaaagttgtg caaccagaaa acttggaata caccattgtg
+      421 ataacacctc actcagggga agagcatgca gtcggaaatg acacaggaaa acatggcaag
+      481 gaaatcaaaa taacaccaca gagttccatc acagaagcag aattgacagg ttatggcact
+      541 gtcacaatgg agtgctctcc aagaacgggc ctcgacttca atgagatggt gttgctgcag
+      601 atggaaaata aagcttggct ggtgcacagg caatggttcc tagacctgcc gttaccatgg
+      661 ttgcccggag cggacacaca agggtcaaat tggatacaga aagagacatt ggtcactttc
+      721 aaaaatcccc atgcgaagaa acaggatgtt gttgttttag gatcccaaga aggggccatg
+      781 cacacagcac ttacaggggc cacagaaatc caaatgtcat caggaaactt actcttcaca
+      841 ggacatctca agtgcaggct gagaatggac aagctacagc tcaaaggaat gtcatactct
+      901 atgtgcacag gaaagtttaa agttgtgaag gaaatagcag aaacacaaca tggaacaata
+      961 gttatcagag tgcaatatga aggggacggc tctccatgca agatcccttt tgagataatg
+     1021 gatttggaaa aaagacatgt cttaggtcgc ctgattacag tcaacccaat tgtgacagaa
+     1081 aaagatagcc cagtcaacat agaagcagaa cctccatttg gagacagcta catcatcata
+     1141 ggagtagagc cgggacaact gaagctcaac tggtttaaga aaggaagttc tatcggccaa
+     1201 atgtttgaga caacaatgag gggggcgaag agaatggcca ttttaggtga cacagcctgg
+     1261 gattttggat ccttgggagg agtgtttaca tctataggaa aggctctcca ccaagtcttt
+     1321 ggagcaatct atggagctgc cttcagtggg gtttcatgga ctatgaaaat cctcatagga
+     1381 gtcattatca catggatagg aatgaattca cgcagcacct cactgtctgt gacactagta
+     1441 ttggtgggaa ttgtgacact gtatttggga gtcatggtgc aggcc
+//
+
