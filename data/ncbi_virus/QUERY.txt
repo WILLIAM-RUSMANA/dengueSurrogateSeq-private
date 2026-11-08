@@ -1,0 +1,21 @@
+NCBI Virus (vvsearch2) query parameters used by phase3_download.py
+======================================================================
+endpoint        : https://www.ncbi.nlm.nih.gov/genomes/VirusVariation/vvsearch2/
+sequence type   : Nucleotide
+length filter   : SLen_i [10000 TO 11000] (see module docstring: used instead of Completeness_s)
+countries       : Indonesia, Thailand, Vietnam, Viet Nam, Philippines, Malaysia
+collection years: 2015-2024 (CollectionYear_i range)
+taxids          : {'DENV1': 11053, 'DENV2': 11060, 'DENV3': 11069, 'DENV4': 11070}
+metadata fields : id, AccVer_s, Definition_s, TaxName_s, Serotype_s, Genotype_s, Note_s, Country_s, CountryFull_s, Region_s, CollectionDate_s, CollectionYear_i, Completeness_s, SLen_i, Host_s, Isolate_s, SourceDB_s
+
+Per-serotype full URLs:
+  DENV1: https://www.ncbi.nlm.nih.gov/genomes/VirusVariation/vvsearch2/?q=%2A%3A%2A&fq=%7B%21tag%3DSeqType_s%7DSeqType_s%3A%28%22Nucleotide%22%29&fq=VirusLineageId_ss%3A%2811053%29&fq=Country_s%3A%28%22Indonesia%22+%22Thailand%22+%22Vietnam%22+%22Viet+Nam%22+%22Philippines%22+%22Malaysia%22%29&fq=CollectionYear_i%3A%5B2015+TO+2024%5D&fq=SLen_i%3A%5B10000+TO+11000%5D
+  DENV2: https://www.ncbi.nlm.nih.gov/genomes/VirusVariation/vvsearch2/?q=%2A%3A%2A&fq=%7B%21tag%3DSeqType_s%7DSeqType_s%3A%28%22Nucleotide%22%29&fq=VirusLineageId_ss%3A%2811060%29&fq=Country_s%3A%28%22Indonesia%22+%22Thailand%22+%22Vietnam%22+%22Viet+Nam%22+%22Philippines%22+%22Malaysia%22%29&fq=CollectionYear_i%3A%5B2015+TO+2024%5D&fq=SLen_i%3A%5B10000+TO+11000%5D
+  DENV3: https://www.ncbi.nlm.nih.gov/genomes/VirusVariation/vvsearch2/?q=%2A%3A%2A&fq=%7B%21tag%3DSeqType_s%7DSeqType_s%3A%28%22Nucleotide%22%29&fq=VirusLineageId_ss%3A%2811069%29&fq=Country_s%3A%28%22Indonesia%22+%22Thailand%22+%22Vietnam%22+%22Viet+Nam%22+%22Philippines%22+%22Malaysia%22%29&fq=CollectionYear_i%3A%5B2015+TO+2024%5D&fq=SLen_i%3A%5B10000+TO+11000%5D
+  DENV4: https://www.ncbi.nlm.nih.gov/genomes/VirusVariation/vvsearch2/?q=%2A%3A%2A&fq=%7B%21tag%3DSeqType_s%7DSeqType_s%3A%28%22Nucleotide%22%29&fq=VirusLineageId_ss%3A%2811070%29&fq=Country_s%3A%28%22Indonesia%22+%22Thailand%22+%22Vietnam%22+%22Viet+Nam%22+%22Philippines%22+%22Malaysia%22%29&fq=CollectionYear_i%3A%5B2015+TO+2024%5D&fq=SLen_i%3A%5B10000+TO+11000%5D
+
+Record counts at download time:
+  DENV1: 793
+  DENV2: 682
+  DENV3: 290
+  DENV4: 403

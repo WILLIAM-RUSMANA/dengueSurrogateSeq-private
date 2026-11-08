@@ -1,0 +1,97 @@
+LOCUS       KX239894                1983 bp    RNA     linear   SYN 12-NOV-2016
+DEFINITION  Synthetic construct isolate CYD1 surface protein gene, partial cds.
+ACCESSION   KX239894
+VERSION     KX239894.1
+KEYWORDS    .
+SOURCE      synthetic construct
+  ORGANISM  synthetic construct
+            other sequences; artificial sequences.
+REFERENCE   1  (bases 1 to 1983)
+  AUTHORS   Mantel,N., Girerd,Y., Geny,C., Bernard,I., Pontvianne,J., Lang,J.
+            and Barban,V.
+  TITLE     Genetic stability of a dengue vaccine based on chimeric yellow
+            fever/dengue viruses
+  JOURNAL   Vaccine 29 (38), 6629-6635 (2011)
+   PUBMED   21745519
+REFERENCE   2  (bases 1 to 1983)
+  AUTHORS   Girerd-Chambaz,Y., Mantel,N., Guirakhoo,F., Barban,V., Guy,B. and
+            Lang,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-MAY-2016) R&NCS, Sanofi Pasteur, 1541, avenue Marcel
+            Merieux, Marcy L'Etoile 69280, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1983
+                     /organism="synthetic construct"
+                     /mol_type="other RNA"
+                     /isolate="CYD1"
+                     /isolation_source="DENV1 strain PUO-359"
+                     /db_xref="taxon:32630"
+                     /note="DENV1-specific sequence from the chimeric vaccine
+                     strain of Dengvaxia Dengue vaccine"
+     CDS             <1..>1983
+                     /codon_start=1
+                     /transl_table=11
+                     /product="surface protein"
+                     /protein_id="APB09654.1"
+                     /translation="FHLTTRGGEPHMIVTKQERGKSLLFKTSAGVNMCTLIAMDLGEL
+                     CEDTMTYKCPRITEAEPDDVDCWCNATDTWVTYGTCSQTGEHRRDKRSVALAPHVGLG
+                     LETRTETWMSSEGAWKQIQRVETWALRHPGFTVIALFLAHAIGTSITQKGIIFILLML
+                     VTPSMAMRCVGIGNRDFVEGLSGATWVDVVLEHGSCVTTMAKDKPTLDIELLKTEVTN
+                     PAVLRKLCIEAKISNTTTDSRCPTQGEATLVEEQDANFVCRRTFVDRGWGNGCGLFGK
+                     GSLITCAKFKCVTKLEGKIVQYENLKYSVIVTVHTGDQHQVGNESTEHGTTATITPQA
+                     PTSEIQLTDYGALTLDCSPRTGLDFNEMVLLTMKERSWLVHKQWFLDLPLPWTSGATT
+                     SQETWNRQDLLVTFKTAHAKKQEVVVLGSQEGAMHTALTGATEIQTSGTTTIFAGHLK
+                     CRLKMDKLTLKGMSYVMCTGSFKLEKEVAETQHGTVLVQVKYEGTDAPCKIPFSTQDE
+                     KGVTQNGRVITANPIVTDKEKPVNIEAEPPFGESYIVVGAGEKALKLSWFKKGSTIGK
+                     MFEATARGARRMAILGDTAWDFGSIGGVFTSVGKLVHQIFGTAYGVLFSGVSWTMKIG
+                     IGVLLTWLGLNSRSTSLSMTCIAVGLVTLYLGVMVGA"
+     mat_peptide     1..273
+                     /product="prM"
+     mat_peptide     274..498
+                     /product="M"
+     mat_peptide     499..1983
+                     /product="E"
+     misc_difference 1978..1980
+                     /note="directed mutagenesis for cloning; encodes Gly
+                     instead of Gln compared to amino acid from Yellow fever
+                     virus 17D"
+ORIGIN      
+        1 tttcatctga ccacacgagg gggagagccg catatgatag ttaccaagca ggaaagagga
+       61 aagtcacttt tgtttaagac ctcagctggt gtcaacatgt gcacccttat tgcgatggat
+      121 ttgggagagt tatgtgagga tacaatgact tacaaatgtc ctcgaatcac tgaggcggaa
+      181 ccagatgacg ttgattgttg gtgcaatgcc acagacacat gggtgaccta tggaacgtgt
+      241 tcccaaactg gcgagcaccg acgagacaaa cgttccgtcg cactggcccc acacgtggga
+      301 cttggtctag aaacaagaac cgaaacgtgg atgtcctctg aaggcgcttg gaaacaaata
+      361 caaagagtgg agacttgggc cctgagacac ccaggattca cagtgatagc cctttttcta
+      421 gcacatgcca taggaacatc catcacccag aaagggatta ttttcatttt gttgatgctg
+      481 gtaacaccat ccatggccat gcgatgtgtg ggaataggca acagggactt cgtggaagga
+      541 ctgtcaggag caacgtgggt agatgtggta ctggaacatg gaagttgcgt caccaccatg
+      601 gcaaaagata aaccaacatt ggacattgaa ctcttgaaga cggaagtcac aaaccctgcc
+      661 gtccttcgaa aactgtgcat cgaagctaaa atatcaaaca ccaccaccga ttcaagatgc
+      721 ccaacacaag gagaagccac actggtggaa gagcaagacg cgaattttgt gtgtcgacga
+      781 acgtttgtgg acagaggctg gggcaatggc tgtgggctct tcggaaaagg tagcctaata
+      841 acgtgtgcta agttcaagtg tgtgacaaaa ctggaaggaa agatagttca atatgaaaac
+      901 ttgaaatatt cagtaatagt caccgtccac actggagacc agcaccaggt gggaaatgaa
+      961 agcacagaac atgggacaac agcaactata acacctcaag ctcccacgtc ggaaatacag
+     1021 ctgaccgact acggagctct aacattggat tgctcaccta gaacaggact agacttcaat
+     1081 gaaatggtgt tgttgacaat gaaagaaaga tcatggctag tccacaaaca atggtttcta
+     1141 gacctaccac tgccttggac ctcgggagct acaacgtcac aagagacttg gaacagacaa
+     1201 gatttgctgg taacatttaa gacagctcat gcaaagaagc aggaagtagt cgtactagga
+     1261 tcacaagaag gagcaatgca cactgcgttg accggagcga cagaaatcca aacgtctgga
+     1321 acgacaacaa tttttgcagg acacttgaaa tgtagactaa aaatggacaa actgactcta
+     1381 aaagggatgt catatgtgat gtgcacaggc tcattcaagc tagagaaaga ggtggctgag
+     1441 acccagcatg gaaccgttct agtgcaggtt aaatacgaag gaacagatgc accatgcaag
+     1501 atcccttttt cgacccaaga tgaaaaagga gtaacccaga atgggagagt gataacagcc
+     1561 aaccctatag tcactgacaa ggaaaaacca gtcaacattg aggcagaacc accttttggt
+     1621 gagagttaca tcgtggtagg agcaggtgaa aaagctttga aactaagctg gttcaagaaa
+     1681 ggaagcacca tagggaaaat gtttgaggca actgcccgag gagcacgaag gatggccata
+     1741 ctgggagaca ccgcatggga ctttggttct ataggaggag tgttcacatc tgttggaaaa
+     1801 ctagtacacc agatttttgg aactgcatat ggagttttgt tcagcggtgt ttcctggacc
+     1861 atgaaaatag gaataggggt tctgctgaca tggctaggat taaactcaag gagcacgtcc
+     1921 ctttcgatga cgtgcattgc agttggcctg gtaacactgt acctaggagt catggttggc
+     1981 gcc
+//
+

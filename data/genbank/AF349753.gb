@@ -1,0 +1,96 @@
+LOCUS       AF349753                2150 bp    RNA     linear   VRL 14-JUL-2016
+DEFINITION  Dengue virus type 3 strain PaH881/88 polyprotein precursor, prM-E
+            genes, partial cds.
+ACCESSION   AF349753
+VERSION     AF349753.1
+KEYWORDS    .
+SOURCE      dengue virus type 3
+  ORGANISM  dengue virus type 3
+            Viruses; Riboviria; Orthornavirae; Kitrinoviricota; Flasuviricetes;
+            Amarillovirales; Flaviviridae; Orthoflavivirus; Euflavivirus;
+            Orthoflavivirus denguei.
+REFERENCE   1  (bases 1 to 2150)
+  AUTHORS   Guirakhoo,F., Arroyo,J., Pugachev,K.V., Miller,C., Zhang,Z.-X.,
+            Weltzin,R., Georgakopoulos,K., Catalan,J., Ocran,S., Soike,K.,
+            Ratterree,M. and Monath,T.P.
+  TITLE     Construction, safety and immunogenicity in non-human primates of a
+            chimeric yellow fever-dengue tetravalent vaccine
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 2150)
+  AUTHORS   Pugachev,K.V., Guirakhoo,F., Deubel,V. and Monath,T.P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-FEB-2001) Acambis Inc., 38 Sidney St., Cambridge, MA
+            02139, USA
+FEATURES             Location/Qualifiers
+     source          1..2150
+                     /organism="dengue virus type 3"
+                     /mol_type="genomic RNA"
+                     /strain="PaH881/88"
+                     /db_xref="taxon:11069"
+                     /map="prM-E genes"
+                     /geo_loc_name="Thailand"
+                     /note="single passage in mosquito AP61 cells and
+                     subsequent single passage in C6/36 cells prior to
+                     consensus sequencing"
+     CDS             <1..>2150
+                     /codon_start=1
+                     /product="polyprotein precursor"
+                     /protein_id="AAK18606.1"
+                     /translation="GFKKEISNMLSIINKRKKTSLCLMMMLPATLAFHLTSRDGEPRM
+                     IVGKNERGKSLLFKTASGINMCTLIAMDLGEMCDDTVTYKCPLIAEVEPEDIDCWCNL
+                     TSTWVTYGTCNQAGEHRRDKRSVALAPHVGMGLDTRTQTWMSAEGAWRQVEKVETWAL
+                     RHPGFTILALFLAHYIGTSLTQKVVIFILLMLVTPSMAMRCVGVGNRDFVEGLSGATW
+                     VDVVLEHGGCVTTMAKNKPTLDIELQKTEATQLATLRKLCIEGKITNITTDSRCPTQG
+                     EAILPEEQDQNYVCKHTYVDRGWGNGCGLFGKGSLVTCAKFQCLESIEGKVVQHENLK
+                     YTVIITVHTGNQHQVGNDTQGVTAEITPQASTVEAILPEYGTLGLECSPRTGLDFNEM
+                     ILLTMKNKAWMVHRQWFFDLPLPWTSGATTETPTWNRKELLVTFKNAHAKKQEVVVLG
+                     SQEGAMHTALTGATEIQNSGGTSIFAGHLKCRLKMDKLELKGMSYAMCLNTFVLKKEV
+                     SETQHGTILIKVEYKGEDAPCKIPFSTEDGQGKAHNGRLITANPVVTKKEEPVNIEAE
+                     PPFGESNIVIGIGDKALKINWYKKGSSIGKMFEATARGARRMAILGDTAWDFGSVGGV
+                     LNSLGKMVHQIFGSAYTALFSGVSWIMKIGIGVLLTWIGLNSKNTSMSFSCVAIGIIT
+                     LYLGAVVQADMGCVINWKGKELKCGSGIFVTNEV"
+     mat_peptide     97..594
+                     /product="prM"
+     mat_peptide     370..594
+                     /product="M"
+     mat_peptide     595..2073
+                     /product="E"
+ORIGIN      
+        1 ggcttcaaga aggagatttc aaacatgctg agcattatca acaaaaggaa aaagacatcg
+       61 ctctgtctca tgatgatgtt accagcaaca cttgctttcc acttgacttc acgcgatgga
+      121 gagccgcgca tgattgtggg gaagaatgaa agagggaaat ccctactttt taagacagct
+      181 tctggaatca acatgtgcac actcatagcc atggacttgg gagagatgtg tgatgacacg
+      241 gtcacttaca aatgccccct cattgccgaa gtggaacctg aagacattga ctgctggtgc
+      301 aaccttacat cgacatgggt gacttatgga acgtgcaatc aagctgggga gcatagacgc
+      361 gacaagagat cagtggcgtt agctccccat gtcggcatgg gactggacac acgcacccaa
+      421 acctggatgt cggctgaagg agcttggaga caagtcgaga aggtagagac atgggctctt
+      481 aggcacccag ggttcaccat actagctcta tttcttgctc attacatagg cacttccctg
+      541 acccagaaag tggttatttt tatactacta atgctggtca ctccatccat ggcaatgaga
+      601 tgcgtgggag taggaaacag agattttgtg gaaggtctgt cgggagctac gtgggttgat
+      661 gtggtgctcg agcacggtgg gtgtgtgacc accatggcta agaacaagcc tacgctggac
+      721 atagagcttc agaagaccga ggccacccaa ctggcgaccc taaggaagtt atgcattgag
+      781 ggaaaaatta ccaacataac aactgactca aggtgtccta cccaggggga agcgatttta
+      841 cctgaggagc aggaccagaa ctacgtatgt aagcacacat atgtggatag aggctgggga
+      901 aacggttgtg gtttgtttgg aaaaggaagc ttggtgacat gcgcgaaatt tcaatgtcta
+      961 gaatcaatag agggaaaagt ggtgcaacat gagaacctca aatacactgt catcattaca
+     1021 gtgcacacag gaaaccaaca ccaggtggga aatgacacgc agggagtcac ggctgagata
+     1081 acaccccagg catcaaccgt tgaagccatc ttgcctgaat atggaaccct tgggctagaa
+     1141 tgctcaccac ggacaggttt ggatttcaat gaaatgattt tattgacaat gaaaaacaaa
+     1201 gcatggatgg tacataggca atggttcttt gacctacccc taccatggac atcaggagct
+     1261 acaacagaga caccaacttg gaacaggaaa gagcttcttg tgacattcaa aaatgcacat
+     1321 gcaaaaaagc aagaagtagt tgtccttgga tcgcaagagg gagcaatgca cacagcgctg
+     1381 acaggagcta cagagatcca aaactcagga ggtacaagca tttttgcggg gcacttgaaa
+     1441 tgtagactta agatggacaa attggaactc aaggggatga gctatgcaat gtgcttgaat
+     1501 acctttgtgt tgaagaaaga agtctccgaa acgcagcatg ggacaatact cattaaggtt
+     1561 gagtacaaag gggaagatgc accttgcaag attcctttct ccacagagga tggacaaggg
+     1621 aaagctcaca atggtagact gatcacagcc aacccagtgg tgaccaagaa ggaggagcct
+     1681 gtcaacattg aggctgaacc tccttttggg gaaagtaaca tagtgattgg aattggagac
+     1741 aaagccttga aaattaactg gtacaagaag ggaagctcga ttgggaagat gttcgaggcc
+     1801 actgccagag gtgcaaggcg catggccatc ttgggagaca cagcctggga ctttggatca
+     1861 gtgggtggtg ttctaaattc attagggaaa atggtgcacc aaatattcgg aagtgcttac
+     1921 acagccctgt ttagtggagt ctcatggata atgaaaattg gaataggtgt cctcttaacc
+     1981 tggatagggt tgaattcaaa aaacacttcc atgtcatttt catgcgttgc gataggaatt
+     2041 atcacactct atctgggagc cgtggtacaa gctgacatgg ggtgtgtcat aaactggaaa
+     2101 ggaaaagaac tcaaatgtgg aagtggaatt tttgtcacta atgaggtcca
+//
+
