@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Surrogates</title>
+<style>
+:root{
+  --bg:#fbfaf8; --panel:#ffffff; --ink:#15181d; --ink2:#454c57; --ink3:#6b7280;
+  --line:#e3e1dc; --accent:#8c2f23; --accent2:#1d4e6f; --ok:#2f6b4f;
+  --warn:#8a5a12; --bad:#8c2f23; --code:#f3f1ed; --mark:#fdf3d3;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13161a; --panel:#1b1f25; --ink:#e9eaec; --ink2:#b3b9c2; --ink3:#8b919b;
+    --line:#2b3038; --accent:#e4897c; --accent2:#7fb3d4; --ok:#7fc3a0;
+    --warn:#d9ad63; --bad:#e4897c; --code:#22272e; --mark:#3a3418;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13161a; --panel:#1b1f25; --ink:#e9eaec; --ink2:#b3b9c2; --ink3:#8b919b;
+  --line:#2b3038; --accent:#e4897c; --accent2:#7fb3d4; --ok:#7fc3a0;
+  --warn:#d9ad63; --bad:#e4897c; --code:#22272e; --mark:#3a3418;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:62rem; margin:0 auto; padding:0 16px 6rem}
+header{padding:3.5rem 0 2rem; border-bottom:2px solid var(--ink)}
+.kicker{
+  font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent); font-weight:700
+}
+h1{
+  font-size:clamp(1.65rem,4.4vw,2.6rem); line-height:1.16; margin:.5rem 0 .4rem;
+  letter-spacing:-.02em; font-weight:700
+}
+.sub{color:var(--ink2); font-size:1.02rem; max-width:46rem}
+.meta{margin-top:1.3rem; font-size:.84rem; color:var(--ink3)}
+.meta b{color:var(--ink2); font-weight:600}
+h2{
+  font-size:1.22rem; margin:3rem 0 .4rem; padding-top:1.6rem;
+  border-top:1px solid var(--line); letter-spacing:-.01em
+}
+h2 .n{color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.5rem}
+h3{font-size:1rem; margin:1.8rem 0 .3rem; color:var(--ink)}
+h4{font-size:.9rem; margin:1.2rem 0 .3rem; color:var(--ink2); font-weight:650}
+p{margin:.6rem 0}
+.lede{font-size:1.05rem; color:var(--ink2)}
+code,kbd{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.86em; background:var(--code); padding:.1em .35em; border-radius:3px
+}
+table{
+  width:100%; border-collapse:collapse; margin:.9rem 0; font-size:.86rem;
+  display:block; overflow-x:auto; white-space:nowrap
+}
+@media(min-width:48rem){table{display:table; white-space:normal}}
+th,td{text-align:left; padding:.42rem .6rem; border-bottom:1px solid var(--line); vertical-align:top}
+th{
+  font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--ink3); font-weight:700; border-bottom:1.5px solid var(--line)
+}
+tbody tr:hover{background:var(--code)}
+.num{font-variant-numeric:tabular-nums; text-align:right}
+.panel{
+  background:var(--panel); border:1px solid var(--line); border-radius:8px;
+  padding:1rem 1.15rem; margin:1.1rem 0
+}
+.panel.flag{border-left:3px solid var(--bad)}
+.panel.note{border-left:3px solid var(--accent2)}
+.panel.good{border-left:3px solid var(--ok)}
+.panel.warn{border-left:3px solid var(--warn)}
+.panel h4{margin-top:0}
+blockquote{
+  margin:.8rem 0; padding:.55rem 0 .55rem 1rem;
+  border-left:3px solid var(--line); color:var(--ink2); font-style:italic
+}
+.tag{
+  display:inline-block; font-size:.68rem; letter-spacing:.07em; text-transform:uppercase;
+  font-weight:700; padding:.14em .5em; border-radius:3px; vertical-align:.1em
+}
+.t-bad{background:var(--bad); color:#fff}
+.t-ok{background:var(--ok); color:#fff}
+.t-warn{background:var(--warn); color:#fff}
+.t-neu{background:var(--ink3); color:#fff}
+.grid{display:grid; gap:.8rem; margin:1.1rem 0}
+@media(min-width:40rem){.grid.c2{grid-template-columns:1fr 1fr}}
+@media(min-width:52rem){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.stat{
+  background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:.85rem
+}
+.stat .v{font-size:1.5rem; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.stat .k{font-size:.74rem; color:var(--ink3); text-transform:uppercase; letter-spacing:.06em; margin-top:.15rem}
+.stat .d{font-size:.8rem; color:var(--ink2); margin-top:.3rem}
+ul,ol{margin:.6rem 0; padding-left:1.4rem}
+li{margin:.3rem 0}
+mark{background:var(--mark); color:inherit; padding:.05em .2em; border-radius:2px}
+.small{font-size:.84rem; color:var(--ink2)}
+.cap{font-size:.78rem; color:var(--ink3); margin-top:-.4rem}
+hr{border:0; border-top:1px solid var(--line); margin:2rem 0}
+.toc{font-size:.88rem; columns:2; column-gap:2rem}
+@media(max-width:40rem){.toc{columns:1}}
+.toc a{color:var(--ink2); text-decoration:none; display:block; padding:.16rem 0}
+.toc a:hover{color:var(--accent)}
+a{color:var(--accent2)}
+.theme{
+  position:fixed; top:.7rem; right:.7rem; z-index:9; background:var(--panel);
+  color:var(--ink2); border:1px solid var(--line); border-radius:6px;
+  padding:.35rem .6rem; font-size:.75rem; cursor:pointer
+}
+.arrow{color:var(--accent); font-weight:700}
+@media print{
+  .theme{display:none} body{background:#fff; color:#000; font-size:10.5pt}
+  h2{page-break-after:avoid} table{page-break-inside:avoid; display:table; white-space:normal}
+  .panel{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<button class="theme" onclick="var r=document.documentElement;var d=r.getAttribute('data-theme')==='dark';r.setAttribute('data-theme',d?'light':'dark')">theme</button>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Proposal presentation · COMP6696001 Research Methodology in Computer Science</div>
+  <h1>Silent Surrogates: Undeclared Reference Substitution and Its Quantitative Consequences in Dengue Vaccine-Match Genomics</h1>
+  <p class="sub">A reproducibility and data-provenance audit. When the ground-truth artifact is unavailable, downstream computational studies substitute a public proxy — and the substitution propagates through the literature undeclared, because no field in the data format records it.</p>
+  <div class="meta">
+    <b>Status:</b> audit executed end to end; 11 scripts, all results reproducible ·
+    <b>Corpus:</b> 12 papers, 108 accessions ·
+    <b>Data:</b> 2,168 full-length genomes ·
+    <b>Referencing:</b> IEEE
+  </div>
+</header>
+
+<h2><span class="n">—</span>Contents</h2>
+<nav class="toc">
+  <a href="#one">1 · The one-sentence finding</a>
+  <a href="#why">2 · Why this is a CS problem</a>
+  <a href="#q">3 · Research questions</a>
+  <a href="#ev">4 · Evidence: provenance</a>
+  <a href="#num">5 · Evidence: numerical consequences</a>
+  <a href="#val">6 · Validation</a>
+  <a href="#neg">7 · Null, uncertain, contrary</a>
+  <a href="#dir">8 · Research direction</a>
+  <a href="#out">9 · Proposal outline (IEEE)</a>
+  <a href="#fin">10 · Final-project outline</a>
+  <a href="#ask">11 · What I need you to obtain</a>
+  <a href="#rep">12 · Reproducibility</a>
+</nav>
+
+<h2 id="one"><span class="n">1</span>The one-sentence finding</h2>
+<p class="lede">Published studies that measure how far circulating dengue viruses have drifted from the TAK-003 vaccine compare them against GenBank records that are <em>not</em> the vaccine's donor sequences — and not one of those studies says it is using a stand-in.</p>
+
+<div class="grid c4">
+  <div class="stat"><div class="v">0</div><div class="k">accessions named</div><div class="d">by the construction paper (Huang 2013) for any of the four components</div></div>
+  <div class="stat"><div class="v">6</div><div class="k">stand-in accessions</div><div class="d">used as TAK-003 references across the corpus</div></div>
+  <div class="stat"><div class="v">1 of 12</div><div class="k">papers acknowledge it</div><div class="d">and that one declines to substitute at all</div></div>
+  <div class="stat"><div class="v">5 aa</div><div class="k">DENV-1 E difference</div><div class="d">between the record used and the actual donor</div></div>
+</div>
+
+<div class="panel flag">
+  <h4>The two-sided result — this is the honest headline, and the stronger paper</h4>
+  <p><b>Provenance is wrong.</b> One reference is a lab-attenuated passage derivative; another is the unattenuated parent the vaccine was attenuated <em>from</em>. The true DENV-1 donor record is cited by nobody.</p>
+  <p><b>But the distance distributions are robust.</b> Under a decision rule fixed in advance, swapping between TAK-003 candidate references moves distances 6–17× <em>less</em> than natural between-genotype variation. The rule does not fire.</p>
+  <p><b>Exact published counts are not robust.</b> A paper's stated &ldquo;100% nucleotide identity&rdquo; becomes 99.93% under a different, equally-cited reference.</p>
+  <p class="small" style="margin-bottom:0">Resisting the temptation to report only the first half is what makes this defensible. A reviewer who re-ran the pipeline would find the second half immediately.</p>
+</div>
+
+<h2 id="why"><span class="n">2</span>Why this is a computer-science problem, not a virology one</h2>
+<p>TAK-003 (Qdenga) is a chimeric vaccine: one attenuated DENV-2 backbone carrying the <code>prM</code> and <code>E</code> genes of four donor viruses. <mark>The manufacturer never deposited the construct sequences.</mark> So every study that wants to quantify vaccine–virus mismatch faces a missing dependency and resolves it by substituting a public record.</p>
+<p>The computational pattern generalises well beyond dengue:</p>
+<ul>
+  <li>a <b>ground-truth artifact is unavailable</b>, so a proxy is substituted;</li>
+  <li>the substitution is <b>not recorded in any machine-readable field</b> — an accession number carries no provenance semantics;</li>
+  <li>downstream work <b>inherits the proxy by citation</b>, and the choice becomes invisible;</li>
+  <li>the resulting error is <b>undetectable from the published artifact alone</b> — you must re-derive it from primary records.</li>
+</ul>
+<p>That is a data-provenance and reproducibility failure mode. The contribution is a method for detecting it (classify every accession by the <em>role</em> it plays, then verify provenance against primary records) plus a measurement of how much it actually matters — which turns out to be regime-dependent.</p>
+
+<div class="panel note">
+  <h4>Terminology introduced</h4>
+  <p style="margin-bottom:0"><b>Silent surrogate</b> — a substitute reference artifact adopted in place of an unavailable ground truth, where the substitution is neither declared in the text nor recoverable from the data format.</p>
+</div>
+
+<h2 id="q"><span class="n">3</span>Research questions</h2>
+<table>
+<thead><tr><th>#</th><th>Question</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>RQ1</td><td>Which accessions do published vaccine-match studies use as the TAK-003 reference, and in what role?</td><td><span class="tag t-ok">answered</span></td></tr>
+<tr><td>RQ2</td><td>Do those accessions correspond to the documented donor viruses?</td><td><span class="tag t-ok">answered</span></td></tr>
+<tr><td>RQ3</td><td>Does the choice of reference change the measured distance between circulating viruses and the vaccine?</td><td><span class="tag t-ok">answered</span></td></tr>
+<tr><td>RQ4</td><td>Is the effect large relative to natural between-genotype variation?</td><td><span class="tag t-warn">answered, benchmark being hardened</span></td></tr>
+<tr><td>RQ5</td><td>Does the substitution affect antibody-epitope positions, where mismatch would be biologically consequential?</td><td><span class="tag t-ok">answered — no</span></td></tr>
+<tr><td>RQ6</td><td>Can published mismatch counts be reproduced from the papers' own stated inputs?</td><td><span class="tag t-ok">answered — yes, exactly</span></td></tr>
+</tbody>
+</table>
+
+<h2 id="ev"><span class="n">4</span>Evidence: provenance</h2>
+
+<h3>4.1 &nbsp;What the construction paper actually says</h3>
+<p>Huang <i>et al.</i> 2013 (PLoS NTD 7(5):e2243) is the manufacturing-seed characterisation paper. Verbatim:</p>
+<blockquote>DENV-1 16007, DENV-2 16681, DENV-3 16562, and DENV-4 1034 served as wild type (wt) DENV controls, and they were the parental genotype viruses for the DENVax viruses.</blockquote>
+<ul>
+  <li><b>It names zero GenBank accessions</b> for any component. Every stand-in downstream was chosen by the citing authors, not supplied by the source.</li>
+  <li><b><code>PDK-13</code> appears 0 times</b>; <code>16007</code> appears 5 times as the DENV-1 wild-type parent.</li>
+  <li>The DENV-4 strain number is <b>internally inconsistent</b>: <code>1034</code> once, <code>1036</code> four times elsewhere. Recorded as uncertain, not resolved.</li>
+</ul>
+
+<h3>4.2 &nbsp;Provenance verdicts</h3>
+<p class="small">From each record's own <code>/strain</code>, <code>/isolate</code>, <code>/note</code> and DEFINITION. Attenuation judged on named passage series (<code>PDK-nn</code>, <code>PGMK-nn</code>, <code>FRhL</code>) only — a bare mention of passage is routine propagation.</p>
+<table>
+<thead><tr><th>Accession</th><th>Sero</th><th>Record says</th><th>Donor</th><th>Verdict</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><code>AF180818</code></td><td>1</td><td><code>16007 (PDK-13)</code></td><td>16007</td><td><span class="tag t-bad">attenuated derivative</span></td><td>PMID 39700304, 42135747</td></tr>
+<tr><td><code>AF180817</code></td><td>1</td><td><code>16007</code></td><td>16007</td><td><span class="tag t-ok">correct donor</span></td><td><b>nobody</b></td></tr>
+<tr><td><code>U87412</code></td><td>2</td><td><code>PDK-53</code></td><td>PDK-53</td><td><span class="tag t-ok">correct donor</span></td><td>PMID 39700304, 42135747</td></tr>
+<tr><td><code>KU725664</code></td><td>2</td><td><code>PDK53</code></td><td>PDK-53</td><td><span class="tag t-ok">correct donor</span></td><td>PMID 40913469</td></tr>
+<tr><td><code>U87411</code></td><td>2</td><td><code>16681</code></td><td>PDK-53</td><td><span class="tag t-bad">wrong strain</span></td><td>PMID 40266131</td></tr>
+<tr><td><code>KU725665</code></td><td>3</td><td><code>16562</code></td><td>16562</td><td><span class="tag t-ok">correct donor</span></td><td>PMID 39700304, 42135747</td></tr>
+<tr><td><code>U18429</code></td><td>4</td><td>isolate <code>1036</code></td><td>1036</td><td><span class="tag t-ok">correct donor</span> <span class="small">(1,637 bp, E only)</span></td><td>PMID 39700304, 42135747</td></tr>
+</tbody>
+</table>
+
+<div class="panel flag">
+  <h4>The two defects, stated plainly</h4>
+  <p><b>DENV-1.</b> <code>AF180818</code> is the PDK-13 passage derivative — its <code>/note</code> reads <i>&ldquo;derived from parental strain 16007 by passage in primary dog kidney cell culture&rdquo;</i>. Two papers use it as the TAK-003 DENV-1 reference. The actual donor, <code>AF180817</code>, differs by 7 nt / 5 aa in E and is cited by no paper in the corpus.</p>
+  <p style="margin-bottom:0"><b>DENV-2.</b> PMID 40266131 reports 46 amino-acid substitutions against <i>&ldquo;Qdenga vaccine strain (U87411)&rdquo;</i>, but that record states <code>/strain 16681</code> — the unattenuated parent, not the vaccine.</p>
+</div>
+
+<h3>4.3 &nbsp;Does anyone admit to substituting?</h3>
+<p><b>One paper raises it, and responds by refusing to substitute.</b> Letizia <i>et al.</i> 2022 (Emerg Infect Dis, PMID 35608626):</p>
+<blockquote>We were unable to obtain genome sequences of the TAK-003 dengue vaccine (Takeda…)</blockquote>
+<p>…and compared only against Dengvaxia and TetraVax-DV-TV003. <b>No paper that does use a TAK-003 stand-in acknowledges that it is one.</b> All other hits for <code>surrogate</code>, <code>unavailable</code>, <code>could not obtain</code> were unrelated — patient vaccination records withheld for ethics, qPCR Ct used as a viral-load proxy, a journal note about trademark symbols.</p>
+
+<h3>4.4 &nbsp;Accession role classification</h3>
+<p class="small">Role is decided from a window around each accession, not the whole sentence — because a sentence like <i>&ldquo;X, Y and Z were compared with the Qdenga vaccine strain (U87411)&rdquo;</i> contains a vaccine name, yet only <code>U87411</code> is the reference. Seven accessions take more than one role in different sentences.</p>
+<table>
+<thead><tr><th>Role</th><th class="num">Rows</th><th>Consequence if wrong</th></tr></thead>
+<tbody>
+<tr><td>VACCINE REFERENCE</td><td class="num">53</td><td><b>Error</b> — this is the comparison sequence</td></tr>
+<tr><td>PHYLOGENY TAXON</td><td class="num">28</td><td>Harmless — a tree tip</td></tr>
+<tr><td>MAPPING REFERENCE</td><td class="num">4</td><td>Harmless — read mapping / serotyping</td></tr>
+<tr><td>UNCLEAR</td><td class="num">77</td><td>Not verifiable from the text</td></tr>
+</tbody>
+</table>
+
+<h2 id="num"><span class="n">5</span>Evidence: numerical consequences</h2>
+
+<h3>5.1 &nbsp;Phase 0 — the DENV-1 substitution, isolated</h3>
+<p><code>AF180817</code> (true donor) vs <code>AF180818</code> (PDK-13 derivative). Both 10,735 bp, identical CDS span and identical <code>mat_peptide</code> coordinates, so positions are directly comparable with no alignment. Both E sequences translate to 495 aa with no internal stop.</p>
+<table>
+<thead><tr><th>Region</th><th class="num">nt diff</th><th class="num">aa diff</th><th>Changes</th></tr></thead>
+<tbody>
+<tr><td>prM</td><td class="num"><b>0</b></td><td class="num"><b>0</b></td><td>— identical</td></tr>
+<tr><td>E</td><td class="num"><b>7</b></td><td class="num"><b>5</b></td><td>E-130 Val→Ala, E-203 Glu→Lys, E-204 Arg→Lys, E-225 Ser→Leu, E-477 Met→Val</td></tr>
+<tr><td>rest of genome</td><td class="num">7</td><td class="num">3</td><td>NS3-182, NS3-510, NS4A-144 — in the backbone region, so not part of the vaccine's DENV-1-derived sequence</td></tr>
+</tbody>
+</table>
+
+<h3>5.2 &nbsp;Distances from 2,168 circulating genomes</h3>
+<p class="small">Indonesia, Thailand, Vietnam, Philippines, Malaysia; 2015–2024. Normalised Hamming distance over columns non-gapped in both. MAFFT v7.526 on trimmed prM-E / E regions only — full genomes never aligned.</p>
+<table>
+<thead><tr><th>Sero</th><th>Reference</th><th>Role</th><th class="num">Mean</th><th class="num">Median</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>AF180818</code></td><td>TAK-003, as used</td><td class="num">0.08217</td><td class="num">0.08148</td></tr>
+<tr><td>1</td><td><code>AF180817</code></td><td>true donor, uncited</td><td class="num">0.07884</td><td class="num">0.07811</td></tr>
+<tr><td>2</td><td><code>U87412</code> / <code>KU725664</code></td><td>PDK-53 (identical to each other)</td><td class="num">0.06029</td><td class="num">0.06330</td></tr>
+<tr><td>2</td><td><code>U87411</code> / <code>KU725663</code> / <code>NC_001474</code></td><td>16681 (identical to each other)</td><td class="num">0.05980</td><td class="num">0.06263</td></tr>
+<tr><td>3</td><td><code>KU725665</code></td><td>TAK-003, as used</td><td class="num">0.06566</td><td class="num">0.06423</td></tr>
+<tr><td>4</td><td><code>U18429</code></td><td>TAK-003, as used</td><td class="num">0.07434</td><td class="num">0.07946</td></tr>
+</tbody>
+</table>
+
+<h3>5.3 &nbsp;The decision rule, fixed before any result was seen</h3>
+<blockquote>Reference choice matters if the between-reference spread is comparable to or larger than the between-genotype IQR.</blockquote>
+<table>
+<thead><tr><th>Sero</th><th class="num">Between-ref spread<br><span class="small">TAK-003 candidates</span></th><th class="num">Between-genotype IQR</th><th class="num">Ratio</th><th>Rule fires?</th></tr></thead>
+<tbody>
+<tr><td>DENV-1</td><td class="num">0.00337</td><td class="num">0.05993</td><td class="num">0.06</td><td><span class="tag t-neu">no</span></td></tr>
+<tr><td>DENV-2</td><td class="num">0.00067</td><td class="num">0.00404</td><td class="num">0.17</td><td><span class="tag t-neu">no</span></td></tr>
+<tr><td>DENV-3</td><td class="num">—</td><td class="num">0.00609</td><td class="num">n/a</td><td>not testable — one candidate only</td></tr>
+<tr><td>DENV-4</td><td class="num">—</td><td class="num">0.00404</td><td class="num">n/a</td><td>not testable — one candidate only</td></tr>
+</tbody>
+</table>
+<p><b>By the pre-registered rule, reference choice does not materially change the distance distribution.</b> The spread is 6–17× smaller than genotype-scale variation.</p>
+
+<h3>5.4 &nbsp;Epitope overlay — the substitution misses every reported epitope</h3>
+<p>Epitope positions were taken from the corpus papers themselves, each stored with the PMID that states it. The positions that differ between <code>AF180818</code> and <code>AF180817</code> are <b>E-130, 203, 204, 225, 477</b>. The reported DENV-1 epitope positions are <b>E-52, 155, 161, 171</b>. <mark>The overlap is empty.</mark> For DENV-2, PDK-53 and 16681 differ at one nucleotide in E and at <em>no</em> amino acid, so that substitution cannot move any epitope residue.</p>
+<p class="small">This is a genuine negative result and belongs in the paper: the provenance defects, though real, do not land on the residues where mismatch would be immunologically consequential.</p>
+
+<h3>5.5 &nbsp;Engineered construct substitutions</h3>
+<table>
+<thead><tr><th>Construct</th><th>Position</th><th>Expected wt → engineered</th><th>Observed in references</th></tr></thead>
+<tbody>
+<tr><td>D2/3</td><td>E-345</td><td>His → Leu</td><td>H in all 4 DENV-3 refs — none carries Leu <span class="tag t-ok">as predicted</span></td></tr>
+<tr><td>D2/4</td><td>E-447</td><td>Met → Leu</td><td>M in all 4 DENV-4 refs <span class="tag t-ok">as predicted</span></td></tr>
+<tr><td>D2/4</td><td>C-100</td><td>Arg → Ser</td><td>R in all 5 DENV-2 refs <span class="tag t-ok">as predicted</span></td></tr>
+<tr><td>D2/4</td><td>E-364</td><td>Ala → Val</td><td><b>V in 3 of 4 DENV-4 refs</b>, incl. the RefSeq <span class="tag t-bad">contradicted</span></td></tr>
+</tbody>
+</table>
+<p class="small">E-364 Val is therefore an ordinary DENV-4 residue, and Ala is the variant specific to strain 1036 — so E-364 Ala→Val cannot be treated as construct-specific. This correction came out of the audit itself.</p>
+
+<h2 id="val"><span class="n">6</span>Validation</h2>
+
+<div class="panel good">
+  <h4>A published number reproduced exactly, to the nucleotide</h4>
+  <p>Sittikul <i>et al.</i> 2026 (PMID 42135747) states its TAK-003 DENV-2 reference as <code>U87412.1</code> and claims <i>&ldquo;100% nucleotide identity with the Thailand 2023 isolate (PV628776.1) and 99.93% (1-bp difference) … with the ID0244 isolate (PV663128.1)&rdquo;</i>.</p>
+  <table style="margin-bottom:.4rem">
+  <thead><tr><th>Isolate</th><th>Claim</th><th>Found</th><th>Reproduced?</th></tr></thead>
+  <tbody>
+  <tr><td><code>PV628776.1</code></td><td>100%</td><td>0 diff / 1,485 nt → 100.00%</td><td><span class="tag t-ok">yes</span></td></tr>
+  <tr><td><code>PV663128.1</code></td><td>99.93%, 1 bp</td><td>1 diff / 1,485 nt (pos 359) → 99.93%</td><td><span class="tag t-ok">yes</span></td></tr>
+  </tbody>
+  </table>
+</div>
+
+<div class="panel flag">
+  <h4>…but the claim is reference-sensitive</h4>
+  <table style="margin-bottom:.4rem">
+  <thead><tr><th>Reference used</th><th class="num">PV628776 diffs</th><th class="num">PV663128 diffs</th></tr></thead>
+  <tbody>
+  <tr><td><code>U87412</code> / <code>KU725664</code> (PDK-53)</td><td class="num">0</td><td class="num">1</td></tr>
+  <tr><td><code>U87411</code> / <code>KU725663</code> / <code>NC_001474</code> (16681)</td><td class="num">1</td><td class="num">2</td></tr>
+  </tbody>
+  </table>
+  <p style="margin-bottom:0">Had this paper used <code>U87411</code> — the record another corpus paper calls the &ldquo;Qdenga vaccine strain&rdquo; — its headline <b>&ldquo;100% identity&rdquo; would have read 99.93%</b>, and the 1-bp difference would have been 2 bp. <b>This is the sharpest result in the study:</b> the regime where reference choice provably matters.</p>
+</div>
+
+<h3>6.1 &nbsp;Negative control and internal consistency</h3>
+<ul>
+  <li>DENV-2 was predicted to vary little between candidate references. It does: across the five PDK-53/16681 records the mean distance ranges over <b>0.00049</b>.</li>
+  <li>DENV-2 between-reference spread = <b>0.00067 = exactly 1/1485</b> — one nucleotide, matching the single E nucleotide difference between PDK-53 and 16681.</li>
+  <li>DENV-1 maximum spread = <b>0.00471 = exactly 7/1485</b> — matching Phase 0's 7 nucleotide differences in E, derived by a completely independent code path.</li>
+</ul>
+<p class="small">Those last two are the strongest evidence the pipeline is correct: two independent methods agree to the nucleotide.</p>
+
+<h3>6.2 &nbsp;Extraction validation gate</h3>
+<table>
+<thead><tr><th>Sero</th><th class="num">n</th><th class="num">Brief's gate</th><th class="num">+ ambiguity filter</th></tr></thead>
+<tbody>
+<tr><td>DENV-1</td><td class="num">793</td><td class="num">99.6%</td><td class="num">97.1%</td></tr>
+<tr><td>DENV-2</td><td class="num">682</td><td class="num">98.5%</td><td class="num">90.6%</td></tr>
+<tr><td>DENV-3</td><td class="num">290</td><td class="num">99.3%</td><td class="num">99.3%</td></tr>
+<tr><td>DENV-4</td><td class="num">403</td><td class="num">97.8%</td><td class="num">95.8%</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>2,168</b></td><td class="num"><b>98.9% pass</b></td><td class="num">95.1%</td></tr>
+</tbody>
+</table>
+<p class="small">The specified gate (expected length, Met start, no internal stop) passes at 98.9%. Adding our own filter for &gt;1% ambiguous bases drops it to 95.1% — but 105 of those 106 failures involve ambiguous bases in the deposited sequence, so that shortfall is input data quality, not coordinate assignment. Extraction is already alignment-based and uniform for every sequence, with no per-record patching.</p>
+
+<h2 id="neg"><span class="n">7</span>Null, uncertain, and contrary results</h2>
+<p class="small">Reporting these is a deliberate methodological commitment, and it is also what makes the positive claims credible.</p>
+
+<div class="grid c2">
+<div class="panel">
+<h4>Null</h4>
+<ul class="small" style="margin-bottom:0">
+<li>No paper using a stand-in acknowledges it.</li>
+<li>Huang 2013 names no accession at all.</li>
+<li>prM is identical between the two DENV-1 records — 0 nt, 0 aa.</li>
+<li>No reported epitope position is affected by either defect.</li>
+<li>The pre-registered rule does not fire for DENV-1 or DENV-2.</li>
+<li>NCBI genotype labels unusable: <code>Genotype_s</code> carries the serotype digit; parseable genotype in only 3%/0%/24%/3% of records in scope.</li>
+</ul>
+</div>
+<div class="panel">
+<h4>Contrary to the stated background</h4>
+<ul class="small" style="margin-bottom:0">
+<li><b>DENV-3 E is 493 aa, not 495.</b> The gate value 495 holds only for DENV-1/2/4; applied per serotype.</li>
+<li><b>D2/4 E-364 Val is not construct-specific</b> — it is the ordinary DENV-4 residue.</li>
+<li><b><code>AF180818</code> is not the donor</b>, though it is used as one by two papers.</li>
+<li><b>NCBI's &ldquo;complete genome&rdquo; flag does not mean a complete genome</b> — set on 83/51/116/81 records vs 2,168 actually full-length.</li>
+</ul>
+</div>
+</div>
+
+<div class="panel warn">
+<h4>Uncertain — and the one real methodological weakness</h4>
+<ul style="margin-bottom:0">
+<li><b>The between-genotype benchmark is currently a proxy.</b> Because genotype labels were unavailable, clusters were derived from each serotype's own distance matrix (average linkage, cut at the histogram antimode). The DENV-1 figure rests on 13 clusters whose correspondence to named genotypes was never established. <b>This is being replaced</b> — see §8.</li>
+<li><b><code>U87412</code>'s VV45R clone identity is unverifiable</b> — the record says <code>PDK-53</code>; no record anywhere states VV45R.</li>
+<li><b>Huang 2013's DENV-4 strain number</b>: <code>1034</code> once, <code>1036</code> four times.</li>
+<li><b>Scopus was never searched</b> — no access. The corpus is PubMed-only.</li>
+<li><b><code>AY656170</code></b>, cited as the TV003 DENV-3 reference, is not a viral genome: it is <code>Dengue virus type 3 vector p3(delta30)</code>, a 15,145 bp circular synthetic record with pBR322/pGEM-3 backbone and the insert split across two blocks.</li>
+<li>Two corpus papers compute a TAK-003 comparison <b>without naming the accession</b> (PMID 40862147, 37011104), so those comparisons are unverifiable.</li>
+</ul>
+</div>
+
+<h2 id="dir"><span class="n">8</span>Research direction</h2>
+
+<h3>8.1 &nbsp;Immediately in progress</h3>
+<div class="panel note">
+<h4>Hardening the genotype benchmark <span class="tag t-warn">next</span></h4>
+<p>RQ4 depends on the between-genotype IQR, currently a data-derived proxy. Feasibility is now confirmed: stripping records whose &ldquo;genotype&rdquo; field merely restates the serotype leaves roughly <b>1,530 / 1,580 / 294 / 182</b> full-length records for DENV-1/2/3/4 carrying genuine genotype labels (I–V, Cosmopolitan, Asian, American) in GenBank's own annotation.</p>
+<p style="margin-bottom:0"><b>Method:</b> build per-serotype genotype reference panels from those self-declared labels, assign each of the 2,168 circulating sequences to its nearest panel member, and recompute the between-genotype IQR from real labels. The cluster-based figure is retained as a sensitivity analysis — if the two agree, the conclusion is far stronger than either alone.</p>
+</div>
+
+<h3>8.2 &nbsp;Highest-value extension</h3>
+<div class="panel note">
+<h4>Compare against the actual construct, not just the documented donors</h4>
+<p style="margin-bottom:0">Takeda's patent filings contain sequence listings. Obtaining them would upgrade the entire study from <i>&ldquo;the references are not the donors&rdquo;</i> to <i>&ldquo;here is the measured error against the real construct&rdquo;</i> — and would let us verify the engineered-substitution list directly, which matters because the audit already found one entry in it that does not hold. <b>This is the single change that would most raise the ceiling of the paper.</b></p>
+</div>
+
+<h3>8.3 &nbsp;Generalisation — the move from case study to contribution</h3>
+<p>A paper that only audits dengue is a virology note. A paper that identifies <em>silent surrogate substitution</em> as a reproducibility failure mode, gives a detection method, and measures when it does and does not matter, is a CS contribution. Two routes:</p>
+<ul>
+  <li><b>Breadth.</b> Apply the same role-classification + provenance-verification pipeline to other vaccine-match literatures where the construct is proprietary — influenza, SARS-CoV-2 variant-vaccine matching, HPV, RSV. If the pattern recurs, it is a systemic finding about how computational biology handles missing ground truth.</li>
+  <li><b>Tooling.</b> The audit is currently 11 scripts specific to dengue. Generalised into a reusable provenance-linting tool — given a paper's accession list, flag which are used as references and whether their metadata supports that use — it becomes an artifact others can run. That is a strong fit for a CS venue.</li>
+</ul>
+
+<h3>8.4 &nbsp;What the paper should claim, and what it should not</h3>
+<table>
+<thead><tr><th>Claim</th><th>Supported?</th></tr></thead>
+<tbody>
+<tr><td>Published TAK-003 vaccine-match studies use references whose provenance does not match the documented donors</td><td><span class="tag t-ok">yes, directly</span></td></tr>
+<tr><td>The substitution is undeclared throughout the corpus</td><td><span class="tag t-ok">yes, 12/12</span></td></tr>
+<tr><td>Specific published numbers change under an equally-cited alternative reference</td><td><span class="tag t-ok">yes, demonstrated</span></td></tr>
+<tr><td>Distance <em>distributions</em> are robust to reference choice at genotype scale</td><td><span class="tag t-ok">yes, pre-registered rule</span></td></tr>
+<tr><td>&ldquo;These studies' conclusions about vaccine effectiveness are wrong&rdquo;</td><td><span class="tag t-bad">no — do not claim</span></td></tr>
+<tr><td>&ldquo;The substitution compromises epitope-level mismatch estimates&rdquo;</td><td><span class="tag t-bad">no — overlap is empty</span></td></tr>
+</tbody>
+</table>
+
+<h2 id="out"><span class="n">9</span>Proposal outline, mapped to the rubric (IEEE referencing)</h2>
+<p class="small">Rubric weights: Background 30% · References 30% · Research method 20% · Research plan 20%. Note the rubric states completed results are <em>not</em> required — having them is an advantage to deploy in §5, not the thing being graded.</p>
+<table>
+<thead><tr><th>§</th><th>Section</th><th>What goes in it</th><th>Rubric</th></tr></thead>
+<tbody>
+<tr><td>—</td><td>Cover</td><td>Title (above); group members + student IDs <span class="tag t-warn">needed from you</span></td><td>—</td></tr>
+<tr><td>1</td><td>Research Title</td><td>As given at the top of this document</td><td>—</td></tr>
+<tr><td>2</td><td>Background &amp; Problem Statement</td><td>Dengue burden with cited figures; TAK-003 construct design; the construct sequences are not public; therefore studies substitute. Social impact: vaccine-deployment decisions in the five endemic countries sampled here. Keep <em>evidence of the problem</em> separate from <em>anticipated benefit</em> — the rubric names that explicitly.</td><td><b>30%</b></td></tr>
+<tr><td>3</td><td>Literature Review &amp; Research Gap</td><td>The 12-paper corpus as the review. Gap: every one of them depends on a reference whose provenance none of them verifies, and only one notes the sequences are unobtainable. State the Scopus limitation openly.</td><td><b>30%</b></td></tr>
+<tr><td>4</td><td>Research Questions &amp; Objectives</td><td>RQ1–RQ6 from §3, each paired with an objective</td><td>20%</td></tr>
+<tr><td>5</td><td>Proposed Methodology</td><td>Five-phase design; 2,168-genome dataset with the exact query; annotation-free extraction with the validation gate; normalised Hamming distance; the <em>pre-registered</em> decision rule; validation by published-number reproduction. The reproduction and the two independent consistency checks are the evidence the method works.</td><td><b>20%</b></td></tr>
+<tr><td>6</td><td>Expected Contribution</td><td>Named failure mode; detection method; measurement of when it matters; reusable tooling (§8.3)</td><td>—</td></tr>
+<tr><td>7</td><td>Ethical Considerations</td><td>Public sequence data only, no human subjects. The real issues: responsible disclosure when naming specific papers' errors; not overclaiming vaccine-effectiveness implications; licence/attribution for GenBank and PMC data; the dual-use question of publishing vaccine-mismatch analyses.</td><td>—</td></tr>
+<tr><td>8</td><td>Timeline</td><td>Phases 0–5 complete; remaining: genotype hardening, patent acquisition, generalisation, write-up <span class="tag t-neu">dates deferred per your instruction</span></td><td>20%</td></tr>
+<tr><td>9</td><td>References</td><td>IEEE numeric <code>[1]</code>. ~45–60 entries: 12 corpus papers, construction literature, the GenBank records as cited data, tool citations (MAFFT, Biopython, scipy)</td><td><b>30%</b></td></tr>
+</tbody>
+</table>
+
+<div class="panel note">
+<h4>Presentation arc for tomorrow — suggested 6 beats</h4>
+<ol style="margin-bottom:0">
+<li><b>The setup.</b> A vaccine whose sequences were never published, and a literature that needs them.</li>
+<li><b>The question.</b> What are these studies actually comparing against?</li>
+<li><b>The audit.</b> 12 papers, 108 accessions, classified by role — then provenance-checked against primary records.</li>
+<li><b>The defects.</b> An attenuated derivative and an unattenuated parent, both used as the vaccine. Nobody says so.</li>
+<li><b>The honest twist.</b> Distributions robust; exact published counts not. Show the 100% → 99.93% table — it lands.</li>
+<li><b>The direction.</b> Name the failure mode, generalise it, build the tool.</li>
+</ol>
+</div>
+
+<h2 id="fin"><span class="n">10</span>Final-project outline</h2>
+<ol>
+  <li><b>Introduction</b> — missing ground truth as a reproducibility problem; contributions enumerated.</li>
+  <li><b>Background</b> — chimeric vaccine design; what a GenBank record does and does not assert about provenance.</li>
+  <li><b>Related work</b> — vaccine-match genomics; provenance and reproducibility in computational biology; the gap between them.</li>
+  <li><b>Method</b> — corpus assembly; role classification; provenance verification; extraction and validation gate; distance metric; the pre-registered decision rule.</li>
+  <li><b>Results</b> — provenance verdicts; Phase 0; distances; benchmark; epitope overlay; the reproduction.</li>
+  <li><b>Threats to validity</b> — every item in §7, stated as such. This section is where the paper earns trust.</li>
+  <li><b>Generalisation</b> — the provenance-linting tool; other literatures.</li>
+  <li><b>Conclusion</b> — the two-regime result: distributions robust, exact counts not.</li>
+  <li><b>Artifact availability</b> — scripts, corpus.csv, provenance.csv, distance tables.</li>
+</ol>
+
+<h2 id="ask"><span class="n">11</span>What I need you to obtain</h2>
+<p class="small">Ordered by how much each raises the ceiling of the paper. Everything in Tier 1 and 2 is blocked from this container — I tested each host.</p>
+
+<h4>Tier 1 — changes what the paper can claim</h4>
+<table>
+<thead><tr><th>#</th><th>Item</th><th>Why it matters</th><th>Blocked host</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Takeda / DENVax patent sequence listings</b> — patent numbers plus the sequence-listing files (the CDC/Inviragen and Takeda filings covering the D2/1-V, D2/3-V, D2/4-V chimeras)</td><td>Lets us compare references against the <b>actual construct</b> instead of inferred donors, and verify the engineered-substitution list — one entry of which already failed. <b>Highest value item.</b></td><td><code>patents.google.com</code>, <code>worldwide.espacenet.com</code>, <code>patentscope.wipo.int</code></td></tr>
+<tr><td>2</td><td><b>Scopus + Web of Science search exports</b> (CSV) for the three brief queries, 2020→</td><td>Closes the one acknowledged corpus-completeness gap. A reviewer will ask. 30% of your grade is references.</td><td><code>www.scopus.com</code>, <code>api.elsevier.com</code></td></tr>
+<tr><td>3</td><td><b>Velasco 2024 supplementary tables S1–S5</b> (XLSX) <b>and its 127 study accessions</b></td><td>Lets us reproduce that paper's reported 24/25/36/12 counts against <em>its own</em> sequences — a second independent reproduction.</td><td><code>journals.plos.org</code></td></tr>
+</tbody>
+</table>
+
+<h4>Tier 2 — strengthens methodology</h4>
+<table>
+<thead><tr><th>#</th><th>Item</th><th>Why</th><th>Blocked host</th></tr></thead>
+<tbody>
+<tr><td>4</td><td><b>IEDB dengue E epitope export</b></td><td>Replaces our corpus-derived epitope list (10 positions) with a comprehensive one, making §5.4 defensible rather than indicative</td><td><code>iedb.org</code></td></tr>
+<tr><td>5</td><td><b>PMID 37011104 Table S3</b> (India — vaccine strain accessions)</td><td>Resolves one of the two unverifiable comparisons</td><td><code>journals.plos.org</code></td></tr>
+<tr><td>6</td><td><b>Paywalled corpus papers</b>: PMID 40975348, 41579705, 34549976, 37532611</td><td>4 papers screened but with no retrievable full text</td><td>publisher sites</td></tr>
+<tr><td>7</td><td><b>EMA EPAR / WHO prequalification dossier for Qdenga</b></td><td>Regulatory filings sometimes state donor accessions or construct details the papers do not</td><td><code>www.ema.europa.eu</code>, <code>www.who.int</code></td></tr>
+</tbody>
+</table>
+
+<h4>Tier 3 — optional</h4>
+<ul class="small">
+<li><b>Nextclade dengue dataset</b> (GitHub API access is not enabled for this session) — only if you prefer it over the GenBank-label panels I am about to build. I do not think you need it.</li>
+<li><b>Author correspondence</b>: PMID 40862147 — which accession did they use as the TAK-003 reference for their Hamming-distance analysis? It is not in the paper.</li>
+<li><b>Your institution's IEEE style file</b>, if your course mandates a specific variant.</li>
+</ul>
+
+<div class="panel">
+<h4>Easiest way to hand these over</h4>
+<p style="margin-bottom:0">Drop files into the repository (a <code>refs/</code> folder is fine) and push, or paste accession lists / patent numbers directly into the session. For the blocked hosts, the alternative is to allow them for this cloud environment — say the word and I will request that instead, but downloading them yourself is faster.</p>
+</div>
+
+<h2 id="rep"><span class="n">12</span>Reproducibility</h2>
+<p class="small">Every number in this document regenerates from the repository. No sequence, coordinate, or strain identity was taken from memory; each is derived from a primary record and the derivation is stated in the script that performs it.</p>
+<table>
+<thead><tr><th>Script</th><th>Produces</th></tr></thead>
+<tbody>
+<tr><td><code>compare_denv1_refs.py</code></td><td>Phase 0 — the DENV-1 difference counts (§5.1)</td></tr>
+<tr><td><code>phase1_pubmed_search.py</code> → <code>phase1_build_corpus.py</code></td><td><code>corpus.csv</code> — role classification (§4.4)</td></tr>
+<tr><td><code>phase2_provenance.py</code></td><td><code>provenance.csv</code> — verdicts (§4.2)</td></tr>
+<tr><td><code>phase2_huang2013.py</code></td><td>Construction-paper reading (§4.1)</td></tr>
+<tr><td><code>phase3_download.py</code></td><td>2,168 genomes + exact query parameters</td></tr>
+<tr><td><code>phase4_extract.py</code></td><td>prM-E extraction + validation gate (§6.2)</td></tr>
+<tr><td><code>phase4_distances.py</code></td><td>Distance tables, benchmark, epitope overlay (§5.2–5.5)</td></tr>
+<tr><td><code>phase5_validation.py</code></td><td>Negative control + the reproduction (§6)</td></tr>
+</tbody>
+</table>
+<p class="small">Environment: Linux, Python 3.13, Biopython 1.88, pandas 3.0.5, SciPy, MAFFT v7.526. Data from NCBI Entrez, NCBI Virus, PubMed Central. Full prose version in <code>findings.md</code>.</p>
+
+<hr>
+<p class="small" style="color:var(--ink3)">Prepared for the COMP6696001 proposal presentation. Figures current as of the audit run; the between-genotype benchmark in §5.3 is the proxy described in §7 and is being replaced by the label-based method in §8.1.</p>
+
+</div>
+</body>
+</html>
