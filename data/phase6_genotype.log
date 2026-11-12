@@ -1,0 +1,66 @@
+
+[DENV-1]
+  harvested 1533 labelled full-length records
+  genotypes: {'V': np.int64(987), 'I': np.int64(437), 'III': np.int64(67), 'IV': np.int64(40), 'II': np.int64(2)}
+  panel: 347 records over 4 genotypes (cap 120/genotype, min 4)
+      batch 1/3
+      batch 2/3
+      batch 3/3
+  panel E extracted: 324
+      MAFFT -> combined_DENV1_E.aln.fasta
+  aligned 1094 sequences, 1493 columns (324 panel, 770 circulating)
+  assigned: {np.str_('I'): np.int64(661), np.str_('IV'): np.int64(109)}
+  assignments with margin < 0.005 (ambiguous): 2/770
+  BETWEEN-GENOTYPE (real labels): median 0.09293, IQR 0.00606 (Q1 0.09024, Q3 0.09630), n=72049 pairs
+  within-genotype: median 0.01347, n=224016 pairs
+  decision rule vs real labels: spread 0.00337 / IQR 0.00606 = 0.556 -> rule does not fire
+
+[DENV-2]
+  harvested 1620 labelled full-length records
+  genotypes: {'II': np.int64(635), 'III': np.int64(565), 'Cosmopolitan': np.int64(287), 'Asian/American': np.int64(74), 'American': np.int64(27), 'Asian II': np.int64(11), 'Asian I': np.int64(11), 'Asian': np.int64(6), 'IV': np.int64(3), 'V': np.int64(1)}
+  panel: 489 records over 8 genotypes (cap 120/genotype, min 4)
+      batch 1/4
+      batch 2/4
+      batch 3/4
+      batch 4/4
+  panel E extracted: 482
+      MAFFT -> combined_DENV2_E.aln.fasta
+  aligned 1100 sequences, 1489 columns (482 panel, 618 circulating)
+  assigned: {np.str_('Cosmopolitan'): np.int64(298), np.str_('Asian'): np.int64(272), np.str_('II'): np.int64(46), np.str_('Asian/American'): np.int64(2)}
+  assignments with margin < 0.005 (ambiguous): 8/618
+  BETWEEN-GENOTYPE (real labels): median 0.08620, IQR 0.00404 (Q1 0.08418, Q3 0.08822), n=108508 pairs
+  within-genotype: median 0.01953, n=82145 pairs
+  decision rule vs real labels: spread 0.00067 / IQR 0.00404 = 0.167 -> rule does not fire
+
+[DENV-3]
+  harvested 294 labelled full-length records
+  genotypes: {'III': np.int64(182), 'I': np.int64(101), 'II': np.int64(11)}
+  panel: 232 records over 3 genotypes (cap 120/genotype, min 4)
+  aligned 519 sequences, 1479 columns (231 panel, 288 circulating)
+  assigned: {np.str_('I'): np.int64(239), np.str_('III'): np.int64(47), np.str_('II'): np.int64(2)}
+  assignments with margin < 0.005 (ambiguous): 0/288
+  BETWEEN-GENOTYPE (real labels): median 0.08857, IQR 0.00609 (Q1 0.08519, Q3 0.09128), n=11805 pairs
+  within-genotype: median 0.02772, n=29523 pairs
+  decision rule vs real labels: spread nan / IQR 0.00609 = nan -> not testable - one TAK-003 candidate reference only
+
+[DENV-4]
+  harvested 184 labelled full-length records
+  genotypes: {'II': np.int64(147), 'I': np.int64(37)}
+  panel: 157 records over 2 genotypes (cap 120/genotype, min 4)
+      batch 1/2
+      batch 2/2
+  panel E extracted: 157
+      MAFFT -> combined_DENV4_E.aln.fasta
+  aligned 543 sequences, 1486 columns (157 panel, 386 circulating)
+  assigned: {np.str_('I'): np.int64(239), np.str_('II'): np.int64(147)}
+  assignments with margin < 0.005 (ambiguous): 0/386
+  BETWEEN-GENOTYPE (real labels): median 0.09360, IQR 0.00404 (Q1 0.09158, Q3 0.09562), n=35133 pairs
+  within-genotype: median 0.02492, n=39172 pairs
+  decision rule vs real labels: spread nan / IQR 0.00404 = nan -> not testable - one TAK-003 candidate reference only
+
+wrote data/genotype/genotype_benchmark.csv
+wrote data/genotype/phase6_report.md
+
+real	0m50.041s
+user	0m46.869s
+sys	0m1.983s

@@ -165,7 +165,7 @@ a{color:var(--accent2)}
 <div class="panel flag">
   <h4>The two-sided result — this is the honest headline, and the stronger paper</h4>
   <p><b>Provenance is wrong.</b> One reference is a lab-attenuated passage derivative; another is the unattenuated parent the vaccine was attenuated <em>from</em>. The true DENV-1 donor record is cited by nobody.</p>
-  <p><b>But the distance distributions are robust.</b> Under a decision rule fixed in advance, swapping between TAK-003 candidate references moves distances 6–17× <em>less</em> than natural between-genotype variation. The rule does not fire.</p>
+  <p><b>But the distance distributions are robust.</b> Under a decision rule fixed in advance, swapping between TAK-003 candidate references moves distances 2–6× <em>less</em> than natural between-genotype variation. The rule does not fire.</p>
   <p><b>Exact published counts are not robust.</b> A paper's stated &ldquo;100% nucleotide identity&rdquo; becomes 99.93% under a different, equally-cited reference.</p>
   <p class="small" style="margin-bottom:0">Resisting the temptation to report only the first half is what makes this defensible. A reviewer who re-ran the pipeline would find the second half immediately.</p>
 </div>
@@ -193,7 +193,7 @@ a{color:var(--accent2)}
 <tr><td>RQ1</td><td>Which accessions do published vaccine-match studies use as the TAK-003 reference, and in what role?</td><td><span class="tag t-ok">answered</span></td></tr>
 <tr><td>RQ2</td><td>Do those accessions correspond to the documented donor viruses?</td><td><span class="tag t-ok">answered</span></td></tr>
 <tr><td>RQ3</td><td>Does the choice of reference change the measured distance between circulating viruses and the vaccine?</td><td><span class="tag t-ok">answered</span></td></tr>
-<tr><td>RQ4</td><td>Is the effect large relative to natural between-genotype variation?</td><td><span class="tag t-warn">answered, benchmark being hardened</span></td></tr>
+<tr><td>RQ4</td><td>Is the effect large relative to natural between-genotype variation?</td><td><span class="tag t-ok">answered — benchmark now label-based</span></td></tr>
 <tr><td>RQ5</td><td>Does the substitution affect antibody-epitope positions, where mismatch would be biologically consequential?</td><td><span class="tag t-ok">answered — no</span></td></tr>
 <tr><td>RQ6</td><td>Can published mismatch counts be reproduced from the papers' own stated inputs?</td><td><span class="tag t-ok">answered — yes, exactly</span></td></tr>
 </tbody>
@@ -278,15 +278,29 @@ a{color:var(--accent2)}
 <h3>5.3 &nbsp;The decision rule, fixed before any result was seen</h3>
 <blockquote>Reference choice matters if the between-reference spread is comparable to or larger than the between-genotype IQR.</blockquote>
 <table>
-<thead><tr><th>Sero</th><th class="num">Between-ref spread<br><span class="small">TAK-003 candidates</span></th><th class="num">Between-genotype IQR</th><th class="num">Ratio</th><th>Rule fires?</th></tr></thead>
+<thead><tr><th>Sero</th><th class="num">Between-ref spread<br><span class="small">TAK-003 candidates</span></th><th class="num">Between-genotype IQR<br><span class="small">real labels</span></th><th class="num">Ratio</th><th>Rule fires?</th></tr></thead>
 <tbody>
-<tr><td>DENV-1</td><td class="num">0.00337</td><td class="num">0.05993</td><td class="num">0.06</td><td><span class="tag t-neu">no</span></td></tr>
+<tr><td>DENV-1</td><td class="num">0.00337</td><td class="num">0.00606</td><td class="num"><b>0.56</b></td><td><span class="tag t-neu">no</span></td></tr>
 <tr><td>DENV-2</td><td class="num">0.00067</td><td class="num">0.00404</td><td class="num">0.17</td><td><span class="tag t-neu">no</span></td></tr>
 <tr><td>DENV-3</td><td class="num">—</td><td class="num">0.00609</td><td class="num">n/a</td><td>not testable — one candidate only</td></tr>
 <tr><td>DENV-4</td><td class="num">—</td><td class="num">0.00404</td><td class="num">n/a</td><td>not testable — one candidate only</td></tr>
 </tbody>
 </table>
-<p><b>By the pre-registered rule, reference choice does not materially change the distance distribution.</b> The spread is 6–17× smaller than genotype-scale variation.</p>
+<p><b>By the pre-registered rule, reference choice does not materially change the distance distribution.</b> The spread is 2–6× smaller than genotype-scale variation — so the rule does not fire, but for DENV-1 the margin is roughly a factor of two, not an order of magnitude.</p>
+<div class="panel warn">
+  <h4>Benchmark now uses real genotype labels, and one number moved a lot</h4>
+  <p>The figures above come from <b>GenBank-declared genotype labels</b> (Phase 6), not the cluster proxy. Panels: 347 / 489 / 232 / 157 labelled records over 4 / 8 / 3 / 2 genotypes; 2,062 circulating sequences assigned to their nearest panel member, with only 10 assignments ambiguous (margin &lt; 0.005).</p>
+  <table style="margin-bottom:.4rem">
+  <thead><tr><th>Sero</th><th class="num">Cluster proxy IQR</th><th class="num">Real-label IQR</th><th>Agreement</th></tr></thead>
+  <tbody>
+  <tr><td>DENV-1</td><td class="num">0.05993</td><td class="num">0.00606</td><td><span class="tag t-bad">proxy was ~10× too high</span></td></tr>
+  <tr><td>DENV-2</td><td class="num">0.00404</td><td class="num">0.00404</td><td><span class="tag t-ok">identical</span></td></tr>
+  <tr><td>DENV-3</td><td class="num">0.00609</td><td class="num">0.00609</td><td><span class="tag t-ok">identical</span></td></tr>
+  <tr><td>DENV-4</td><td class="num">0.00404</td><td class="num">0.00404</td><td><span class="tag t-ok">identical</span></td></tr>
+  </tbody>
+  </table>
+  <p style="margin-bottom:0">The proxy was exactly right for three serotypes and badly wrong for DENV-1, where it over-split into 13 clusters and inflated the IQR. The DENV-1 ratio therefore moves from 0.06 to <b>0.56</b>. The conclusion is unchanged — but say &ldquo;roughly half the genotype-scale spread&rdquo; for DENV-1, not &ldquo;an order of magnitude below&rdquo;. <b>Within-genotype</b> distances for contrast: 0.01347 / 0.01953 / 0.02772 / 0.02492.</p>
+</div>
 
 <h3>5.4 &nbsp;Epitope overlay — the substitution misses every reported epitope</h3>
 <p>Epitope positions were taken from the corpus papers themselves, each stored with the PMID that states it. The positions that differ between <code>AF180818</code> and <code>AF180817</code> are <b>E-130, 203, 204, 225, 477</b>. The reported DENV-1 epitope positions are <b>E-52, 155, 161, 171</b>. <mark>The overlap is empty.</mark> For DENV-2, PDK-53 and 16681 differ at one nucleotide in E and at <em>no</em> amino acid, so that substitution cannot move any epitope residue.</p>
@@ -380,7 +394,8 @@ a{color:var(--accent2)}
 <div class="panel warn">
 <h4>Uncertain — and the one real methodological weakness</h4>
 <ul style="margin-bottom:0">
-<li><b>The between-genotype benchmark is currently a proxy.</b> Because genotype labels were unavailable, clusters were derived from each serotype's own distance matrix (average linkage, cut at the histogram antimode). The DENV-1 figure rests on 13 clusters whose correspondence to named genotypes was never established. <b>This is being replaced</b> — see §8.</li>
+<li><b class="arrow">RESOLVED.</b> The between-genotype benchmark no longer rests on a proxy: it now uses GenBank-declared genotype labels (Phase 6). The cluster proxy agreed exactly for DENV-2/3/4 and was ~10× too high for DENV-1, which is corrected above.</li>
+<li><b>DENV-2 genotype nomenclature is mixed.</b> Submitters use both Roman numerals (II, III) and named clades (Cosmopolitan, Asian/American, American) for the same virus. Those are two conventions, so some DENV-2 panel entries may be the same clade under two labels, which would make a few &ldquo;between-genotype&rdquo; pairs actually within-genotype. That the DENV-2 IQR matches the independent cluster proxy exactly is reassuring but not conclusive.</li>
 <li><b><code>U87412</code>'s VV45R clone identity is unverifiable</b> — the record says <code>PDK-53</code>; no record anywhere states VV45R.</li>
 <li><b>Huang 2013's DENV-4 strain number</b>: <code>1034</code> once, <code>1036</code> four times.</li>
 <li><b>Scopus was never searched</b> — no access. The corpus is PubMed-only.</li>
@@ -393,9 +408,10 @@ a{color:var(--accent2)}
 
 <h3>8.1 &nbsp;Immediately in progress</h3>
 <div class="panel note">
-<h4>Hardening the genotype benchmark <span class="tag t-warn">next</span></h4>
+<h4>Hardening the genotype benchmark <span class="tag t-ok">done</span></h4>
 <p>RQ4 depends on the between-genotype IQR, currently a data-derived proxy. Feasibility is now confirmed: stripping records whose &ldquo;genotype&rdquo; field merely restates the serotype leaves roughly <b>1,530 / 1,580 / 294 / 182</b> full-length records for DENV-1/2/3/4 carrying genuine genotype labels (I–V, Cosmopolitan, Asian, American) in GenBank's own annotation.</p>
-<p style="margin-bottom:0"><b>Method:</b> build per-serotype genotype reference panels from those self-declared labels, assign each of the 2,168 circulating sequences to its nearest panel member, and recompute the between-genotype IQR from real labels. The cluster-based figure is retained as a sensitivity analysis — if the two agree, the conclusion is far stronger than either alone.</p>
+<p><b>Method:</b> per-serotype panels built from those self-declared labels; each circulating sequence assigned to its nearest panel member; between-genotype IQR recomputed from real labels, with the cluster figure retained as a sensitivity analysis.</p>
+<p style="margin-bottom:0"><b>Result:</b> executed (<code>phase6_genotype.py</code>). The two methods agree exactly for DENV-2, DENV-3 and DENV-4, and diverge ~10× for DENV-1 where the proxy over-split. Conclusion unchanged, DENV-1 margin tightened to 0.56. <b>Having both methods agree on three of four serotypes is a stronger sensitivity result than either method alone</b> — this belongs in the paper's threats-to-validity section.</p>
 </div>
 
 <h3>8.2 &nbsp;Highest-value extension</h3>
@@ -516,12 +532,13 @@ a{color:var(--accent2)}
 <tr><td><code>phase4_extract.py</code></td><td>prM-E extraction + validation gate (§6.2)</td></tr>
 <tr><td><code>phase4_distances.py</code></td><td>Distance tables, benchmark, epitope overlay (§5.2–5.5)</td></tr>
 <tr><td><code>phase5_validation.py</code></td><td>Negative control + the reproduction (§6)</td></tr>
+<tr><td><code>phase6_genotype.py</code></td><td>Label-based genotype panels, assignment, real between-genotype IQR (§5.3)</td></tr>
 </tbody>
 </table>
 <p class="small">Environment: Linux, Python 3.13, Biopython 1.88, pandas 3.0.5, SciPy, MAFFT v7.526. Data from NCBI Entrez, NCBI Virus, PubMed Central. Full prose version in <code>findings.md</code>.</p>
 
 <hr>
-<p class="small" style="color:var(--ink3)">Prepared for the COMP6696001 proposal presentation. Figures current as of the audit run; the between-genotype benchmark in §5.3 is the proxy described in §7 and is being replaced by the label-based method in §8.1.</p>
+<p class="small" style="color:var(--ink3)">Prepared for the COMP6696001 proposal presentation. All figures current. The between-genotype benchmark in §5.3 uses GenBank-declared genotype labels (Phase 6), with the Phase 4 cluster method retained as a sensitivity analysis.</p>
 
 </div>
 </body>

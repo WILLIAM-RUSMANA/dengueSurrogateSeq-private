@@ -1,0 +1,490 @@
+accession,genotype,raw_label,country,year,length
+HM582099.1,American,genotype: American ,Fiji,1971,10714
+HM582100.1,American,genotype: American ,Fiji,1971,10713
+HM582101.1,American,genotype: American ,Fiji,1971,10694
+HM582102.1,American,genotype: American ,New Caledonia,1971,10713
+HM582103.1,American,genotype: American ,New Caledonia,1972,10713
+HM582104.1,American,genotype: American ,USA,1972,10713
+HM582105.1,American,genotype: American ,USA,1972,10713
+HM582106.1,American,genotype: American ,USA,1972,10714
+HM582107.1,American,genotype: American ,USA,1972,10713
+HM582108.1,American,genotype: American ,French Polynesia,1972,10713
+HM582109.1,American,genotype: American ,French Polynesia,1971,10681
+HM582110.1,American,genotype: American ,French Polynesia,1973,10713
+HM582111.1,American,genotype: American ,Tonga,1974,10713
+HM582112.1,American,genotype: American ,Tonga,1974,10714
+HM582113.1,American,genotype: American ,Tonga,1974,10713
+HM582114.1,American,genotype: American ,Tonga,1974,10652
+HM582115.1,American,genotype: American ,Tonga,1974,10713
+HM582116.1,American,genotype: American ,Tonga,1974,10713
+HM582117.1,American,genotype: American ,Tonga,1974,10714
+JQ686088.2,American,genotype: American ,Brazil,,10393
+JX966379.1,American,genotype: American ,Mexico,1994,10713
+JX966380.1,American,genotype: American ,USA,1969,10712
+MH069496.1,American,genotype: American,Venezuela,2015,10694
+MH069497.1,American,genotype: American,Venezuela,2015,10711
+MH069498.1,American,genotype: American,Venezuela,2015,10704
+MH069499.1,American,genotype: American,Venezuela,2015,10712
+OK469349.1,American,Genotype: American,Samoa,1972,10591
+LC410184.1,Asian,genotype: Asian,Thailand,2016,10671
+LC410185.1,Asian,genotype: Asian,Thailand,2016,10670
+LC410186.1,Asian,genotype: Asian,Thailand,2016,10671
+LC410187.1,Asian,genotype: Asian,Thailand,2017,10671
+LC410188.1,Asian,genotype: Asian,Thailand,2017,10671
+ON398847.1,Asian,Genotype: Asian ,Thailand,1980,10723
+KY672945.1,Asian I,genotype: Asian I,China,2015,10723
+KY672946.1,Asian I,genotype: Asian I,China,2015,10723
+KY672947.1,Asian I,genotype: Asian I,China,2013,10723
+KY672948.1,Asian I,genotype: Asian I,China,2013,10723
+KY672949.1,Asian I,genotype: Asian I,China,2013,10723
+KY672955.1,Asian I,genotype: Asian I,China,2015,10723
+MH888331.1,Asian I,genotype: Asian I,Thailand,2014,10461
+OK469345.1,Asian I,Genotype: Asian I,Myanmar,1985,10680
+OK469348.1,Asian I,Genotype: Asian I,Myanmar,1976,10558
+OK469350.1,Asian I,Genotype: Asian I,Thailand,1990,10676
+OK469351.1,Asian I,Genotype: Asian I,Myanmar,1995,10676
+KF744399.1,Asian II,genotype: Asian II,Philippines,1998,10176
+KF744400.1,Asian II,genotype: Asian II,Philippines,2000,10176
+KF744401.1,Asian II,genotype: Asian II,Philippines,2000,10176
+KF744402.1,Asian II,genotype: Asian II,Philippines,2000,10176
+KF744403.1,Asian II,genotype: Asian II,Philippines,1995,10176
+KF744404.1,Asian II,genotype: Asian II,Philippines,1996,10176
+KF744405.1,Asian II,genotype: Asian II,Philippines,1996,10176
+KF744406.1,Asian II,genotype: Asian II,Philippines,1995,10176
+KF744407.1,Asian II,genotype: Asian II,Philippines,1996,10176
+KF744408.1,Asian II,genotype: Asian II,Philippines,2005,10176
+OK469347.1,Asian II,Genotype: Asian II,Palau,1988,10680
+HQ999999.1,Asian/American,genotype: American/Asian,Guatemala,2009,10725
+JX286516.1,Asian/American,genotype: American/Asian,Brazil,2010,10542
+JX286517.1,Asian/American,genotype: American/Asian,Brazil,2010,10539
+JX286518.1,Asian/American,genotype: American/Asian,Brazil,2010,10544
+JX286519.1,Asian/American,genotype: American/Asian,Brazil,2010,10540
+JX286520.1,Asian/American,genotype: American/Asian,Brazil,2010,10598
+JX286521.1,Asian/American,genotype: American/Asian,Brazil,2010,10597
+JX286522.1,Asian/American,genotype: American/Asian,Brazil,2010,10599
+JX286523.1,Asian/American,genotype: American/Asian,Brazil,2010,10611
+JX286524.1,Asian/American,genotype: American/Asian,Brazil,2010,10587
+JX286525.1,Asian/American,genotype: American/Asian,Brazil,2010,10596
+JX286526.1,Asian/American,genotype: American/Asian,Brazil,2010,10630
+KP188549.1,Asian/American,genotype: Asian/American,Brazil,2006,10783
+KP188550.1,Asian/American,genotype: Asian/American,Brazil,2008,10708
+KP188551.1,Asian/American,genotype: Asian/American,Brazil,2012,10603
+KP188552.1,Asian/American,genotype: Asian/American,Brazil,2012,10527
+KP188553.1,Asian/American,genotype: Asian/American,Brazil,2013,10403
+KP188554.1,Asian/American,genotype: Asian/American,Brazil,2013,10699
+KP188555.1,Asian/American,genotype: Asian/American,Brazil,2013,10657
+KP188556.1,Asian/American,genotype: Asian/American,Brazil,2013,10526
+KP188569.1,Asian/American,genotype: Asian/American,Brazil,2014,10420
+KY474308.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474309.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474310.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10647
+KY474311.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10647
+KY474312.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474313.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474314.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474315.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474316.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10647
+KY474317.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10647
+KY474318.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474319.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474320.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10647
+KY474321.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10647
+KY474322.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474323.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474324.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474325.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474326.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474327.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474328.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474329.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474330.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474331.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474332.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10647
+KY474333.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10648
+KY474334.1,Asian/American,genotype: AmericanAsian,Ecuador,2014,10460
+MH069495.1,Asian/American,genotype: American/Asian,Venezuela,2015,10619
+MH781013.1,Asian/American,genotype: AsianAmerican,Mexico,2012,10651
+MH781014.1,Asian/American,genotype: AsianAmerican,Mexico,2012,10617
+MH781015.1,Asian/American,genotype: AsianAmerican,Mexico,2012,10705
+MK517773.1,Asian/American,genotype: Asian/American,Brazil,2017,10646
+OK469346.1,Asian/American,Genotype: Asian American,Jamaica,1981,10680
+PP719119.1,Asian/American,Genotype Asian American,Guadeloupe,2007,10279
+PP719120.1,Asian/American,Genotype Asian American,French Guiana,2007,10279
+PP719121.1,Asian/American,Genotype Asian American,Guadeloupe,2012,10279
+PP719122.1,Asian/American,Genotype Asian American,French Guiana,2013,10279
+PP719123.1,Asian/American,Genotype Asian American,French Guiana,2013,10279
+PP719124.1,Asian/American,Genotype Asian American,French Guiana,2013,10279
+PP719125.1,Asian/American,Genotype Asian American,French Guiana,2013,10279
+PP719126.1,Asian/American,Genotype Asian American,French Guiana,2016,10279
+PP719127.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719128.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719129.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719130.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719131.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719132.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719133.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719134.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719135.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+PP719136.1,Asian/American,Genotype Asian American,French Guiana,2019,10693
+PP719137.1,Asian/American,Genotype Asian American,French Guiana,2019,10693
+PP719138.1,Asian/American,Genotype Asian American,French Guiana,2019,10279
+JX475906.1,Cosmopolitan,genotype: Cosmopolitan,India,2009,10670
+KF744397.1,Cosmopolitan,genotype: Cosmopolitan,Philippines,2001,10176
+KF744398.1,Cosmopolitan,genotype: Cosmopolitan,Philippines,2005,10176
+KM279513.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10663
+KM279514.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10679
+KM279515.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279516.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10670
+KM279517.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279518.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279519.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279520.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279521.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279522.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279523.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279524.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279525.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279526.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279527.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10687
+KM279528.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279529.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10700
+KM279530.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279531.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10695
+KM279532.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279533.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279534.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279535.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279536.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279537.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279538.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279539.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279540.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279541.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279542.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279543.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279544.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279545.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279546.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279547.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10670
+KM279548.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279549.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279550.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279551.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279552.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279553.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279554.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279555.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279556.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279557.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10724
+KM279558.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279559.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279560.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279561.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279562.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279563.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279564.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279565.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279566.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279567.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279568.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279569.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279570.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279571.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279572.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279573.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279574.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10322
+KM279575.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279576.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279577.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279578.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279579.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279580.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2013,10322
+KM279581.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279582.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279583.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10695
+KM279584.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10634
+KM279585.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10273
+KM279586.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2011,10723
+KM279587.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279588.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279589.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10675
+KM279590.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279591.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279592.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279593.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279594.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279595.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279596.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10682
+KM279597.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279598.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279599.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279600.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279601.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2012,10723
+KM279602.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2008,10176
+KM279603.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2007,10176
+KM279604.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2008,10176
+KM279605.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2009,10176
+KM279606.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2010,10176
+KM279607.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2010,10176
+KM279608.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2010,10176
+KM279609.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2009,10176
+KM279610.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2010,10176
+KP012546.1,Cosmopolitan,genotype: Cosmopolitan,China,2014,10723
+KP723478.1,Cosmopolitan,genotype: Cosmopolitan,China,2014,10583
+KR779782.1,Cosmopolitan,genotype: Cosmopolitan,Singapore,2007,10723
+KX452015.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10796
+KX452016.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10575
+KX452017.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10940
+KX452018.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10807
+KX452019.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10692
+KX452020.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10660
+KX452021.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10539
+KX452022.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10667
+KX452023.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10738
+KX452024.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10816
+KX452025.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10785
+KX452026.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10674
+KX452027.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10720
+KX452028.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10708
+KX452029.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10627
+KX452030.1,Cosmopolitan,genotype: Cosmopolitan,Malaysia,2014,10826
+OR235759.1,II,Genotype II,Reunion,2018,10506
+OR235760.1,II,Genotype II,Reunion,2019,10506
+OR235761.1,II,Genotype II,Reunion,2019,10506
+OR235762.1,II,Genotype II,Reunion,2018,10506
+OR235763.1,II,Genotype II,Reunion,2018,10506
+OR235764.1,II,Genotype II,Reunion,2018,10506
+OR235765.1,II,Genotype II,Reunion,2019,10506
+OR235766.1,II,Genotype II,Reunion,2020,10506
+OR235767.1,II,Genotype II,Reunion,2019,10506
+OR235768.1,II,Genotype II,Reunion,2019,10506
+OR235769.1,II,Genotype II,Reunion,2019,10506
+OR235770.1,II,Genotype II,Reunion,2019,10506
+OR235771.1,II,Genotype II,Reunion,2019,10506
+OR235772.1,II,Genotype II,Reunion,2019,10506
+OR235774.1,II,Genotype II,Reunion,2019,10506
+OR235775.1,II,Genotype II,Reunion,2019,10506
+OR235776.1,II,Genotype II,Reunion,2019,10506
+OR235777.1,II,Genotype II,Reunion,2019,10506
+OR235778.1,II,Genotype II,Reunion,2019,10506
+OR235779.1,II,Genotype II,Reunion,2019,10506
+OR235780.1,II,Genotype II,Reunion,2019,10506
+OR235781.1,II,Genotype II,Reunion,2019,10506
+OR235782.1,II,Genotype II,Reunion,2019,10506
+OR235783.1,II,Genotype II,Reunion,2019,10506
+OR235784.1,II,Genotype II,Reunion,2019,10506
+OR235785.1,II,Genotype II,Reunion,2019,10506
+OR235786.1,II,Genotype II,Reunion,2019,10506
+OR235787.1,II,Genotype II,Reunion,2019,10506
+OR235788.1,II,Genotype II,Reunion,2019,10506
+OR235789.1,II,Genotype II,Reunion,2019,10506
+OR235790.1,II,Genotype II,Reunion,2019,10506
+OR235792.1,II,Genotype II,Reunion,2019,10506
+OR235793.1,II,Genotype II,Reunion,2017,10506
+OR235794.1,II,Genotype II,Reunion,2017,10506
+OR235795.1,II,Genotype II,Reunion,2016,10506
+OR235797.1,II,Genotype II,Reunion,2016,10506
+OR235798.1,II,Genotype II,Reunion,2016,10506
+OR235799.1,II,Genotype II,Reunion,2016,10506
+OR235800.1,II,Genotype II,Reunion,2016,10506
+OR235801.1,II,Genotype II,Reunion,2017,10506
+OR235802.1,II,Genotype II,Reunion,2017,10506
+OR235803.1,II,Genotype II,Reunion,2017,10506
+OR235804.1,II,Genotype II,Reunion,2017,10506
+OR235805.1,II,Genotype II,Reunion,2017,10506
+OR235806.1,II,Genotype II,Reunion,2017,10506
+OR235807.1,II,Genotype II,Reunion,2017,10506
+OR235808.1,II,Genotype II,Reunion,2017,10506
+OR235809.1,II,Genotype II,Reunion,2017,10506
+OR235810.1,II,Genotype II,Reunion,2017,10506
+OR235811.1,II,Genotype II,Reunion,2017,10506
+OR235812.1,II,Genotype II,Reunion,2017,10506
+OR235813.1,II,Genotype II,Reunion,2017,10506
+OR235814.1,II,Genotype II,Reunion,2017,10506
+OR235815.1,II,Genotype II,Reunion,2017,10506
+OR235816.1,II,Genotype II,Reunion,2017,10506
+OR235817.1,II,Genotype II,Reunion,2017,10506
+OR235818.1,II,Genotype II,Reunion,2017,10506
+OR235819.1,II,Genotype II,Reunion,2020,10506
+OR235820.1,II,Genotype II,Reunion,2020,10506
+OR235821.1,II,Genotype II,Reunion,2020,10506
+OR235822.1,II,Genotype II,Reunion,2020,10506
+OR235823.1,II,Genotype II,Reunion,2020,10506
+OR235824.1,II,Genotype II,Reunion,2020,10506
+OR235825.1,II,Genotype II,Reunion,2020,10506
+OR235826.1,II,Genotype II,Reunion,2020,10506
+OR235827.1,II,Genotype II,Reunion,2020,10506
+OR235828.1,II,Genotype II,Reunion,2020,10506
+OR235829.1,II,Genotype II,Reunion,2020,10506
+OR235830.1,II,Genotype II,Reunion,2020,10506
+OR235831.1,II,Genotype II,Reunion,2020,10506
+OR235832.1,II,Genotype II,Reunion,2020,10507
+OR235833.1,II,Genotype II,Reunion,2020,10506
+OR235834.1,II,Genotype II,Reunion,2019,10506
+OR235835.1,II,Genotype II,Reunion,2019,10506
+OR235836.1,II,Genotype II,Reunion,2019,10506
+OR235837.1,II,Genotype II,Reunion,2019,10506
+OR235838.1,II,Genotype II,Reunion,2019,10506
+OR235839.1,II,Genotype II,Reunion,2019,10506
+OR235840.1,II,Genotype II,Reunion,2019,10506
+OR235841.1,II,Genotype II,Reunion,2019,10506
+OR235842.1,II,Genotype II,Reunion,2018,10506
+OR235843.1,II,Genotype II,Reunion,2019,10506
+OR235844.1,II,Genotype II,Reunion,2019,10506
+OR235845.1,II,Genotype II,Reunion,2019,10506
+OR235846.1,II,Genotype II,Reunion,2019,10506
+OR235847.1,II,Genotype II,Reunion,2019,10506
+OR235848.1,II,Genotype II,Reunion,2019,10506
+OR235849.1,II,Genotype II,Reunion,2019,10506
+OR235850.1,II,Genotype II,Reunion,2019,10506
+OR235851.1,II,Genotype II,Reunion,2019,10506
+OR235853.1,II,Genotype II,Reunion,2019,10506
+OR235854.1,II,Genotype II,Reunion,2019,10506
+OR235855.1,II,Genotype II,Reunion,2019,10506
+OR235856.1,II,Genotype II,Reunion,2019,10506
+OR235857.1,II,Genotype II,Reunion,2019,10506
+OR235858.1,II,Genotype II,Reunion,2019,10506
+OR235859.1,II,Genotype II,Reunion,2019,10506
+OR235860.1,II,Genotype II,Reunion,2019,10506
+OR235861.1,II,Genotype II,Reunion,2018,10506
+OR235862.1,II,Genotype II,Reunion,2019,10506
+OR235863.1,II,Genotype II,Reunion,2019,10506
+OR235864.1,II,Genotype II,Reunion,2019,10506
+OR235865.1,II,Genotype II,Reunion,2019,10506
+OR235866.1,II,Genotype II,Reunion,2019,10506
+OR235867.1,II,Genotype II,Reunion,2018,10506
+OR235868.1,II,Genotype II,Reunion,2019,10506
+OR235869.1,II,Genotype II,Reunion,2019,10506
+OR235870.1,II,Genotype II,Reunion,2019,10506
+OR235871.1,II,Genotype II,Reunion,2019,10506
+OR235872.1,II,Genotype II,Reunion,2019,10506
+OR235873.1,II,Genotype II,Reunion,2019,10506
+OR235874.1,II,Genotype II,Reunion,2019,10506
+OR235875.1,II,Genotype II,Reunion,2019,10506
+OR235876.1,II,Genotype II,Reunion,2019,10506
+OR235877.1,II,Genotype II,Reunion,2018,10506
+OR235878.1,II,Genotype II,Reunion,2019,10515
+OR235879.1,II,Genotype II,Reunion,2019,10506
+OR235880.1,II,Genotype II,Reunion,2019,10506
+OR235881.1,II,Genotype II,Reunion,2019,10506
+OR235882.1,II,Genotype II,Reunion,2019,10506
+MT929585.1,III,genotype: III,Brazil,2019,10041
+MT929586.1,III,genotype: III,Brazil,2019,10023
+MT929587.1,III,genotype: III,Brazil,2019,10032
+MT929588.1,III,genotype: III,Brazil,2019,10033
+MT929589.1,III,genotype: III,Brazil,2019,10032
+MT929591.1,III,genotype: III,Brazil,2019,10030
+MT929593.1,III,genotype: III,Brazil,2018,10028
+MT929595.1,III,genotype: III,Brazil,2018,10029
+MT929596.1,III,genotype: III,Brazil,2018,10030
+MT929598.1,III,genotype: III,Brazil,2019,10031
+MT929599.1,III,genotype: III,Brazil,2019,10035
+MT929601.1,III,genotype: III,Brazil,2019,10029
+MT929603.1,III,genotype: III,Brazil,2019,10030
+MT929605.1,III,genotype: III,Brazil,2019,10031
+MT929606.1,III,genotype: III,Brazil,2019,10030
+MT929607.1,III,genotype: III,Brazil,2019,10041
+MT929608.1,III,genotype: III,Brazil,2019,10025
+MT929609.1,III,genotype: III,Brazil,2019,10025
+MT929610.1,III,genotype: III,Brazil,2019,10025
+MT929611.1,III,genotype: III,Brazil,2019,10025
+MT929612.1,III,genotype: III,Brazil,2019,10025
+MT929613.1,III,genotype: III,Brazil,2019,10025
+MT929614.1,III,genotype: III,Brazil,2019,10025
+MT929615.1,III,genotype: III,Brazil,2019,10025
+MT929616.1,III,genotype: III,Brazil,2019,10025
+MT929617.1,III,genotype: III,Brazil,2019,10028
+MT929618.1,III,genotype: III,Brazil,2019,10028
+MT929619.1,III,genotype: III,Brazil,2019,10028
+MT929620.1,III,genotype: III,Brazil,2019,10028
+MT929621.1,III,genotype: III,Brazil,2019,10028
+MT929622.1,III,genotype: III,Brazil,2019,10028
+MT929623.1,III,genotype: III,Brazil,2019,10028
+MT929625.1,III,genotype: III,Brazil,2019,10028
+MT929626.1,III,genotype: III,Brazil,2019,10028
+MT929627.1,III,genotype: III,Brazil,2019,10028
+MT929628.1,III,genotype: III,Brazil,2019,10046
+MT929629.1,III,genotype: III,Brazil,2019,10028
+MT929630.1,III,genotype: III,Brazil,2019,10028
+MT929631.1,III,genotype: III,Brazil,2019,10028
+MT929632.1,III,genotype: III,Brazil,2019,10028
+MT929633.1,III,genotype: III,Brazil,2019,10028
+MT929634.1,III,genotype: III,Brazil,2019,10028
+MT929635.1,III,genotype: III,Brazil,2019,10028
+MT929636.1,III,genotype: III,Brazil,2019,10028
+MT929637.1,III,genotype: III,Brazil,2019,10028
+MT929638.1,III,genotype: III,Brazil,2019,10028
+MT929640.1,III,genotype: III,Brazil,2019,10028
+MT929641.1,III,genotype: III,Brazil,2019,10028
+MT929642.1,III,genotype: III,Brazil,2019,10028
+MT929643.1,III,genotype: III,Brazil,2019,10028
+MT929644.1,III,genotype: III,Brazil,2019,10028
+MT929645.1,III,genotype: III,Brazil,2019,10028
+MT929646.1,III,genotype: III,Brazil,2019,10025
+MT929647.1,III,genotype: III,Brazil,2019,10025
+MT929648.1,III,genotype: III,Brazil,2019,10046
+MT929649.1,III,genotype: III,Brazil,2019,10028
+MT929650.1,III,genotype: III,Brazil,2019,10028
+MT929651.1,III,genotype: III,Brazil,2019,10027
+MT929652.1,III,genotype: III,Brazil,2019,10028
+MT929653.1,III,genotype: III,Brazil,2019,10028
+MT929654.1,III,genotype: III,Brazil,2019,10028
+MT929655.1,III,genotype: III,Brazil,2019,10028
+MT929656.1,III,genotype: III,Brazil,2019,10028
+MT929657.1,III,genotype: III,Brazil,2019,10028
+MT929658.1,III,genotype: III,Brazil,2019,10028
+MT929660.1,III,genotype: III,Brazil,2019,10028
+MT929661.1,III,genotype: III,Brazil,2019,10028
+MT929662.1,III,genotype: III,Brazil,2019,10028
+MT929663.1,III,genotype: III,Brazil,2019,10028
+MT929664.1,III,genotype: III,Brazil,2019,10028
+MT929666.1,III,genotype: III,Brazil,2019,10028
+MT929667.1,III,genotype: III,Brazil,2019,10028
+MT929668.1,III,genotype: III,Brazil,2019,10028
+MT929669.1,III,genotype: III,Brazil,2019,10028
+MT929670.1,III,genotype: III,Brazil,2019,10028
+MT929672.1,III,genotype: III,Brazil,2019,10028
+MT929673.1,III,genotype: III,Brazil,2019,10028
+MT929675.1,III,genotype: III,Brazil,2019,10028
+MT929676.1,III,genotype: III,Brazil,2019,10028
+MT929677.1,III,genotype: III,Brazil,2019,10028
+MT929679.1,III,genotype: III,Brazil,2019,10028
+MT929680.1,III,genotype: III,Brazil,2019,10028
+MT929681.1,III,genotype: III,Brazil,2019,10028
+MT929682.1,III,genotype: III,Brazil,2019,10026
+MT929684.1,III,genotype: III,Brazil,2019,10028
+MT929685.1,III,genotype: III,Brazil,2019,10028
+MT929686.1,III,genotype: III,Brazil,2019,10028
+MT929688.1,III,genotype: III,Brazil,2019,10028
+MT929689.1,III,genotype: III,Brazil,2019,10028
+MT929690.1,III,genotype: III,Brazil,2019,10028
+MT929691.1,III,genotype: III,Brazil,2019,10028
+MT929692.1,III,genotype: III,Brazil,2019,10028
+MT929693.1,III,genotype: III,Brazil,2019,10028
+MT929694.1,III,genotype: III,Brazil,2019,10046
+MT929695.1,III,genotype: III,Brazil,2019,10028
+MT929696.1,III,genotype: III,Brazil,2019,10028
+MT929697.1,III,genotype: III,Brazil,2019,10028
+MT929698.1,III,genotype: III,Brazil,2019,10028
+MT929699.1,III,genotype: III,Brazil,2019,10020
+MT929700.1,III,genotype: III,Brazil,2019,10028
+MT929701.1,III,genotype: III,Brazil,2019,10028
+MT929702.1,III,genotype: III,Brazil,2019,10028
+MT929703.1,III,genotype: III,Brazil,2019,10028
+MT929704.1,III,genotype: III,Brazil,2019,10028
+MT929705.1,III,genotype: III,Brazil,2019,10028
+MT929706.1,III,genotype: III,Brazil,2019,10028
+MT929707.1,III,genotype: III,Brazil,2019,10028
+MT929708.1,III,genotype: III,Brazil,2019,10028
+MT929709.1,III,genotype: III,Brazil,2019,10028
+MT929710.1,III,genotype: III,Brazil,2019,10028
+MT929711.1,III,genotype: III,Brazil,2019,10028
+MT929712.1,III,genotype: III,Brazil,2019,10028
+MT929713.1,III,genotype: III,Brazil,2019,10028
+MT929714.1,III,genotype: III,Brazil,2019,10028
+MT929715.1,III,genotype: III,Brazil,2016,10046
+MT929716.1,III,genotype: III,Brazil,2016,10028
+MT929717.1,III,genotype: III,Brazil,2016,10028
+MT929718.1,III,genotype: III,Brazil,2018,10028
+MT929719.1,III,genotype: III,Brazil,2018,10028
+MT929720.1,III,genotype: III,Brazil,2018,10028

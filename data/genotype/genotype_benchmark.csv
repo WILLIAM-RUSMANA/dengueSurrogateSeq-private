@@ -1,0 +1,5 @@
+ambiguous_margin_lt_0.005,assigned_genotype_counts,between_genotype_iqr,between_genotype_median,between_genotype_q1,between_genotype_q3,between_reference_spread_tak003,circulating_assigned,decision_rule,panel_cap_per_genotype,panel_genotypes,panel_records,phase4_cluster_proxy_iqr,serotype,spread_over_iqr,within_genotype_median
+2,I=661; IV=109,0.006061,0.092929,0.090236,0.096296,0.003367,770,rule does not fire,120,4,324,0.059933,DENV-1,0.5556,0.013468
+8,Cosmopolitan=298; Asian=272; II=46; Asian/American=2,0.004040,0.086195,0.084175,0.088215,0.000673,618,rule does not fire,120,6,482,0.004040,DENV-2,0.1666,0.019529
+0,I=239; III=47; II=2,0.006085,0.088573,0.085193,0.091278,,288,not testable - one TAK-003 candidate reference only,120,3,231,0.006085,DENV-3,,0.027721
+0,I=239; II=147,0.004040,0.093603,0.091582,0.095623,,386,not testable - one TAK-003 candidate reference only,120,2,157,0.004040,DENV-4,,0.024916

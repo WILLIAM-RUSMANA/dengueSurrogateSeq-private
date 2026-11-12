@@ -14,6 +14,7 @@ python3 phase3_download.py         # Phase 3
 python3 phase4_extract.py          # Phase 4 steps 1-2
 python3 phase4_distances.py        # Phase 4 steps 3-6
 python3 phase5_validation.py       # Phase 5
+python3 phase6_genotype.py         # Phase 6 -> label-based genotype benchmark
 ```
 
 Environment: Linux container, Python 3.13, biopython 1.88, pandas 3.0.5,
@@ -380,16 +381,17 @@ adjusted afterwards:
 > reference choice matters if the between-reference spread is comparable to or
 > larger than the between-genotype IQR
 
-| serotype | between-ref spread (TAK-003 candidates) | between-cluster IQR | ratio | rule fires? |
+| serotype | between-ref spread (TAK-003 candidates) | between-genotype IQR (real labels) | ratio | rule fires? |
 |---|---|---|---|---|
-| DENV-1 | 0.00337 | 0.05993 | 0.06 | **no** |
+| DENV-1 | 0.00337 | 0.00606 | 0.56 | **no** |
 | DENV-2 | 0.00067 | 0.00404 | 0.17 | **no** |
 | DENV-3 | — (one candidate only) | 0.00609 | n/a | not testable |
 | DENV-4 | — (one candidate only) | 0.00404 | n/a | not testable |
 
 **By the pre-fixed rule, reference choice among the TAK-003 candidate
-accessions does not matter for DENV-1 or DENV-2**: the spread is 6× to 17×
-smaller than the between-genotype benchmark. For DENV-3 and DENV-4 the rule is
+accessions does not matter for DENV-1 or DENV-2**: the spread is 2× to 6×
+smaller than the between-genotype benchmark. For DENV-1 the margin is about a
+factor of two, not an order of magnitude. For DENV-3 and DENV-4 the rule is
 not testable, because only one TAK-003 reference accession exists in the
 literature for each.
 
@@ -398,6 +400,52 @@ the scale of a distance *distribution* measured against genotype-scale
 variation, swapping one TAK-003 candidate for another is a small effect. At the
 scale of an exact published *count*, it changes the number — 0 becomes 1, 1
 becomes 2, and a stated "100% identity" becomes 99.93%.
+
+---
+
+## Phase 6 — label-based genotype benchmark (replaces the cluster proxy)
+
+Phase 4's benchmark used clusters derived from each serotype's own distance
+matrix, because NCBI Virus genotype labels were unusable *within the Phase 3
+country/date window*. Searching GenBank globally changes that: once labels
+that merely restate the serotype are discarded, enough records carry a genuine
+genotype designation in their own annotation to form reference panels.
+
+Panels (cap 120 records per genotype, minimum 4 to form a panel):
+
+| serotype | labelled records found | panel | genotypes | ambiguous assignments |
+|---|---|---|---|---|
+| DENV-1 | 1533 | 347 | 4 | 2 / 770 |
+| DENV-2 | 1620 | 489 | 8 | 8 / 618 |
+| DENV-3 | 294 | 232 | 3 | 0 / 288 |
+| DENV-4 | 184 | 157 | 2 | 0 / 386 |
+
+Each circulating sequence takes the genotype of its nearest panel member;
+"ambiguous" means the margin to the nearest member of a *different* genotype
+was under 0.005.
+
+| serotype | cluster proxy IQR | real-label IQR | within-genotype median | agreement |
+|---|---|---|---|---|
+| DENV-1 | 0.05993 | **0.00606** | 0.01347 | proxy ~10x too high |
+| DENV-2 | 0.00404 | **0.00404** | 0.01953 | identical |
+| DENV-3 | 0.00609 | **0.00609** | 0.02772 | identical |
+| DENV-4 | 0.00404 | **0.00404** | 0.02492 | identical |
+
+The proxy was exactly right for three serotypes and wrong for DENV-1, where it
+over-split into 13 clusters and inflated the IQR. The DENV-1 decision-rule
+ratio therefore moves from 0.06 to **0.56**. The verdict does not change, but
+the DENV-1 margin is roughly a factor of two rather than an order of
+magnitude.
+
+Two independent methods agreeing exactly on three of four serotypes is a
+stronger sensitivity result than either alone.
+
+Assigned genotype composition of the circulating set:
+
+- DENV-1: I = 661, IV = 109
+- DENV-2: Cosmopolitan = 298, Asian = 272, II = 46, Asian/American = 2
+- DENV-3: I = 239, III = 47, II = 2
+- DENV-4: I = 239, II = 147
 
 ---
 
@@ -416,10 +464,12 @@ becomes 2, and a stated "100% identity" becomes 99.93%.
   the reported DENV-1 epitope positions, and the PDK-53/16681 E difference is
   synonymous.
 - The pre-fixed decision rule does not fire for DENV-1 or DENV-2.
-- NCBI Virus genotype labels are effectively absent: `Genotype_s` carries the
-  serotype digit, and a genotype is parseable from free-text `Note_s` for only
-  3% / 0% / 24% / 3% of DENV-1/2/3/4 records. The brief's between-genotype
-  benchmark could not be built from NCBI labels at all.
+- NCBI Virus genotype labels are effectively absent *within the Phase 3
+  window*: `Genotype_s` carries the serotype digit, and a genotype is
+  parseable from free-text `Note_s` for only 3% / 0% / 24% / 3% of
+  DENV-1/2/3/4 records. Searching GenBank globally recovered enough labelled
+  records to build panels (Phase 6), so this null applies to the sampled
+  window, not to GenBank as a whole.
 
 **Uncertain**
 
@@ -428,12 +478,16 @@ becomes 2, and a stated "100% identity" becomes 99.93%.
   names cannot be settled from the deposits.
 - **Huang 2013's DENV-4 strain number**: `1034` once, `1036` four times. Not
   resolved here.
-- **The between-genotype benchmark is a proxy.** Clusters were derived from
-  each serotype's own distance matrix by average-linkage clustering cut at the
-  antimode of its distance histogram, because genotype labels were
-  unavailable. It is a data-derived stand-in for genotype, not a label-based
-  partition, and the DENV-1 figure in particular rests on 13 clusters whose
-  correspondence to named genotypes was not established.
+- **DENV-2 genotype nomenclature is mixed.** Submitters label DENV-2 with both
+  Roman numerals (II, III) and named clades (Cosmopolitan, Asian/American,
+  American). These are two conventions for the same virus, so some DENV-2
+  panel entries may be the same clade under two different labels, which would
+  make a minority of "between-genotype" pairs actually within-genotype. That
+  the DENV-2 IQR matches the independent cluster proxy exactly is reassuring
+  but not conclusive.
+- **Genotype assignment is nearest-panel-member, not phylogenetic.** It is a
+  distance-based assignment against GenBank-declared labels, not a placement
+  on a reference tree. 10 of 2062 assignments had a margin under 0.005.
 - **AY656170**, cited as the TV003/Butantan DENV-3 reference, is not a viral
   genome: it is `Dengue virus type 3 vector p3(delta30), complete sequence`, a
   15,145 bp circular synthetic record with pBR322 and pGEM-3 backbone and the
