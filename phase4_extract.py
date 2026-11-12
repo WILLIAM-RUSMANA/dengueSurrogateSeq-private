@@ -44,6 +44,8 @@ import csv
 import os
 import re
 import sys
+import time
+import urllib.request
 
 from Bio import Align, SeqIO
 from Bio.Align import substitution_matrices
@@ -86,8 +88,46 @@ _aligner.extend_gap_score = -0.5
 _aligner.mode = "global"
 
 
+EFETCH = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+          "?db=nuccore&id={acc}&rettype=gb&retmode=text")
+
+
+def ensure_genbank(acc):
+    """Fetch a GenBank flatfile into GB_DIR if it is not already there.
+
+    Phase 4 needs the four RefSeq anchors and every candidate reference. Those
+    must be downloadable by this script so the pipeline runs end to end on a
+    fresh clone, rather than depending on a file some earlier step happened to
+    leave behind.
+    """
+    os.makedirs(GB_DIR, exist_ok=True)
+    path = os.path.join(GB_DIR, f"{acc}.gb")
+    if os.path.exists(path) and os.path.getsize(path) > 500:
+        return path
+    print(f"  [fetch] {acc}", file=sys.stderr, flush=True)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(EFETCH.format(acc=acc),
+                                        timeout=120) as r:
+                data = r.read()
+            if len(data) < 200 or b"LOCUS" not in data[:2000]:
+                raise ValueError("response is not a GenBank flatfile")
+            with open(path, "wb") as fh:
+                fh.write(data)
+            time.sleep(1)
+            return path
+        except Exception as exc:  # noqa: BLE001
+            if attempt == 3:
+                print(f"  [fetch] FAILED {acc}: {exc}", file=sys.stderr)
+                return None
+            time.sleep(2 ** (attempt + 1))
+    return None
+
+
 def anchor_spec(acc):
     """prM/E/CDS coordinates from the anchor record's own annotation."""
+    if ensure_genbank(acc) is None:
+        sys.exit(f"anchor {acc} could not be fetched; cannot continue")
     rec = SeqIO.read(os.path.join(GB_DIR, f"{acc}.gb"), "genbank")
     cds = next(f for f in rec.features if f.type == "CDS")
     cs, ce = int(cds.location.start), int(cds.location.end)
@@ -336,7 +376,7 @@ def main():
 
         # references, from their GenBank records
         for acc in REFERENCES[sero]:
-            p = os.path.join(GB_DIR, f"{acc}.gb")
+            p = ensure_genbank(acc) or os.path.join(GB_DIR, f"{acc}.gb")
             if not os.path.exists(p):
                 rows.append({"serotype": sero, "name": acc,
                              "source": "reference", "fail_reason":
