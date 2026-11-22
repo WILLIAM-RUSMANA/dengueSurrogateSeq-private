@@ -93,6 +93,53 @@ Configurations from §4.9: **A** sequential, **B** static, **C** dynamic,
   E-83: 280 vs 283). It is a documented difference, not a match.
 * **Engineered residues**: 12 / 12 observed residues equal Phase 4's.
 
+## Benchmark results (4-core single host, 3 repeats, medians)
+
+Full tables: `bench_results/summary.md`; every run: `bench_results/bench_runs.csv`.
+
+* **Parity.** 242 runs compared with the sequential reference: 240 byte-identical
+  (SHA-256 over all 10,947 logical results); the other 2 are the static-partition
+  runs that were left incomplete by a killed worker (below). No complete run
+  differed.
+* **Scheduling.** Dynamic (C) beat static (B) at every worker count on both
+  workloads. At p=4 on the compute workload: C 0.545 s vs B 0.909 s; worker
+  imbalance (max/mean busy) 1.04 vs 1.98. Static blocks follow serotype order, so
+  they are unequal in cost — this is the naive baseline, not the best possible
+  static scheme (round-robin was not tried).
+* **Scalability.** Compute workload, C: S(2)=1.89, S(4)=3.14 (E=0.79); p=8 gives
+  no gain because the host has 4 cores. Sequential A takes 1.4 s, so the absolute
+  saving is about 0.9 s.
+* **Break-even.** With the compute workload the distributed run is no faster than
+  sequential at 25 sequences per serotype (0.96×) and faster from 50 upwards
+  (1.4×), reaching about 2.5× on all 2,062 sequences. Process start-up and queue
+  overhead decide the small end.
+* **Caching.** Effect depends entirely on retrieval cost. On the compute
+  workload (local file reads) it is **not distinguishable from noise**: D 0.516 s
+  vs C 0.545 s at p=4, ranges overlapping. Upstream requests fall from 517 to
+  24–36 (hit ratio ≈0.97) and to 0 on a warm cache. On the *simulated-latency*
+  workload C 4.59 s → D 0.76 s at p=4, but that size of gain is set by the
+  30 ms parameter I chose, so it shows the mechanism works, not how NCBI behaves.
+  Upstream requests rise with worker count (24 at p=1, 36 at p=8, for 21 distinct
+  accessions) because two workers can miss the same key at once.
+* **Granularity.** Compute workload: batch 1 is slowest (3.55 s, 2,137 tasks),
+  batch 100 fastest (0.50 s); at batch 500 imbalance rises to 1.26. The latency
+  rows (one repeat only) improve with larger batches, but that is confounded:
+  without a cache every compare task re-fetches its references, so bigger batches
+  mean fewer retrievals, not just less queue overhead.
+* **Failure.** Killing one of 4 workers mid-run with dynamic scheduling: all 159
+  tasks completed, 1 task redelivered, output identical to the no-failure run, 0
+  conflicting writes, in every one of the 12 repeats. The wall-time cost is
+  dominated by the lease (set to 2 s): 0.52 s → 2.05 s on the compute workload.
+  With static partitioning and no respawn the dead worker's block is never run
+  (129/159 and 140/159 tasks finished, status `stranded`); with a respawned
+  replacement it completes. "Extra writes" were 0 throughout because a killed
+  worker never acks; the duplicate-delivery path is covered by a unit test
+  (`test_duplicate_delivery_gives_one_logical_result`), not by this experiment.
+
+Run-to-run note: a 5 s `pytest` run briefly overlapped the first repeat of the
+compute scaling experiment; the 3-repeat medians are not materially affected but
+the ranges include it.
+
 ## Limits — read before quoting any number
 
 * **Single host.** Every measurement uses processes on one machine

@@ -1,0 +1,7 @@
+{
+  "host": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "reps": 3,
+  "elapsed_s": 722.8509349822998
+}
