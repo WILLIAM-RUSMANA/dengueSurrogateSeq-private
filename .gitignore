@@ -2,3 +2,8 @@ data/fulltext/
 data/ncbi_virus/*.fasta
 __pycache__/
 *.pyc
+runs/
+*.db
+*.db-wal
+*.db-shm
+bench_results/runs/

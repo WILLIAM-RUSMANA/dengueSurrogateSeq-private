@@ -1,0 +1,2 @@
+biopython>=1.84
+redis>=5.0
