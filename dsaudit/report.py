@@ -137,7 +137,7 @@ def engineered_catalogue(results: dict) -> list[dict]:
 def write_csv(path, rows):
     if not rows:
         return
-    with open(path, "w", newline="") as fh:
+    with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
@@ -170,7 +170,7 @@ def verify_against_legacy(results: dict) -> dict:
 
     # 1. provenance
     legacy = {r["accession"]: r for r in
-              csv.DictReader(open(LEGACY_PROVENANCE_CSV))}
+              csv.DictReader(open(LEGACY_PROVENANCE_CSV, encoding="utf-8", newline=""))}
     mine = accession_verdicts(results)
     bad, checked, inconsistent = [], 0, []
     for acc, e in mine.items():
@@ -208,7 +208,7 @@ def verify_against_legacy(results: dict) -> dict:
         if not os.path.exists(p):
             continue
         n = m = 0
-        for r in csv.DictReader(open(p)):
+        for r in csv.DictReader(open(p, encoding="utf-8", newline="")):
             k = (r["circulating"], r["reference"])
             if k not in mine_d:
                 continue
@@ -235,7 +235,7 @@ def verify_against_legacy(results: dict) -> dict:
            for r in epitope_counts(results)}
     e_ok = e_n = p_ok = p_n = 0
     e_bad, p_bad = [], []
-    for r in csv.DictReader(open(p)):
+    for r in csv.DictReader(open(p, encoding="utf-8", newline="")):
         pos = int(r["position"].split("-")[1])
         if r["construct"] in ("D2/3", "D2/4"):
             mr = eng.get((r["reference"], pos))

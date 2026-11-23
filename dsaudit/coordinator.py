@@ -158,7 +158,8 @@ def run_distributed(cfg: RunConfig, tasks: list):
             redis.Redis.from_url(wcfg["redis_url"]).flushall()
         rstats0 = redis_stats(wcfg["redis_url"])
 
-    ctx = mp.get_context("fork")
+    ctx = mp.get_context(
+        "fork" if "fork" in mp.get_all_start_methods() else "spawn")
     procs: dict[str, mp.Process] = {}
 
     def spawn(i, wid):
@@ -186,7 +187,7 @@ def run_distributed(cfg: RunConfig, tasks: list):
                         if w in procs and procs[w].is_alive()}
                 if live:
                     victim = max(live, key=live.get)
-                    os.kill(procs[victim].pid, signal.SIGKILL)
+                    procs[victim].kill()      # SIGKILL on POSIX, TerminateProcess on Windows
                     kill.update(done=True, time=time.time(), victim=victim,
                                 inflight=live[victim])
                     if cfg.respawn:      # replacement inherits the partition
@@ -323,7 +324,7 @@ def run(cfg: RunConfig, verbose: bool = False) -> dict:
     summary["checksum"] = results_checksum(results)
     summary["n_results"] = len(results)
     os.makedirs(cfg.run_dir, exist_ok=True)
-    with open(os.path.join(cfg.run_dir, "run_summary.json"), "w") as fh:
+    with open(os.path.join(cfg.run_dir, "run_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
     if store:
         store.close()

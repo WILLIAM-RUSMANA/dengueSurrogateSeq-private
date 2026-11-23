@@ -75,7 +75,7 @@ class Dataset:
             seq = "".join(buf).upper()
             (refs if "reference" in desc else circ)[name] = seq
 
-        with open(self.path(serotype)) as fh:
+        with open(self.path(serotype), encoding="utf-8") as fh:
             for line in fh:
                 line = line.rstrip("\n")
                 if line.startswith(">"):
@@ -111,7 +111,7 @@ def build_manifest(versions: Versions, dataset: Dataset, batch_size: int,
     """Deterministic ordered task list."""
     tasks = []
     if "provenance" in kinds:
-        with open(CORPUS_CSV, newline="") as fh:
+        with open(CORPUS_CSV, newline="", encoding="utf-8") as fh:
             rows = [r for r in csv.DictReader(fh)
                     if r["use_type"] == "VACCINE REFERENCE"]
         seen = set()

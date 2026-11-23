@@ -12,7 +12,32 @@ LiveNcbiSource  fetches from NCBI Entrez, rate-limited across ALL worker
 
 from __future__ import annotations
 
-import fcntl
+try:
+    import fcntl
+
+    def _lock(fd):
+        fcntl.flock(fd, fcntl.LOCK_EX)
+
+    def _unlock(fd):
+        fcntl.flock(fd, fcntl.LOCK_UN)
+except ImportError:  # Windows
+    import msvcrt
+
+    def _lock(fd):
+        os.lseek(fd, 0, os.SEEK_SET)
+        while True:
+            try:
+                msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
+                return
+            except OSError:  # LK_LOCK gives up after ~10s; keep waiting
+                continue
+
+    def _unlock(fd):
+        os.lseek(fd, 0, os.SEEK_SET)
+        try:
+            msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
 import hashlib
 import os
 import time
@@ -65,7 +90,7 @@ class SnapshotSource:
             time.sleep(self.sim_latency_ms * (1 + j) / 1000.0)
         if not os.path.exists(path):
             raise PermanentError(f"no snapshot for {acc}")
-        with open(path) as fh:
+        with open(path, encoding="utf-8") as fh:
             text = fh.read()
         got = next(l.split()[1] for l in text.splitlines()
                    if l.startswith("VERSION"))
@@ -84,14 +109,16 @@ class RateLimiter:
     def acquire(self):
         fd = os.open(self.path, os.O_RDWR | os.O_CREAT, 0o644)
         try:
-            fcntl.flock(fd, fcntl.LOCK_EX)
-            raw = os.pread(fd, 32, 0).decode() or "0"
+            _lock(fd)
+            os.lseek(fd, 0, os.SEEK_SET)
+            raw = os.read(fd, 32).decode().strip() or "0"
             wait = float(raw) + self.interval - time.time()
             if wait > 0:
                 time.sleep(wait)
-            os.pwrite(fd, f"{time.time():.6f}".encode().ljust(32), 0)
+            os.lseek(fd, 0, os.SEEK_SET)
+            os.write(fd, f"{time.time():.6f}".encode().ljust(32))
         finally:
-            fcntl.flock(fd, fcntl.LOCK_UN)
+            _unlock(fd)
             os.close(fd)
 
 

@@ -194,7 +194,7 @@ class Bench:
     # --------------------------------------------------------------- output
     def save(self):
         p = os.path.join(self.out, "bench_runs.csv")
-        with open(p, "w", newline="") as fh:
+        with open(p, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=FIELDS)
             w.writeheader()
             w.writerows(self.rows)
@@ -391,9 +391,9 @@ def cmd_bench(a):
             "python": platform.python_version(), "reps": a.reps,
             "elapsed_s": time.time() - t0}
     md = summarise(bn.rows, meta)
-    with open(os.path.join(a.out, "summary.md"), "w") as fh:
+    with open(os.path.join(a.out, "summary.md"), "w", encoding="utf-8") as fh:
         fh.write(md)
-    with open(os.path.join(a.out, "meta.json"), "w") as fh:
+    with open(os.path.join(a.out, "meta.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=2)
     print(md)
     return 0
