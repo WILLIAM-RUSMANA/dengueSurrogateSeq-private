@@ -1,0 +1,5 @@
+serotype,n_tak003_classes,classes,n_circulating,spread_median,spread_ci_lo,spread_ci_hi,paired_effect_median,paired_effect_mean,paired_effect_ci_lo,paired_effect_ci_hi,wilcoxon_p,sign_concordance,cohen_dz,n_nonzero_pairs,note
+DENV-1,2,"AF180818 (PDK-13 derivative, as used) | AF180817 (strain 16007, documented donor)",770,0.003367,0.003367,0.003367,0.003367,0.003328,0.003367,0.003367,3.558e-135,0.9987,11.565,769,
+DENV-2,2,"U87412 = KU725664 (PDK-53, documented donor) | U87411 = KU725663 = NC_001474 (strain 16681, parent)",618,0.000673,0.000673,0.000673,0.000673,0.00049,0.000673,0.000673,1.968e-73,0.8653,1.065,616,
+DENV-3,1,"KU725665 (strain 16562, documented donor)",288,,,,,,,,,,,0,single TAK-003 candidate reference: effect not estimable
+DENV-4,1,"U18429 (isolate 1036, documented donor; partial record)",386,,,,,,,,,,,0,single TAK-003 candidate reference: effect not estimable

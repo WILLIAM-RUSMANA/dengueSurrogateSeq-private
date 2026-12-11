@@ -1,0 +1,4 @@
+frame,s_observed,f1_found_by_one_source,f2_found_by_two,f3_found_by_three,chao_lower_bound,estimated_unseen,coverage_upper_estimate,assumption
+all retrieved records,1288,1147,123,18,6636.0,5348.0,0.1941,"Chao's bound is valid under heterogeneous catchability and is a LOWER bound on richness, so coverage here is an UPPER estimate"
+class A or B (screen-qualifying),420,351,59,10,1464.1,1044.1,0.2869,"Chao's bound is valid under heterogeneous catchability and is a LOWER bound on richness, so coverage here is an UPPER estimate"
+class A (names a TAK-003 accession),4,0,3,1,4.0,0.0,1.0,"Chao's bound is valid under heterogeneous catchability and is a LOWER bound on richness, so coverage here is an UPPER estimate"

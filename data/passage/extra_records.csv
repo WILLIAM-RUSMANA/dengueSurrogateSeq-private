@@ -1,0 +1,6 @@
+accession,role,test,definition,strain_or_isolate,length_bp,e_aa_extracted,note
+MW945844,independent deposit of strain 16007,test1,"Dengue virus type 1 isolate 16007 polyprotein (POLY) gene, complete cds",16007,10179,495,projected E 495 aa from a 3392 aa ORF (alignment score 814)
+PZ454037,further 16007 deposit (isolate 16007-0-1),test1,"Dengue virus type 1 isolate 16007-0-1 polyprotein (POLY) gene, partial cds",16007 | 16007-0-1,10102,495,projected E 495 aa from a 3367 aa ORF (alignment score 808)
+U88535,"DENV-1 clone WestPac, parent of 45AZ5",test2,"Dengue virus type 1 clone WestPac, complete genome","Nauru Island, Western Pacific | WestPac",10735,495,projected E 495 aa from a 3392 aa ORF (alignment score 846)
+U88536,DENV-1 clone 45AZ5,test2,"Dengue virus type 1 clone 45AZ5, complete genome","Nauru Island, Western Pacific | 45AZ5",10735,495,projected E 495 aa from a 3392 aa ORF (alignment score 850)
+U88537,"DENV-1 clone 45AZ5-PDK27, dog-kidney passage 27",test2,"Dengue virus type 1 clone 45AZ5-PDK27, complete genome","Nauru Island, Western Pacific | 45AZ5-PDK27",10735,495,projected E 495 aa from a 3392 aa ORF (alignment score 840)

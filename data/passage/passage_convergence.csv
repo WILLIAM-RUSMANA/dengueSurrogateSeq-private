@@ -1,0 +1,9 @@
+comparison,position,parent_residue,passaged_residue,also_differs_in_16007_pair,in_sE_1_400
+U88536 (45AZ5) vs U88537 (45AZ5-PDK27),E-44,E,K,no,yes
+U88536 (45AZ5) vs U88537 (45AZ5-PDK27),E-156,T,I,no,yes
+U88536 (45AZ5) vs U88537 (45AZ5-PDK27),E-264,L,S,no,yes
+U88536 (45AZ5) vs U88537 (45AZ5-PDK27),E-366,N,D,no,yes
+U88536 (45AZ5) vs U88537 (45AZ5-PDK27),E-475,L,F,no,no (stem-anchor region)
+U88536 (45AZ5) vs U88535 (WestPac parent),2 E differences,,,context only: separates the 27 passages from the clone-selection step that preceded them,
+U88537 (45AZ5-PDK27) vs U88535 (WestPac),7 E differences,,,context only: separates the 27 passages from the clone-selection step that preceded them,
+SUMMARY,5 E differences,,,no position is shared with the 16007 pair,

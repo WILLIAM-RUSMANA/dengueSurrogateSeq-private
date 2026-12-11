@@ -1,0 +1,27 @@
+# Per-host Redis cache shard (deploy/compose.cache.yml)
+# Cache is optimization only, never the system of record (§4.5).
+
+services:
+  cache:
+    image: redis:7-alpine
+    container_name: "dsaudit-${CACHE_ID:-cache-1}"
+    restart: unless-stopped
+    command:
+      - "redis-server"
+      - "--save"
+      - ""
+      - "--appendonly"
+      - "no"
+      - "--maxmemory"
+      - "${CACHE_MAXMEMORY:-512mb}"
+      - "--maxmemory-policy"
+      - "allkeys-lru"
+    ports:
+      - "${CACHE_PORT:-6379}:6379"
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

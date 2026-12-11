@@ -1,0 +1,3 @@
+serotype,ref_a,ref_b,prme_len_nt,prme_len_aa,ref_nt_diffs_total,ref_aa_diffs_total,ref_aa_diff_sites,n_circulating_verified_prme,median_nt_spread,mean_nt_spread,median_aa_spread,mean_aa_spread,frac_nonzero_aa_spread
+DENV-1,AF180818,AF180817,1983,661,7,5,pos296:A->V; pos369:K->E; pos370:K->R; pos391:L->S; pos643:V->M,767,0.002521,0.002513,0.004539,0.004281,0.9961
+DENV-2,U87412,U87411,1983,661,2,1,pos29:V->D,615,0.001009,0.000873,0.0,0.000687,0.4537

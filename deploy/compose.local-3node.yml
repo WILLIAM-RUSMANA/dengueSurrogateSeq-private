@@ -1,0 +1,226 @@
+# Local 3-node co-located cluster for development, CI smoke tests, and demo fallback (§3.2, §11.3)
+# Includes: 3 Raft control nodes (ctl-1..3), 3 Redis cache shards (cache-1..3), 3 workers (worker-1..3)
+# All containers have cap_add: [NET_ADMIN] for tc netem and iptables fault injection.
+
+services:
+  ctl-1:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: dsaudit:v2
+    hostname: ctl-1
+    container_name: dsaudit-ctl-1
+    environment:
+      ROLE: "ctl"
+      NODE_ID: "ctl-1"
+      BIND_HOST: "0.0.0.0"
+      API_PORT: "8000"
+      RAFT_PORT: "9000"
+      PEERS: "ctl-1=ctl-1:9000,ctl-2=ctl-2:9000,ctl-3=ctl-3:9000"
+      DATA_DIR: "/var/lib/dsaudit"
+    ports:
+      - "8001:8000"
+      - "9001:9000"
+    volumes:
+      - ctl1-data:/var/lib/dsaudit
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/v2/debug/state"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - dsaudit-net
+
+  ctl-2:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: dsaudit:v2
+    hostname: ctl-2
+    container_name: dsaudit-ctl-2
+    environment:
+      ROLE: "ctl"
+      NODE_ID: "ctl-2"
+      BIND_HOST: "0.0.0.0"
+      API_PORT: "8000"
+      RAFT_PORT: "9000"
+      PEERS: "ctl-1=ctl-1:9000,ctl-2=ctl-2:9000,ctl-3=ctl-3:9000"
+      DATA_DIR: "/var/lib/dsaudit"
+    ports:
+      - "8002:8000"
+      - "9002:9000"
+    volumes:
+      - ctl2-data:/var/lib/dsaudit
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/v2/debug/state"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - dsaudit-net
+
+  ctl-3:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: dsaudit:v2
+    hostname: ctl-3
+    container_name: dsaudit-ctl-3
+    environment:
+      ROLE: "ctl"
+      NODE_ID: "ctl-3"
+      BIND_HOST: "0.0.0.0"
+      API_PORT: "8000"
+      RAFT_PORT: "9000"
+      PEERS: "ctl-1=ctl-1:9000,ctl-2=ctl-2:9000,ctl-3=ctl-3:9000"
+      DATA_DIR: "/var/lib/dsaudit"
+    ports:
+      - "8003:8000"
+      - "9003:9000"
+    volumes:
+      - ctl3-data:/var/lib/dsaudit
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/v2/debug/state"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - dsaudit-net
+
+  cache-1:
+    image: redis:7-alpine
+    hostname: cache-1
+    container_name: dsaudit-cache-1
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - dsaudit-net
+
+  cache-2:
+    image: redis:7-alpine
+    hostname: cache-2
+    container_name: dsaudit-cache-2
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - dsaudit-net
+
+  cache-3:
+    image: redis:7-alpine
+    hostname: cache-3
+    container_name: dsaudit-cache-3
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - dsaudit-net
+
+  worker-1:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: dsaudit:v2
+    hostname: worker-1
+    container_name: dsaudit-worker-1
+    depends_on:
+      - ctl-1
+      - ctl-2
+      - ctl-3
+      - cache-1
+      - cache-2
+      - cache-3
+    environment:
+      ROLE: "worker"
+      WORKER_ID: "worker-1"
+      CONTROL_URLS: "http://ctl-1:8000,http://ctl-2:8000,http://ctl-3:8000"
+      CACHE_SHARDS: "redis://cache-1:6379/0,redis://cache-2:6379/0,redis://cache-3:6379/0"
+      PREFETCH: "1"
+      LEASE_S: "3.0"
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - dsaudit-net
+
+  worker-2:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: dsaudit:v2
+    hostname: worker-2
+    container_name: dsaudit-worker-2
+    depends_on:
+      - ctl-1
+      - ctl-2
+      - ctl-3
+      - cache-1
+      - cache-2
+      - cache-3
+    environment:
+      ROLE: "worker"
+      WORKER_ID: "worker-2"
+      CONTROL_URLS: "http://ctl-1:8000,http://ctl-2:8000,http://ctl-3:8000"
+      CACHE_SHARDS: "redis://cache-1:6379/0,redis://cache-2:6379/0,redis://cache-3:6379/0"
+      PREFETCH: "1"
+      LEASE_S: "3.0"
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - dsaudit-net
+
+  worker-3:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: dsaudit:v2
+    hostname: worker-3
+    container_name: dsaudit-worker-3
+    depends_on:
+      - ctl-1
+      - ctl-2
+      - ctl-3
+      - cache-1
+      - cache-2
+      - cache-3
+    environment:
+      ROLE: "worker"
+      WORKER_ID: "worker-3"
+      CONTROL_URLS: "http://ctl-1:8000,http://ctl-2:8000,http://ctl-3:8000"
+      CACHE_SHARDS: "redis://cache-1:6379/0,redis://cache-2:6379/0,redis://cache-3:6379/0"
+      PREFETCH: "1"
+      LEASE_S: "3.0"
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - dsaudit-net
+
+volumes:
+  ctl1-data:
+  ctl2-data:
+  ctl3-data:
+
+networks:
+  dsaudit-net:
+    driver: bridge

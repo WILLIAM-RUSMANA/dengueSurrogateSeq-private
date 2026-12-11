@@ -1,0 +1,674 @@
+% =============================================================================
+% report_2.tex -- report_content_2, the revised final report.
+% Compile on Overleaf (IEEEtran is installed there): pdflatex, bibtex, pdflatex x2.
+% Bibliography: refs2.bib (refs.bib plus the entries new to this version).
+%
+% REFERENCE ARRANGEMENT IS DELIBERATELY FROZEN.  The \nocite block just below
+% \begin{document} lists the twenty-four keys of the first report in their
+% original order of first appearance, so IEEEtran numbers them [1]-[24]
+% exactly as before no matter how the prose around them moved.  Every source
+% new to this version is cited normally and therefore numbers from [25] up.
+% Do not reorder or remove that block.
+%
+% PAGE-COUNT ESTIMATE (measured word count, NOT a compiled count): about 6.1
+% pages, plausible range 5.7-6.8, against a hard 6-page limit.  This WILL
+% need checking on Overleaf and will probably need one cut.  Basis: body
+% 3,977 words at ~1,000 words per full two-column IEEE page at 10pt (3.98
+% pages); title/abstract ~0.35; floats (four column figures, one full-width
+% and three column tables) ~20 column-inches of 9.25in columns (~1.08);
+% 35 references at 8pt, ~0.42in each (~0.79).
+% IF IT RUNS OVER, cut in this order, each of which loses no result:
+%   (1) Fig. 5 (fig_groupcount_artifact) -- its two factors, 18.6 and 96.2,
+%       are already stated in Sec. II-E; saves ~0.25 page.
+%   (2) Table III (distances) -- the two means it turns on are in the
+%       Sec. III-D text; saves ~0.2 page.
+%   (3) the two tuning-error sentences in Sec. II-A; saves ~0.07 page.
+% Do NOT cut Table IV: it is the corrected RQ4 result and the point of this
+% revision.
+%
+% SOURCE MAP -- every number in the text comes from a committed file:
+%   corpus size, use-types, accessions ........ corpus.csv, data/phase1_paper_screen.csv,
+%                                               data/corpus_unclear_review.csv
+%   harmonised search, coverage ............... data/coverage/{harmonised_hits,
+%                                               source_overlap,capture_recapture,
+%                                               class_counts}.csv
+%   provenance verdicts (Table I) ............. provenance.csv
+%   construct-vs-donor gap (Table II) ......... data/construct_gap.csv,
+%                                               data/provenance_tiers.csv
+%   Huang 2013 statements ..................... data/huang2013_report.md
+%   DENV-1 difference counts .................. data/phase0_denv1_differences.csv
+%   gate percentages .......................... data/extracted/extraction_report.csv
+%   distances (Table III) ..................... data/distances/reference_summary.csv
+%   corrected benchmark (Table IV, Figs 3-4) .. data/benchmark2/{effect_sizes,
+%                                               benchmarks,decision_rule2,
+%                                               groupcount_sweep,variance_decomp}.csv
+%   passage tests (Fig. 5) .................... data/passage/{strain_identity_gate,
+%                                               independent_deposit,
+%                                               passage_convergence,
+%                                               position_constraint}.csv
+%   reproduction of a published count ......... data/phase5_validation.md
+%   release manifest .......................... release/MANIFEST.csv
+% =============================================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{textcomp}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1em\lower.7ex\hbox{E}\kern-.125em X}}
+
+\begin{document}
+
+\title{Silent Surrogates: Auditing Undeclared Reference-Sequence Substitution
+in TAK-003 Dengue Vaccine-Match Genomics}
+
+\author{\IEEEauthorblockN{William Ekapanna Rusmana}
+\IEEEauthorblockA{\textit{Computer Science} \\
+\textit{Bina Nusantara University}\\
+Jakarta, Indonesia \\
+2802523111}
+\and
+\IEEEauthorblockN{[FILL IN: second author]}
+\IEEEauthorblockA{\textit{Computer Science} \\
+\textit{Bina Nusantara University}\\
+Jakarta, Indonesia \\
+[FILL IN: student ID]}
+}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+% Freezes [1]-[24] in the arrangement of the first report: IEEEtran numbers by
+% order of first citation, and \nocite counts as a citation while printing
+% nothing.  It must sit AFTER \maketitle -- the preview builder reads the body
+% from there, and a \nocite above \title is silently ignored, which renumbers
+% every reference.  Do not reorder or remove this block.
+% ---------------------------------------------------------------------------
+\nocite{bhatt2013,tricou2024,huang2000,huang2013,velasco2024,sittikul2026,
+letizia2022,bidartondo2008,wilkinson2016,eutils,sayers2023,kinney1997,
+hatcher2017,oleary2016,katoh2013,cock2009,harris2020,virtanen2020,
+mckinney2010,hunter2007,weaver2009,vita2019,chawla2024,qi2022}
+
+\begin{abstract}
+Studies measuring how far circulating dengue viruses have drifted from the
+TAK-003 vaccine must compare against public GenBank records, because the
+manufacturer never deposited the construct. We audited which records are used,
+whether they are the documented donors, and whether the choice changes
+results. A harmonised three-database search returned 1,288 records, screened on
+full text; four name a TAK-003 accession, and a capture-recapture estimate
+indicates that set is saturated. Two references in use are not donors: one is a
+passage derivative, one the unattenuated parent. None of the papers declares a
+stand-in. The construction literature documents prM and E differences between
+the vaccine seeds and every donor, so no deposit is the vaccine. Reference
+choice is negligible against genotype-scale divergence but a quarter of
+within-genotype divergence, and it changes a published identity figure.
+\end{abstract}
+
+\begin{IEEEkeywords}
+dengue, TAK-003, data provenance, reproducibility, GenBank, genetic distance
+\end{IEEEkeywords}
+
+% ===========================================================================
+\section{Introduction}
+
+Dengue is endemic across the tropics and subtropics, and its burden is large
+\cite{bhatt2013}. TAK-003 (Qdenga) is a live-attenuated tetravalent vaccine
+whose efficacy and safety have been assessed in a phase 3 programme
+\cite{tricou2024}. It is a chimera: the attenuated dengue-2 PDK-53 virus
+supplies the genetic backbone, and the pre-membrane (prM) and envelope (E)
+genes of serotypes 1, 3 and 4 are inserted into it
+\cite{huang2000}, \cite{huang2013}. Because circulating viruses continue to
+diverge from those inserts, a steady stream of genomic papers asks how far
+locally circulating viruses have moved from the vaccine. Twelve such papers,
+published between 2020 and 2026, form the corpus audited here; three of them
+are examined individually in what follows \cite{velasco2024}, \cite{sittikul2026},
+\cite{letizia2022}.
+
+Such a comparison needs the vaccine's own prM/E sequences, and these were
+never deposited. The manufacturing-seed characterisation names no GenBank
+accession for any component \cite{huang2013}. Authors therefore pick a public
+record and use it as the vaccine. The choice is a missing-dependency problem:
+an accession number carries no provenance semantics, so a substitution is
+invisible in the data format, and public sequence records are known to contain
+errors that propagate by citation \cite{bidartondo2008}. FAIR principles ask
+that data be findable and reusable \cite{wilkinson2016}, and provenance models
+exist, but none records ``this accession stands in for an unavailable
+artifact''.
+
+We call such a substitute, adopted without declaration, a \emph{silent
+surrogate}, and ask six questions. (RQ1) Which accessions do published
+vaccine-match studies use for TAK-003, and in what role? (RQ2) Do they
+correspond to the documented donors? (RQ3) Does the choice change measured
+distances? (RQ4) Is that change large relative to natural variation? (RQ5)
+Does the substitution touch antibody-epitope positions? (RQ6) Can a published
+count be reproduced from the paper's own inputs? We answer all six, including
+where the answer is no.
+
+This version differs from our earlier report in four ways, each changing a
+conclusion rather than its wording. The RQ4 statistic is replaced: the earlier
+denominator varied by a factor of up to 96 with an analyst's choice of group
+count and nothing else, and gives way to a ladder of group-count-invariant
+benchmarks with bootstrap intervals and an equivalence test. The provenance
+claim is sharpened, because the construct, the donor strains and the deposited
+stand-ins are three distinct objects and the construction literature documents
+prM/E differences between the first two. The search is harmonised across three
+databases, screened on full text, and its incompleteness estimated rather than
+conceded. Finally, the passage explanation for the DENV-1 substitutions is
+tested against independent deposits instead of merely preferred.
+
+% ===========================================================================
+\section{Methodology}
+
+\subsection{Corpus, harmonised search and coverage}
+The audited corpus is the twelve papers meeting a rule fixed before any
+distance was computed: a paper must state that it compared sequences it studied
+against at least one named dengue vaccine. Every accession-like string in their
+full texts was extracted with its verbatim sentence and assigned one use-type
+from a window around the accession---vaccine reference, phylogeny taxon,
+mapping reference, or unclear---with the matched words stored for each call.
+
+That corpus came from a PubMed-only search of unknown coverage. We therefore
+re-ran the search as three concept blocks---organism, vaccine name,
+sequence-comparison term---against PubMed \cite{eutils}, Europe PMC
+\cite{europepmc} and Crossref \cite{crossrefapi}, reported as PRISMA asks
+\cite{page2021}. Two tuning errors are recorded because each cost two orders of
+magnitude in yield: quoting a single word in PubMed forces exact-field matching
+and suppresses MeSH expansion, and a block of long quoted phrases matches only
+papers using that exact wording. The corrected blocks returned 256, 791 and 400
+records, 1,288 after merging on PMID or normalised DOI. Crossref has no Boolean
+bibliographic operator, so its arm is a relevance-ranked phrase bag and the
+weakest of the three, which inflates apparent non-overlap.
+
+Every record with a PMCID was screened on full text, not abstract: 855 full
+texts were retrieved, and a record was called class~A only when a TAK-003
+candidate accession appeared within 300 characters of a vaccine term, class~B
+when it passed the vaccine-and-comparison screen without one, and class~C
+otherwise. Treating each database as a capture occasion, coverage was estimated
+with Chao's lower bound on richness \cite{chao1987}, which is valid under the
+heterogeneous catchability that indexing practice guarantees and bounds
+richness from below, so the resulting coverage figure is an upper estimate.
+
+\subsection{Provenance verification and the three-tier model}
+For every accession classified as a TAK-003 reference, the GenBank record
+\cite{sayers2023} was read for its own \texttt{/strain}, \texttt{/isolate},
+\texttt{/note} and definition line and compared with the donors documented in
+the construction literature: DENV-1 strain 16007, DENV-2 PDK-53, DENV-3 strain
+16562 and DENV-4 strain 1036 \cite{huang2013}. A record is an attenuated
+derivative only if it names a passage series (PDK-$n$, PGMK-$n$, FRhL); a bare
+mention of passage is routine propagation. Each candidate was also read with
+the primary publication it cites; for the DENV-2 candidates that publication is
+the cDNA-clone paper describing strain 16681 and its attenuated derivative
+PDK-53 \cite{kinney1997}, which is what allows the two classes to be
+distinguished.
+
+These verdicts concern one link in a chain of three, and this version states
+the chain explicitly (Fig.~\ref{fig:tiers}). Tier~0 is the construct in the
+vial, the master virus seed, which was never deposited. Tier~1 is the set of
+documented donor strains, named in the construction literature, which gives no
+accession for any of them. Tier~2 is the deposited records authors substitute,
+linked to Tier~1 only by a free-text designation. Crucially, Tier~0 is
+documented to differ from Tier~1 inside prM/E: Table~3 of the manufacturing
+characterisation lists prM-K52E for the DENVax-2 seed and E-T223S for DENVax-3
+\cite{huang2013}. We therefore checked, in the deposited sequences themselves,
+whether any candidate record carries the construct residue or the donor residue
+at each documented position, together with the chimera-design substitutions.
+
+\subsection{Circulating-genome dataset}
+Genomes were retrieved from NCBI Virus \cite{hatcher2017} for DENV-1 to DENV-4,
+collected in Indonesia, Thailand, Vietnam, the Philippines or Malaysia in
+2015--2024. ``Complete'' was applied as a length band of 10,000--11,000~bp
+rather than by NCBI's completeness flag, which is set on only 83, 51, 116 and
+81 records for the four serotypes. The result is 2,168 genomes: 793, 682, 290
+and 403 for DENV-1 to DENV-4. References were RefSeq anchors \cite{oleary2016}
+plus the candidate accessions of Table~\ref{tab:prov} and the CYD-TDV and TV003
+records.
+
+\subsection{Extraction, distances and software}
+The downloaded genomes carry no usable prM/E annotation, and five reference
+records have none either. One annotation-free method was applied to every
+sequence: find the polyprotein open reading frame, align its first 850 residues
+to the serotype's RefSeq polyprotein, project the anchor's own prM and E
+boundaries through that alignment, and cut. The validation gate requires the E
+sequence to have the anchor's length, start with Met and contain no internal
+stop; because the DENV-3 envelope is 493~aa in its RefSeq and not 495, the gate
+is applied per serotype. A stricter filter additionally drops sequences with
+more than 1\% ambiguous bases in E. Extracted prM-E and E regions (never whole
+genomes) were aligned per serotype with MAFFT v7.526 \cite{katoh2013}. The
+metric is the normalised Hamming distance: the proportion of mismatching
+columns among columns where both sequences have a non-gap character. Analysis
+used Python with Biopython \cite{cock2009}, NumPy \cite{harris2020}, SciPy
+\cite{virtanen2020}, pandas \cite{mckinney2010} and matplotlib
+\cite{hunter2007}.
+
+\subsection{The corrected benchmark and decision rule}
+\label{sec:bench}
+RQ4 asks whether reference choice is large relative to natural variation. Our
+earlier operationalisation divided the between-reference spread by the
+interquartile range of a between-group pairwise-distance distribution, where
+groups came from cutting the circulating set's own dendrogram. That denominator
+is not a property of the viruses. Cutting the same DENV-1 dendrogram at
+$k=2\ldots30$ groups moves the resulting ratio over $0.054$--$0.999$, a factor
+of 18.6, and the DENV-2 ratio by a factor of 96.2, with no change whatever in
+the sequences (Fig.~\ref{fig:artifact}). Replacing the IQR by a median does not
+fix it, because average linkage at small $k$ splits off the single most
+divergent sequence rather than the genotypes.
+
+The fix is to stop deriving groups from the data being measured. We report a
+ladder of five benchmarks, none of which can depend on a group count:
+$B_{\mathrm{geno}}$, the median distance between two circulating viruses of
+different \emph{named} genotypes, which is the rung matching RQ4 as
+pre-registered and is the primary; $B_{\mathrm{within}}$, the median within a
+named genotype, the scale at which surveillance papers actually compare
+isolates; $B_{\mathrm{all}}$, the median over all circulating pairs;
+$B_{\mathrm{hap}}$, the same after collapsing identical E sequences to unique
+haplotypes, which removes outbreak-sampling redundancy; and $B_{\mathrm{sd}}$,
+the standard deviation of the distances reference choice perturbs.
+
+Three further changes follow. Every effect, benchmark and ratio carries a 95\%
+percentile bootstrap interval over circulating sequences \cite{efron1993},
+2,000 resamples at a fixed seed, so no single point estimate can flip a binary
+verdict. Significance is separated from magnitude: two references differ at
+fixed positions, so almost every sequence moves the same way and a paired test
+is guaranteed to reject. The primary inference is therefore an equivalence test
+\cite{lakens2017}, its margin fixed before the numbers were read at
+$0.10\times$ the benchmark on each rung. A two-way decomposition over sequences
+and references reports the share of variance due to reference choice.
+
+\subsection{Validation}
+Four checks were planned. (i) A negative control: DENV-2 candidates differ by
+little, so the spread should be near zero. (ii) Reproduction of a published
+number using that paper's own stated reference and isolates. (iii) An epitope
+overlay: E positions reported as epitopes in the corpus papers, each stored
+with the PMID stating it, compared with the positions that differ between
+references. (iv) New in this version, a strain-identity gate on every control
+record: a deposit qualifies as an independent deposit of a donor strain only if
+its E differs from the donor record by no more than 2\% of residues. This is
+the paper's own thesis applied to its own controls, and it is not decorative:
+one candidate control failed it.
+
+% ===========================================================================
+\section{Results}
+
+\subsection{Provenance of the references in use (RQ1, RQ2)}
+The corpus holds 162 accession rows over 108 distinct accessions: 53
+vaccine-reference, 28 phylogeny-taxon, 4 mapping-reference and 77 unclear rows;
+seven accessions take more than one role. A review of all 77 unclear rows moved
+3 to the vaccine-reference class. No paper using a TAK-003 stand-in
+acknowledges that it is one. One paper confronts the problem and declines to
+substitute: ``We were unable to obtain genome sequences of the TAK-003 dengue
+vaccine'', and compares only against the other two vaccines \cite{letizia2022}.
+Two corpus papers compute a TAK-003 comparison without naming the accession, so
+those comparisons are unverifiable.
+
+Six accessions serve as TAK-003 references (Table~\ref{tab:prov}). AF180818,
+used for DENV-1 by two papers, is the PDK-13 passage derivative: its note reads
+``derived from parental strain 16007 by passage in primary dog kidney cell
+culture'', matching the construction literature's derivative of 16007
+\cite{huang2000}. The record of the donor itself, AF180817, is cited by no paper
+in the corpus. U87411, cited by another paper as the ``Qdenga vaccine strain'',
+states strain 16681, the unattenuated parent from which PDK-53 was derived
+\cite{kinney1997}. The construction paper names zero accessions, never mentions
+PDK-13, and gives the DENV-4 strain as 1034 once and 1036 four times; this
+inconsistency is left unresolved.
+
+\begin{table*}[t]
+\caption{Provenance verdicts for TAK-003 reference accessions (source:
+\texttt{provenance.csv}). $\dagger$Cited as a reference by no corpus paper.
+$\ddagger$1,637~bp record covering mature M through E only. Every verdict
+concerns the Tier-1/Tier-2 link only (Sec.~II-B).}
+\label{tab:prov}
+\centering
+\begin{tabular}{llllll}
+\toprule
+Accession & Serotype & Record's /strain & Documented donor & Verdict & Used by (PMID) \\
+\midrule
+AF180818  & DENV-1 & 16007 (PDK-13) & 16007   & attenuated derivative & 39700304, 42135747 \\
+AF180817  & DENV-1 & 16007          & 16007   & matches donor$\dagger$ & none \\
+U87412    & DENV-2 & PDK-53         & PDK-53  & matches donor         & 39700304, 42135747 \\
+KU725664  & DENV-2 & PDK53          & PDK-53  & matches donor         & 40913469 \\
+U87411    & DENV-2 & 16681          & PDK-53  & parent, not donor     & 40266131 \\
+KU725663  & DENV-2 & 16681          & PDK-53  & parent, not donor$\dagger$ & none \\
+KU725665  & DENV-3 & 16562          & 16562   & matches donor         & 39700304, 42135747 \\
+U18429    & DENV-4 & isolate 1036   & 1036    & matches donor$\ddagger$ & 39700304, 42135747 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_provenance_tiers.pdf}
+\caption{The construct, the documented donors and the deposited stand-ins are
+three distinct objects. The construction literature documents prM/E
+differences between the first two, and every deposit was checked at each such
+position. Source: \texttt{data/construct\_gap.csv}.}
+\label{fig:tiers}
+\end{figure}
+
+\subsection{No deposit is the vaccine (RQ2, continued)}
+The strongest verdict the deposits support is ``matches the documented donor'',
+and that is a statement about a strain designation. The construction literature
+itself puts a floor under the remaining gap. Table~\ref{tab:gap} lists every
+prM/E difference between the manufacturing seeds and their donors that a
+publication states, together with what each candidate record actually carries.
+At all eight record-position pairs the deposit carries the \emph{donor} residue
+and none carries the construct residue. So the DENV-2 component of the vaccine
+differs from every DENV-2 candidate at prM-52, and the DENV-3 component differs
+from the only DENV-3 candidate at E-223 and at the engineered E-345. No
+distance reported in this work, or in any corpus paper, is a distance to
+TAK-003. This is a documented lower bound, not the size of the gap: the
+construct may differ at positions no publication states, and nothing available
+can exclude that.
+
+\begin{table}[t]
+\caption{Documented construct-versus-donor differences in prM/E, checked in the
+deposits (source: \texttt{data/construct\_gap.csv}). MVS rows are
+manufacturing-seed substitutions listed in \cite{huang2013}; design rows are
+chimera engineering.}
+\label{tab:gap}
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+Serotype & Position & Kind & Donor $\rightarrow$ construct & Deposits carry \\
+\midrule
+DENV-2 & prM-52 & MVS    & K $\rightarrow$ E & K (5 of 5) \\
+DENV-3 & E-223  & MVS    & T $\rightarrow$ S & T (1 of 1) \\
+DENV-3 & E-345  & design & H $\rightarrow$ L & H (1 of 1) \\
+DENV-4 & E-447  & design & M $\rightarrow$ L & M (1 of 1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Isolating the DENV-1 substitution (RQ3)}
+AF180817 and AF180818 are both 10,735~bp with identical mature-peptide
+coordinates, so positions are comparable without alignment. prM is identical;
+E differs at 7~nt and 5~aa (E-130 Val$\rightarrow$Ala, E-203
+Glu$\rightarrow$Lys, E-204 Arg$\rightarrow$Lys, E-225 Ser$\rightarrow$Leu,
+E-477 Met$\rightarrow$Val). The rest of the genome differs at 7~nt and 3~aa, in
+the region the construct takes from the DENV-2 backbone, so those do not belong
+to the vaccine's DENV-1-derived sequence.
+
+\subsection{Distances to candidate references (RQ3)}
+Of 2,168 genomes, 98.9\% pass the pre-specified gate, but only 95.1\% (2,062)
+also pass the ambiguity filter. The shortfall is a property of the deposits:
+105 of the 106 failures involve ambiguous bases. Distances use the 2,062
+sequences passing the stricter filter (770, 618, 288 and 386).
+Table~\ref{tab:dist} shows the result. For DENV-1 the documented donor lies
+closer to circulating viruses than the record in use (mean 0.07884 versus
+0.08217). For DENV-2 the two PDK-53 records are identical to each other, as are
+the three 16681 records, and the classes differ by 0.00049 in mean distance.
+For DENV-3 and DENV-4 only one TAK-003 reference accession exists in the
+literature, so no effect is estimable there.
+
+\begin{table}[t]
+\caption{Mean and median E-region distance from circulating sequences to
+TAK-003 candidate references (source:
+\texttt{data/distances/reference\_summary.csv}).}
+\label{tab:dist}
+\centering
+\small
+\begin{tabular}{lllll}
+\toprule
+Serotype & Reference & $n$ & Mean & Median \\
+\midrule
+DENV-1 & AF180818 (as used)   & 770 & 0.08217 & 0.08148 \\
+DENV-1 & AF180817 (donor)     & 770 & 0.07884 & 0.07811 \\
+DENV-2 & U87412 = KU725664    & 618 & 0.06029 & 0.06330 \\
+DENV-2 & U87411 = KU725663    & 618 & 0.05980 & 0.06263 \\
+DENV-3 & KU725665             & 288 & 0.06566 & 0.06423 \\
+DENV-4 & U18429               & 386 & 0.07434 & 0.07946 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The decision rule, corrected (RQ4)}
+\label{sec:rq4}
+The reference-choice effect is highly consistent and small. For DENV-1 the
+median between-reference spread is $0.003367$ (95\% CI $0.003367$--$0.003367$;
+the interval is degenerate because the two references differ at a fixed set of
+columns), the paired Wilcoxon $p$ is $4\times10^{-135}$, sign concordance is
+$0.999$ and Cohen's $d_z$ is $11.6$. For DENV-2 the spread is $0.000673$,
+exactly one nucleotide in 1,485. Those $p$-values are the expected artefact of
+a fixed offset applied to every sequence and carry no information about
+magnitude, which is why the verdict rests on the equivalence test.
+
+Table~\ref{tab:ladder} and Fig.~\ref{fig:ladder} give the answer, and it is
+scale-dependent. Against the primary benchmark, divergence between named
+genotypes, the ratio is $0.036$ for DENV-1 and $0.008$ for DENV-2 and the
+equivalence test passes for both: reference choice is negligible at
+genotype scale. Against within-genotype divergence it does not pass for DENV-1,
+where the ratio is $0.25$ (95\% CI $0.238$--$0.263$); against haplotype-collapsed
+and all-pairs medians it is $0.109$ and $0.167$. DENV-2 passes on every rung.
+The two-way decomposition agrees: reference choice accounts for $1.4\%$ of
+distance variance in DENV-1 and $0.02\%$ in DENV-2, the rest being
+between-sequence.
+
+The practical reading is that a study comparing circulating viruses against the
+vaccine at genotype scale is unaffected by which TAK-003 candidate it picks,
+while a study comparing closely related co-circulating viruses---which is what
+surveillance papers do---inherits a reference artefact a quarter the size of
+the signal it reports. Reporting only the first number would have hidden the
+second, which is what the single-denominator rule did.
+
+\begin{table}[t]
+\caption{Reference-choice spread as a fraction of each benchmark, with 95\%
+bootstrap CIs and the equivalence verdict at a $0.10\times$ margin
+(\texttt{decision\_rule2.csv}).}
+\label{tab:ladder}
+\centering
+\small
+\begin{tabular}{lllc}
+\toprule
+Serotype & Benchmark & Ratio (95\% CI) & Equivalent \\
+\midrule
+DENV-1 & $B_{\mathrm{geno}}$ (primary) & 0.0362 (0.0360, 0.0365) & yes \\
+DENV-1 & $B_{\mathrm{within}}$         & 0.2500 (0.2381, 0.2632) & no \\
+DENV-1 & $B_{\mathrm{hap}}$            & 0.1087 (0.1042, 0.1163) & no \\
+DENV-1 & $B_{\mathrm{all}}$            & 0.1667 (0.1163, 0.1923) & no \\
+DENV-2 & $B_{\mathrm{geno}}$ (primary) & 0.0078 (0.0078, 0.0078) & yes \\
+DENV-2 & $B_{\mathrm{within}}$         & 0.0294 (0.0270, 0.0323) & yes \\
+DENV-2 & $B_{\mathrm{hap}}$            & 0.0100 (0.0085, 0.0127) & yes \\
+DENV-2 & $B_{\mathrm{all}}$            & 0.0094 (0.0084, 0.0127) & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_benchmark_ladder.pdf}
+\caption{Reference-choice spread against every rung of the ladder, with 95\%
+bootstrap CIs; the dotted line is the equivalence margin. The DENV-1
+$B_{\mathrm{sd}}$ whisker is clipped at the axis limit. Source:
+\texttt{data/benchmark2/decision\_rule2.csv}.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_groupcount_artifact.pdf}
+\caption{Why the earlier denominator was replaced: cutting one dendrogram into
+$k$ groups moves the ratio by up to two orders of magnitude while the sequences
+never change. Source: \texttt{data/benchmark2/groupcount\_sweep.csv}.}
+\label{fig:artifact}
+\end{figure}
+
+\subsection{How incomplete the corpus is, and what that changes}
+The harmonised search retrieved 1,288 distinct records against the 39 PMIDs of
+the original PubMed-only search. Pairwise overlap is low---116 records between
+PubMed and Europe PMC, 34 and 27 for the Crossref pairs, 18 in all three---so
+the databases are far from interchangeable. Full-text screening put 4 records
+in class~A, 416 in class~B and 868 in class~C.
+
+Coverage splits sharply by frame. For all screen-qualifying records the Chao
+bound estimates about 1,464 against 420 observed, so coverage is at most 29\%:
+the descriptive corpus counts are badly incomplete and should be read as such.
+For class~A---the only records that could overturn a provenance finding---all 4
+were retrieved by at least two databases independently, no record was found by
+a single database, and the Chao bound equals the observed count. That frame
+appears saturated, and the 4 are exactly the four papers the original
+PubMed-only corpus already contained. A thirty-three-fold larger search found
+no further paper naming a TAK-003 accession.
+
+The findings depend on the corpus unevenly. Every provenance verdict is a
+property of a GenBank record and cannot be changed by any paper, and the
+distance, benchmark and construct-gap results use sequence data only. The one
+claim genuinely exposed is that \emph{no} paper declares its stand-in, which a
+single unseen class-A paper would falsify---and it is precisely that frame the
+estimate finds saturated.
+
+\subsection{The passage explanation, tested (RQ3, continued)}
+At four of the five differing E positions, the record used as the TAK-003
+DENV-1 reference carries a residue essentially absent from circulating virus,
+while the uncited donor carries the consensus: of 770 sequences, 0 carry
+AF180818's Ala at E-130, 0 its Leu at E-225, 1 its Val at E-477 and 15 its Lys
+at E-203. E-204 runs the other way, 768 carrying Lys. We previously called
+cell-culture adaptation the parsimonious reading, with sequencing differences
+between two deposits of one submission the less likely alternative, and could
+not separate them. Two tests now do.
+
+First, an independent deposit. MW945844 is a separate submission of isolate
+16007, and its E is identical to AF180817 over all 495 residues, so it passes
+the identity gate; it carries the donor residue at all five positions
+(Fig.~\ref{fig:passage}). A second candidate, PZ454037, carries the isolate
+designation 16007 but differs from the donor at 14 of 495 residues and was
+excluded by the gate---an identifier collision, and an instance of this paper's
+own thesis arising in its own controls. The submission-artefact explanation is
+therefore excluded: the five residues are specific to the PDK-13 derivative.
+
+Second, convergence. GenBank holds an unrelated DENV-1 dog-kidney series, clone
+45AZ5 and its PDK-27 derivative \cite{puri1997}, \cite{mckee1987}. Twenty-seven
+passages produced 5 E substitutions---the same order as the 5 seen across 13
+passages of 16007---but at entirely different positions (E-44, E-156, E-264,
+E-366, E-475), with no position shared. Passage adaptation of E is therefore
+supported in magnitude and refuted in position: one cannot predict which
+residues a passage derivative will carry, which is an argument for checking the
+record rather than assuming it.
+
+Structurally we claim little. Four of the five positions lie inside the soluble
+ectodomain fragment resolved in E structures \cite{nayak2009}, \cite{modis2004};
+E-477 lies beyond it, in the stem-anchor region. None falls in the fusion
+peptide. Per-position Shannon entropy \cite{shannon1948} across the circulating
+set is 0.014, 0.423, 0.026, 0.527 and 0.014 bits, so the two positions where
+the record in use is most anomalous are also among the least variable in
+nature. Only one substitution changes side-chain charge, E-203
+Glu$\rightarrow$Lys.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_passage_tests.pdf}
+\caption{Left: which residue circulating DENV-1 carries at each differing
+position. Right: an independent deposit of strain 16007 agrees with the donor
+record at all five. Source: \texttt{data/passage/}.}
+\label{fig:passage}
+\end{figure}
+
+\subsection{Reproducing a published count (RQ6)}
+Sittikul et al. state their TAK-003 DENV-2 reference as U87412.1 and report
+100\% nucleotide identity with isolate PV628776 and 99.93\% with PV663128
+\cite{sittikul2026}. Using that reference and those isolates, we find 0 of
+1,485~nt different for PV628776 and 1 of 1,485 for PV663128: both claims
+reproduce exactly. The claim is, however, reference-sensitive. Had U87411,
+which another corpus paper calls the vaccine strain, been used, ``100\%
+identity'' would read 99.93\% and the 1-bp difference would be 2~bp. This is
+the regime in which reference choice changes a published number outright.
+
+\subsection{Engineered substitutions and the epitope overlay (RQ5)}
+Four engineered substitutions were listed in the project's background. Three
+hold: His at E-345, Met at E-447 and Arg at capsid-100 are the wild-type
+residues in every available reference. One does not: the background lists E-364
+Ala$\rightarrow$Val as absent from any wild-type donor, but Val occurs at E-364
+in three DENV-4 references including the RefSeq, and only U18429 carries Ala.
+
+Ten E positions reported as epitopes by the corpus papers were compared with
+circulating sequences; mismatch ranges from 1 of 618 to 658 of 770 sequences.
+None is caused by the reference substitution: the five DENV-1 positions do not
+intersect the reported DENV-1 epitope positions, and the DENV-2 classes differ
+at no E amino acid. The overlap is empty, and the broader IEDB-derived set
+\cite{vita2019} cannot extend it: covering all 495 E positions with a median of
+21 epitopes each, ``falls inside an epitope'' is true of every residue, and the
+five substituted positions rank between the 3rd and 28th percentile of epitope
+density---if anything epitope-poor.
+
+% ===========================================================================
+\section{Discussion}
+
+\textbf{Two regimes, now quantified.} At genotype scale, swapping one TAK-003
+candidate for another is negligible and the equivalence test says so. Among
+co-circulating viruses of one genotype it is a quarter of the signal, and for
+an exact published count it changes the number. These are not in conflict;
+reporting only the first hides the other two, which a single-denominator rule
+cannot express.
+
+\textbf{What the provenance result is.} The references used do not match the
+documented donors in two of six cases, this is undeclared in every paper that
+uses one, and---independently of that---no deposited record is the vaccine,
+because the construction literature documents prM/E differences between the
+seeds and every donor. The second point blunts a tempting fix: simply switching
+AF180818 for AF180817 would improve provenance without producing a vaccine
+sequence.
+
+\textbf{Contrary to the background.} Four findings contradict the starting
+assumptions: the DENV-3 envelope is 493~aa, not 495; E-364 Val is not
+construct-specific; AF180818 is a PDK-13 passage derivative, not the donor; and
+NCBI's ``complete genome'' flag does not mean a complete genome.
+
+\textbf{Null and negative results.} No paper acknowledges a stand-in; the
+construction paper names no accession; prM is identical between the two DENV-1
+records; no reported epitope position is affected; NCBI genotype labels are
+effectively absent, parseable for 3\%, 0\%, 24\% and 3\% of records; and the
+independent passage series shares no position with the one under study. These
+are findings, not omissions.
+
+\textbf{Limitations.} (1) The primary benchmark rests on named genotypes, and
+the circulating DENV-1 set holds only genotypes I and IV, so $B_{\mathrm{geno}}$
+comes from one genotype pair. (2) The PDK-53 record U87412 may or may not be the
+clone-derived VV45R variant: no record states VV45R. (3) Scopus and Web of
+Science could not be searched, so the three-database estimate is itself a lower
+bound; 433 of 1,288 records had no PMCID and were screened on abstract only.
+(4) The documented construct gap rests on what one paper happens to tabulate.
+(5) Velasco et al.'s own study sequences are absent from the retrievable text,
+so Sittikul et al. was used for the reproduction. (6) Two papers compute a
+TAK-003 comparison without naming the accession. (7) Distances are over E and
+prM-E and the epitope overlay is E-only. (8) Entropy is computed on a regional,
+redundantly sampled set, which depresses it. (9) The donors are inferred from
+the construction literature, not from the construct.
+
+\textbf{Claims not made.} We do not claim that these studies'
+vaccine-effectiveness conclusions are wrong, nor that the substitution
+compromises epitope-level mismatch estimates; the overlap is empty. No
+immunological measurement is made anywhere in this work: a position being
+conserved, or lying inside the ectodomain, is not evidence about antibody
+binding or neutralisation.
+
+% ===========================================================================
+\section{Conclusion and Future Work}
+
+Published TAK-003 vaccine-match studies compare against GenBank records that
+are not the vaccine's documented donors, none says so, and no deposited record
+is the vaccine in any case. The choice barely moves distance distributions at
+genotype scale, moves them appreciably at within-genotype scale, and moves
+exact counts outright. We conclude that a stand-in should be declared with its
+accession and provenance verdict, that identity counts should state their
+reference, and that a reference-sensitivity statement belongs with any such
+count.
+
+Future work: (i) widen the circulating set beyond Southeast Asia, so the
+between-genotype benchmark rests on more than two DENV-1 genotypes;
+(ii) obtain the manufacturer's patent sequence listings, the only way to close
+the Tier-0 gap rather than bound it; (iii) add Scopus and Web of Science and
+re-estimate coverage with four capture occasions; (iv) test passage adaptation
+across a full series rather than its endpoints; and (v) generalise the method
+into a provenance-linting tool for other literatures whose construct is
+proprietary.
+
+All code, data, pinned dependencies, a one-command runner, complete accession
+lists and a SHA-256 manifest of every result file are in the accompanying
+repository; the benchmark stage reproduces its published intervals exactly from
+its recorded seed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs2}
+
+\end{document}

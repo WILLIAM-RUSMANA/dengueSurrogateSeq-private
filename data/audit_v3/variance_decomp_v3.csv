@@ -1,0 +1,17 @@
+serotype,dataset,level,n_classes,n_circulating,ss_total,ss_reference,ss_sequence,ss_residual,eta2_reference,eta2_sequence
+DENV-1,verified,nucleotide_E,2,768,0.01739484,0.00427996,0.01309659,1.829e-05,0.246048,0.752901
+DENV-1,verified,amino_acid_E,2,768,0.03263366,0.0124233,0.01986418,0.00034618,0.38069,0.608702
+DENV-1,uncleaned_strict,nucleotide_E,2,770,0.29689388,0.0042666,0.29259541,3.188e-05,0.014371,0.985522
+DENV-1,uncleaned_strict,amino_acid_E,2,770,0.39196379,0.01239103,0.37919023,0.00038253,0.031613,0.967411
+DENV-2,verified,nucleotide_E,2,616,0.09218451,7.529e-05,0.09204516,6.406e-05,0.000817,0.998488
+DENV-2,verified,amino_acid_E,2,616,0.00674071,0.0,0.00674071,0.0,0.0,1.0
+DENV-2,uncleaned_strict,nucleotide_E,2,618,0.31526758,7.438e-05,0.31512778,6.542e-05,0.000236,0.999557
+DENV-2,uncleaned_strict,amino_acid_E,2,618,0.24621183,0.0,0.24621183,0.0,0.0,1.0
+DENV-3,verified,nucleotide_E,1,288,0.00901917,0.0,0.00901917,0.0,0.0,1.0
+DENV-3,verified,amino_acid_E,1,288,0.00564866,0.0,0.00564866,0.0,0.0,1.0
+DENV-3,uncleaned_strict,nucleotide_E,1,288,0.00901917,0.0,0.00901917,0.0,0.0,1.0
+DENV-3,uncleaned_strict,amino_acid_E,1,288,0.00564866,0.0,0.00564866,0.0,0.0,1.0
+DENV-4,verified,nucleotide_E,1,383,0.06711566,0.0,0.06711566,0.0,0.0,1.0
+DENV-4,verified,amino_acid_E,1,383,0.02092053,0.0,0.02092053,0.0,0.0,1.0
+DENV-4,uncleaned_strict,nucleotide_E,1,386,0.27922465,0.0,0.27922465,0.0,0.0,1.0
+DENV-4,uncleaned_strict,amino_acid_E,1,386,0.36589023,0.0,0.36589023,0.0,0.0,1.0

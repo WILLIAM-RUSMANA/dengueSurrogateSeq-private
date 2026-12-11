@@ -1,0 +1,160 @@
+# dsaudit v2 fault-injection matrix (distributed_proj.md §7.4)
+# All 12 scenarios with seeded timing (5 repeats minimum) and pass criteria.
+schedule: tier1_faults
+version: 2
+default_repeats: 5
+scenarios:
+  - id: kill_one_worker
+    tier: 1
+    fault_type: worker_kill
+    injected_during: extract_align_and_compare
+    repeats: 5
+    seeds: [101, 102, 103, 104, 105]
+    params:
+      signal: SIGKILL
+      count: 1
+      trigger_fraction: 0.30
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "all tasks complete; output = A; redelivery after <= L"
+
+  - id: kill_half_workers_one_host
+    tier: 1
+    fault_type: worker_kill_host_half
+    injected_during: mid_run
+    repeats: 5
+    seeds: [201, 202, 203, 204, 205]
+    params:
+      signal: SIGKILL
+      fraction_of_host_workers: 0.5
+      trigger_fraction: 0.35
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "all tasks complete; output = A; redelivery after <= L"
+
+  - id: pause_worker_2L
+    tier: 1
+    fault_type: worker_pause
+    injected_during: mid_task
+    repeats: 5
+    seeds: [301, 302, 303, 304, 305]
+    params:
+      pause_signal: SIGSTOP
+      resume_signal: SIGCONT
+      duration_lease_multiple: 2.0
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "task re-leased; late ack counted, not conflicting; output = A"
+
+  - id: kill_follower
+    tier: 1
+    fault_type: follower_kill
+    injected_during: mid_run
+    repeats: 5
+    seeds: [401, 402, 403, 404, 405]
+    params:
+      signal: SIGKILL
+      target_role: follower
+      trigger_fraction: 0.30
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "no client-visible effect beyond latency; output = A"
+
+  - id: kill_leader_during_ack_burst
+    tier: 1
+    fault_type: leader_kill
+    injected_during: ack_burst
+    repeats: 5
+    seeds: [501, 502, 503, 504, 505]
+    params:
+      signal: SIGKILL
+      target_role: leader
+      trigger_fraction: 0.40
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "new leader within §6.3 bound; no committed ack lost; uncommitted acks retried; output = A"
+
+  - id: partition_leader_from_majority
+    tier: 1
+    fault_type: leader_partition
+    injected_during: mid_run
+    repeats: 5
+    seeds: [601, 602, 603, 604, 605]
+    params:
+      target_role: leader
+      duration_s: 3.0
+      heal: true
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "old leader steps down and cannot commit; workers redirect; old-term NACK/RENEW rejected; output = A"
+
+  - id: partition_one_worker_host
+    tier: 1
+    fault_type: worker_host_partition
+    injected_during: mid_run
+    repeats: 5
+    seeds: [701, 702, 703, 704, 705]
+    params:
+      duration_lease_multiple: 2.0
+      heal: true
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "tasks redelivered elsewhere; on heal, acks are late or deduplicated; output = A"
+
+  - id: kill_two_of_three_ctl
+    tier: 1
+    fault_type: quorum_loss
+    injected_during: mid_run
+    repeats: 5
+    seeds: [801, 802, 803, 804, 805]
+    params:
+      kill_count: 2
+      cluster_size: 3
+      outage_s: 2.0
+      restart_after_outage: true
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "writes stop during quorum loss (CP); resume on restart; no committed state lost"
+
+  - id: kill_cache_shard
+    tier: 2
+    fault_type: cache_shard_kill
+    injected_during: mid_run
+    repeats: 5
+    seeds: [901, 902, 903, 904, 905]
+    params:
+      signal: SIGKILL
+      shard_index: 0
+      total_shards: 3
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "hit ratio dips; keys remap ~= 1/m; output = A"
+
+  - id: leader_clock_skew_500ms
+    tier: 2
+    fault_type: clock_skew
+    injected_during: mid_run_then_failover
+    repeats: 5
+    seeds: [1001, 1002, 1003, 1004, 1005]
+    params:
+      delta_s: 0.500
+      skew_tool: libfaketime
+      trigger_failover: true
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "safety invariants I1-I7 hold; extra redeliveries measured"
+
+  - id: netem_5pct_loss_50ms_delay
+    tier: 2
+    fault_type: netem
+    injected_during: whole_run
+    repeats: 5
+    seeds: [1101, 1102, 1103, 1104, 1105]
+    params:
+      delay_ms: 50.0
+      loss_pct: 5.0
+      loss_prob: 0.05
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "completes; slowdown measured against §6.6 model; output = A"
+
+  - id: corrupt_wal_record_on_disk
+    tier: 1
+    fault_type: wal_corrupt
+    injected_during: node_restart
+    repeats: 5
+    seeds: [1201, 1202, 1203, 1204, 1205]
+    params:
+      record_index: -1
+      expected_recovery: truncate_and_catch_up_or_refuse
+    invariants: [I1, I2, I3, I4, I5, I6, I7]
+    pass_criteria: "CRC32 detects corruption; node refuses to start or truncates and catches up from leader"

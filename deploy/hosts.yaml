@@ -1,0 +1,41 @@
+# Multi-host deployment inventory for dsaudit v2 (§3.2)
+# Update IP addresses to match the three independent machines/VMs before multi-host runs.
+cluster: dsaudit-v2
+deployment_label: multi-host
+ntp_service: chrony
+raft_cluster_size: 3
+virtual_nodes_per_shard: 128
+
+hosts:
+  - name: host-a
+    address: "192.168.50.11"
+    ssh_user: dsaudit
+    roles: [ctl, worker, cache]
+    ctl_node_id: ctl-1
+    api_port: 8000
+    raft_port: 9000
+    cache_id: cache-1
+    cache_port: 6379
+    workers_default: 2
+
+  - name: host-b
+    address: "192.168.50.12"
+    ssh_user: dsaudit
+    roles: [ctl, worker, cache]
+    ctl_node_id: ctl-2
+    api_port: 8000
+    raft_port: 9000
+    cache_id: cache-2
+    cache_port: 6379
+    workers_default: 2
+
+  - name: host-c
+    address: "192.168.50.13"
+    ssh_user: dsaudit
+    roles: [ctl, worker, cache]
+    ctl_node_id: ctl-3
+    api_port: 8000
+    raft_port: 9000
+    cache_id: cache-3
+    cache_port: 6379
+    workers_default: 2

@@ -1,0 +1,16 @@
+# Research pipeline (TAK-003 reference-sequence audit) -- install with:
+#     pip install -r requirements.txt
+# Versions are the ones this project was last run and tested with
+# (Python 3.14.6, Windows 11). Separate from requirements-dsaudit.txt, which
+# belongs to the dsaudit distributed-systems project and is NOT needed here.
+biopython==1.88
+numpy==2.5.3
+pandas==3.1.1
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.2.0
+
+# NOT installable with pip -- optional external tool:
+#   MAFFT >= 7 (the audit used v7.526). Needed ONLY to regenerate data/aligned/
+#   from scratch (phase4_distances.py step 3). The committed alignments in
+#   data/aligned/ let you skip it. See README.md for install notes.

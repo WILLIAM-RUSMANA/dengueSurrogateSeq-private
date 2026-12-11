@@ -1,0 +1,25 @@
+serotype,rung,primary,definition,value,ci_lo,ci_hi,group_count_invariant,n_circulating,n_haplotypes,n_named_genotypes
+DENV-1,B_geno,yes,median distance between two circulating viruses of different named genotypes,0.092929,0.092256,0.093603,yes,770,518,2
+DENV-1,B_within,,median distance between two circulating viruses of the same named genotype,0.013468,0.012795,0.014141,yes,770,518,2
+DENV-1,B_all,,median over all circulating pairs,0.020202,0.017508,0.028956,yes,770,518,2
+DENV-1,B_hap,,median over all pairs of unique E haplotypes,0.030976,0.028956,0.032323,yes,770,518,2
+DENV-1,B_sd,,SD of the circulating-to-reference distances,0.0137,0.00284,0.021397,yes,770,518,2
+DENV-1,legacy_between_genotype_IQR,,"Stage-2 denominator, retained only to show it is group-count dependent; not used for inference",0.006061,,,NO,770,518,2
+DENV-2,B_geno,yes,median distance between two circulating viruses of different named genotypes,0.086869,0.086869,0.086869,yes,618,401,3
+DENV-2,B_within,,median distance between two circulating viruses of the same named genotype,0.022896,0.020875,0.024916,yes,618,401,3
+DENV-2,B_all,,median over all circulating pairs,0.07138,0.053199,0.080135,yes,618,401,3
+DENV-2,B_hap,,median over all pairs of unique E haplotypes,0.06734,0.053199,0.078788,yes,618,401,3
+DENV-2,B_sd,,SD of the circulating-to-reference distances,0.015744,0.008179,0.024938,yes,618,401,3
+DENV-2,legacy_between_genotype_IQR,,"Stage-2 denominator, retained only to show it is group-count dependent; not used for inference",0.003367,,,NO,618,401,3
+DENV-3,B_geno,yes,median distance between two circulating viruses of different named genotypes,0.088573,0.087897,0.089249,yes,288,253,3
+DENV-3,B_within,,median distance between two circulating viruses of the same named genotype,0.027721,0.022989,0.031102,yes,288,253,3
+DENV-3,B_all,,median over all circulating pairs,0.054767,0.039216,0.057471,yes,288,253,3
+DENV-3,B_hap,,median over all pairs of unique E haplotypes,0.054091,0.037863,0.056119,yes,288,253,3
+DENV-3,B_sd,,SD of the circulating-to-reference distances,0.005638,0.005265,0.006003,yes,288,253,3
+DENV-3,legacy_between_genotype_IQR,,"Stage-2 denominator, retained only to show it is group-count dependent; not used for inference",0.006085,,,NO,288,253,3
+DENV-4,B_geno,yes,median distance between two circulating viruses of different named genotypes,0.093603,0.093603,0.093603,yes,386,299,2
+DENV-4,B_within,,median distance between two circulating viruses of the same named genotype,0.024916,0.023569,0.026263,yes,386,299,2
+DENV-4,B_all,,median over all circulating pairs,0.054545,0.051178,0.076094,yes,386,299,2
+DENV-4,B_hap,,median over all pairs of unique E haplotypes,0.055892,0.052525,0.076768,yes,386,299,2
+DENV-4,B_sd,,SD of the circulating-to-reference distances,0.027111,0.013463,0.038138,yes,386,299,2
+DENV-4,legacy_between_genotype_IQR,,"Stage-2 denominator, retained only to show it is group-count dependent; not used for inference",0.00404,,,NO,386,299,2

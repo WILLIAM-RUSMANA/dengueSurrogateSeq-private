@@ -1,0 +1,5 @@
+serotype,n_used,n_clusters,n_genotypes,ari,note
+DENV-1,768,13,2,0.526196,
+DENV-2,616,6,3,0.971708,
+DENV-3,288,3,3,1.000000,
+DENV-4,383,4,2,1.000000,

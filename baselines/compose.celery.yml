@@ -1,0 +1,134 @@
+# Config E baseline: 3-node RabbitMQ quorum-queue cluster + Redis backend + Celery workers
+# Usage: docker compose -f baselines/compose.celery.yml up --build --scale celery-worker=4
+
+services:
+  rabbitmq-1:
+    image: rabbitmq:3.13-management-alpine
+    hostname: rabbitmq-1
+    container_name: dsaudit-rabbitmq-1
+    environment:
+      RABBITMQ_ERLANG_COOKIE: "dsaudit-quorum-cookie-v2"
+      RABBITMQ_DEFAULT_USER: "dsaudit"
+      RABBITMQ_DEFAULT_PASS: "dsaudit"
+      RABBITMQ_NODENAME: "rabbit@rabbitmq-1"
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - dsaudit-celery-net
+
+  rabbitmq-2:
+    image: rabbitmq:3.13-management-alpine
+    hostname: rabbitmq-2
+    container_name: dsaudit-rabbitmq-2
+    depends_on:
+      rabbitmq-1:
+        condition: service_healthy
+    environment:
+      RABBITMQ_ERLANG_COOKIE: "dsaudit-quorum-cookie-v2"
+      RABBITMQ_DEFAULT_USER: "dsaudit"
+      RABBITMQ_DEFAULT_PASS: "dsaudit"
+      RABBITMQ_NODENAME: "rabbit@rabbitmq-2"
+    command: >
+      sh -c "rabbitmq-server -detached &&
+             rabbitmqctl wait /var/lib/rabbitmq/mnesia/rabbit@rabbitmq-2.pid &&
+             rabbitmqctl stop_app &&
+             rabbitmqctl join_cluster rabbit@rabbitmq-1 &&
+             rabbitmqctl start_app &&
+             tail -f /dev/null"
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - dsaudit-celery-net
+
+  rabbitmq-3:
+    image: rabbitmq:3.13-management-alpine
+    hostname: rabbitmq-3
+    container_name: dsaudit-rabbitmq-3
+    depends_on:
+      rabbitmq-1:
+        condition: service_healthy
+    environment:
+      RABBITMQ_ERLANG_COOKIE: "dsaudit-quorum-cookie-v2"
+      RABBITMQ_DEFAULT_USER: "dsaudit"
+      RABBITMQ_DEFAULT_PASS: "dsaudit"
+      RABBITMQ_NODENAME: "rabbit@rabbitmq-3"
+    command: >
+      sh -c "rabbitmq-server -detached &&
+             rabbitmqctl wait /var/lib/rabbitmq/mnesia/rabbit@rabbitmq-3.pid &&
+             rabbitmqctl stop_app &&
+             rabbitmqctl join_cluster rabbit@rabbitmq-1 &&
+             rabbitmqctl start_app &&
+             tail -f /dev/null"
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - dsaudit-celery-net
+
+  redis-backend:
+    image: redis:7-alpine
+    hostname: redis-backend
+    container_name: dsaudit-celery-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6380:6379"
+    cap_add:
+      - NET_ADMIN
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - dsaudit-celery-net
+
+  celery-worker:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: dsaudit:v2
+    depends_on:
+      rabbitmq-1:
+        condition: service_healthy
+      redis-backend:
+        condition: service_healthy
+    environment:
+      ROLE: "celery-worker"
+      CELERY_BROKER_URL: "amqp://dsaudit:dsaudit@rabbitmq-1:5672//"
+      CELERY_RESULT_BACKEND: "redis://redis-backend:6379/0"
+      CELERY_CONCURRENCY: "1"
+    command:
+      - "celery"
+      - "-A"
+      - "baselines.celery_app"
+      - "worker"
+      - "--loglevel=info"
+      - "--concurrency=1"
+      - "--prefetch-multiplier=1"
+      - "-Q"
+      - "dsaudit.tasks"
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - dsaudit-celery-net
+
+networks:
+  dsaudit-celery-net:
+    driver: bridge

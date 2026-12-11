@@ -1,2 +1,12 @@
 biopython>=1.84
 redis>=5.0
+numpy>=1.26
+scipy>=1.12
+matplotlib>=3.8
+pytest>=8.0
+requests>=2.31
+# Optional runtime / Docker extras:
+# msgpack>=1.0
+# pyyaml>=6.0
+# celery>=5.4
+# aiohttp>=3.9

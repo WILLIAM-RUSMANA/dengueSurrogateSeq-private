@@ -1,0 +1,13 @@
+check,target,vs_U87412_nt_diff,vs_U87411_nt_diff,vs_U87412_aa_diff,vs_U87411_aa_diff
+Sittikul_2026_reproduction,PV628776,0/1485 (100.00%),1/1485 (99.93%),0/495 (100.00%),0/495 (100.00%)
+Sittikul_2026_reproduction,PV663128,1/1485 (99.93%),2/1485 (99.87%),1/495 (99.80%),1/495 (99.80%)
+corpus_epitope_verified,DENV-1 E-52 (AF180818=N),511/768 (66.5%),uncleaned=513.0/770.0,epitope 1F4 (PMID 41762122),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-1 E-155 (AF180818=T),657/768 (85.5%),uncleaned=657.0/770.0,epitope 1F4 (HMAb) (PMID 37933502),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-1 E-161 (AF180818=T),5/768 (0.7%),uncleaned=6.0/770.0,epitope 1F4 (HMAb) (PMID 37933502),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-1 E-171 (AF180818=S),656/768 (85.4%),uncleaned=658.0/770.0,epitope vaccine-strain comparison (PMID 42135747),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-2 E-71 (U87412=E),343/616 (55.7%),uncleaned=344.0/618.0,epitope mAb-targeted epitope site (PMID 40266131),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-2 E-149 (U87412=H),345/616 (56.0%),uncleaned=345.0/618.0,epitope mAb-targeted epitope site (PMID 40266131),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-2 E-226 (U87412=T),331/616 (53.7%),uncleaned=331.0/618.0,epitope mAb-targeted epitope site (PMID 40266131),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-2 E-83 (U87412=N),278/616 (45.1%),uncleaned=283.0/618.0,epitope vaccine-strain comparison (PMID 42135747),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-2 E-362 (U87412=D),0/616 (0.0%),uncleaned=1.0/618.0,epitope vaccine-strain comparison (PMID 42135747),no_overlap_with_ref_diffs
+corpus_epitope_verified,DENV-4 E-163 (U18429=T),1/383 (0.3%),uncleaned=4.0/386.0,epitope 5H2 (PMID 42135747),no_overlap_with_ref_diffs

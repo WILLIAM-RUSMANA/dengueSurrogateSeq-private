@@ -1,0 +1,3 @@
+accession,e_aa_diff_vs_donor,threshold,qualifies,reason
+MW945844,0/495,9,yes,"E is within the identity gate of the donor record, so this is an independent deposit of the same virus"
+PZ454037,14/495,9,no,"E is too divergent to be the donor strain: the matching /isolate designation is an identifier collision, not provenance, so this record is excluded from Test 1"

@@ -113,6 +113,237 @@ def cmd_verify(a):
     return 0 if ok else 1
 
 
+def cmd_ctl(a):
+    """Launch a v2 replicated control-plane node (ControlNodeServer)."""
+    import asyncio
+    from .control.server import _serve_forever
+
+    try:
+        asyncio.run(_serve_forever(a))
+    except KeyboardInterrupt:
+        return 0
+    return 0
+
+
+def cmd_worker(a):
+    """Launch a v2 networked HTTP worker (NetworkWorker)."""
+    import asyncio
+    from .worker_v2 import NetworkWorker
+
+    urls = [u.strip() for u in a.control_urls.split(",") if u.strip()]
+    pref_keys = (
+        [k.strip() for k in a.preferred_keys.split(",") if k.strip()]
+        if a.preferred_keys
+        else None
+    )
+    shard_urls = (
+        [u.strip() for u in a.shard_urls.split(",") if u.strip()]
+        if a.shard_urls
+        else None
+    )
+    cfg = {
+        "lease_s": a.lease_s,
+        "prefetch": a.prefetch,
+        "source": a.source,
+        "sim_latency_ms": a.sim_latency_ms,
+        "cache": a.cache,
+        "redis_url": a.redis_url,
+        "shard_urls": shard_urls,
+        "scale": a.scale,
+        "max_seqs": a.max_seqs,
+        "partition": a.partition,
+        "preferred_keys": pref_keys,
+        "inject_every": a.inject_every,
+        "idle_poll_s": a.idle_poll_s,
+        "exit_on_empty": not a.keep_alive,
+        "debug": a.debug,
+    }
+    w = NetworkWorker(
+        worker_id=a.worker_id,
+        control_urls=urls,
+        cfg=cfg,
+        event_log_path=a.event_log,
+        partition=a.partition,
+        preferred_keys=pref_keys,
+    )
+    try:
+        stats = asyncio.run(w.run())
+        print(json.dumps(stats, indent=2, default=str))
+    except KeyboardInterrupt:
+        return 0
+    return 0
+
+
+def cmd_verify_v2(a):
+    """Run v2 parity check (Config A vs 3-node TCP Raft cluster + ShardedCache + I1–I7)."""
+    import asyncio
+    from .bench_v2 import _run_verify_v2_async
+
+    res = asyncio.run(
+        _run_verify_v2_async(
+            max_seqs=a.max_seqs,
+            batch_size=a.batch_size,
+            workers=a.workers,
+            include_extract_align=not a.no_extract_align,
+        )
+    )
+    print(json.dumps(res, indent=2, default=str))
+    return 0 if (res["identical"] and res["all_passed"]) else 1
+
+
+def cmd_chaos(a):
+    """Run v2 fault-injection scenarios from tier1_faults.yaml and verify I1–I7."""
+    from .bench_v2 import run_chaos_suite
+
+    res = run_chaos_suite(
+        schedule_path=a.schedule,
+        scenario=a.scenario,
+        repeats=a.repeats,
+        max_seqs=a.max_seqs,
+        seed=a.seed,
+    )
+    print(json.dumps(res, indent=2, default=str))
+    return 0 if res["all_passed"] else 1
+
+
+def cmd_bench_v2(a):
+    """Run the v2 benchmark & plotting suite."""
+    from .bench_v2 import run_bench_v2
+
+    quick = not a.full
+    summary = run_bench_v2(out_dir=a.out, quick=quick, reps=a.reps)
+    print(
+        json.dumps(
+            {
+                "deployment_label": summary["deployment_label"],
+                "quick": summary["quick"],
+                "reps": summary["reps"],
+                "total_wall_s": summary["total_wall_s"],
+                "all_invariants_passed": summary["all_invariants_passed"],
+                "artifacts": summary["artifacts"],
+            },
+            indent=2,
+            default=str,
+        )
+    )
+    return 0 if summary["all_invariants_passed"] else 1
+
+
+def cmd_models(a):
+    """Print §6 analytical model predictions as JSON."""
+    from .models import summarize_models
+
+    print(json.dumps(summarize_models(), indent=2, default=str))
+    return 0
+
+
+def _add_v2_subcommands(sub):
+    import os
+    import socket
+
+    # ctl
+    p_ctl = sub.add_parser("ctl", help="run a v2 replicated control-plane node")
+    p_ctl.add_argument("--id", required=True, help="Unique node ID (e.g., ctl-1)")
+    p_ctl.add_argument("--host", default="0.0.0.0", help="Bind host address")
+    p_ctl.add_argument("--port", type=int, default=8001, help="Bind TCP port")
+    p_ctl.add_argument(
+        "--peers",
+        default="",
+        help="Comma-separated id=url list or JSON dict of peer control nodes",
+    )
+    p_ctl.add_argument("--data-dir", default="", help="Persistent Raft log directory")
+    p_ctl.add_argument(
+        "--cache-nodes",
+        default="",
+        help="Comma-separated list of Redis cache shard URLs for dashboard display",
+    )
+    p_ctl.add_argument("--election-min-ms", type=int, default=None)
+    p_ctl.add_argument("--election-max-ms", type=int, default=None)
+    p_ctl.add_argument("--heartbeat-ms", type=int, default=None)
+    p_ctl.add_argument("--grace-s", type=float, default=3.0)
+    p_ctl.add_argument("--ncbi-rate", type=float, default=3.0)
+    p_ctl.add_argument("--enable-backup-tasks", action="store_true")
+    p_ctl.add_argument("--no-fsync", action="store_true")
+    p_ctl.set_defaults(fn=cmd_ctl)
+
+    # worker
+    p_w = sub.add_parser("worker", help="run a v2 networked HTTP worker")
+    p_w.add_argument(
+        "--worker-id",
+        default=f"w-{socket.gethostname()}-{os.getpid()}",
+        help="Unique worker identifier",
+    )
+    p_w.add_argument(
+        "--control-urls",
+        required=True,
+        help="Comma-separated list of control-plane base URLs",
+    )
+    p_w.add_argument("--lease-s", type=float, default=5.0)
+    p_w.add_argument("--prefetch", type=int, default=1)
+    p_w.add_argument("--source", choices=("snapshot", "live"), default="snapshot")
+    p_w.add_argument("--sim-latency-ms", type=float, default=0.0)
+    p_w.add_argument(
+        "--cache", choices=("off", "memory", "redis", "sharded"), default="off"
+    )
+    p_w.add_argument("--redis-url", default=None)
+    p_w.add_argument("--shard-urls", default=None)
+    p_w.add_argument("--scale", type=int, default=1)
+    p_w.add_argument("--max-seqs", type=int, default=None)
+    p_w.add_argument("--partition", type=int, default=None)
+    p_w.add_argument("--preferred-keys", default=None)
+    p_w.add_argument("--event-log", default=None)
+    p_w.add_argument("--inject-every", type=int, default=0)
+    p_w.add_argument("--idle-poll-s", type=float, default=0.05)
+    p_w.add_argument("--keep-alive", action="store_true", default=False)
+    p_w.add_argument("--debug", action="store_true", default=False)
+    p_w.set_defaults(fn=cmd_worker)
+
+    # verify-v2
+    p_v2 = sub.add_parser(
+        "verify-v2",
+        help="verify Config A vs 3-node TCP Raft cluster + ShardedCache (I1–I7)",
+    )
+    p_v2.add_argument("--max-seqs", type=int, default=40)
+    p_v2.add_argument("--batch-size", type=int, default=25)
+    p_v2.add_argument("--workers", type=int, default=3)
+    p_v2.add_argument("--no-extract-align", action="store_true", default=False)
+    p_v2.set_defaults(fn=cmd_verify_v2)
+
+    # chaos
+    p_ch = sub.add_parser(
+        "chaos", help="run fault-matrix scenarios and verify invariants I1–I7"
+    )
+    p_ch.add_argument(
+        "--schedule",
+        default=None,
+        help="Path to chaos YAML schedule (default: tier1_faults.yaml)",
+    )
+    p_ch.add_argument(
+        "--scenario",
+        default=None,
+        help="Run a single scenario ID (e.g., kill_leader_during_ack_burst)",
+    )
+    p_ch.add_argument("--repeats", type=int, default=1)
+    p_ch.add_argument("--max-seqs", type=int, default=16)
+    p_ch.add_argument("--seed", type=int, default=42)
+    p_ch.set_defaults(fn=cmd_chaos)
+
+    # bench-v2
+    p_b2 = sub.add_parser(
+        "bench-v2", help="run the v2 benchmark & plotting suite"
+    )
+    mode_grp = p_b2.add_mutually_exclusive_group()
+    mode_grp.add_argument("--quick", action="store_true", default=True)
+    mode_grp.add_argument("--full", action="store_true", default=False)
+    p_b2.add_argument("--out", default="bench_results/v2")
+    p_b2.add_argument("--reps", type=int, default=None)
+    p_b2.set_defaults(fn=cmd_bench_v2)
+
+    # models
+    p_mod = sub.add_parser("models", help="print §6 analytical model predictions")
+    p_mod.set_defaults(fn=cmd_models)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="dsaudit")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -124,5 +355,6 @@ def main(argv=None):
     v.set_defaults(fn=cmd_verify)
     from .bench import add_bench_parser
     add_bench_parser(sub)
+    _add_v2_subcommands(sub)
     a = ap.parse_args(argv)
     return a.fn(a)

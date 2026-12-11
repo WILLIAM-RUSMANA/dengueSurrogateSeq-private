@@ -1,0 +1,9 @@
+serotype,variant,n_circulating,n_assigned,n_unassigned,n_genotypes,between_pairs,between_genotype_median,between_genotype_iqr,q1,q3,proxy_cluster_median,proxy_cluster_iqr,proxy_n_clusters
+DENV-1,declared (margin+ceiling),770,768,2,2,72927,0.092929,0.006061,0.090236,0.096296,0.086195,0.059933,13
+DENV-1,sensitivity: no margin/ceiling,770,770,0,2,73149,0.092929,0.006061,0.090236,0.096296,0.086195,0.059933,13
+DENV-2,declared (margin+ceiling),618,616,2,3,93911,0.086869,0.003367,0.084848,0.088215,0.086869,0.004040,6
+DENV-2,sensitivity: no margin/ceiling,618,618,0,3,94800,0.086869,0.004040,0.084848,0.088889,0.086869,0.004040,6
+DENV-3,declared (margin+ceiling),288,288,0,3,11805,0.088573,0.006085,0.085193,0.091278,0.088573,0.006085,3
+DENV-3,sensitivity: no margin/ceiling,288,288,0,3,11805,0.088573,0.006085,0.085193,0.091278,0.088573,0.006085,3
+DENV-4,declared (margin+ceiling),386,383,3,2,34416,0.093603,0.004040,0.091582,0.095623,0.093603,0.004040,4
+DENV-4,sensitivity: no margin/ceiling,386,386,0,2,35133,0.093603,0.004040,0.091582,0.095623,0.093603,0.004040,4

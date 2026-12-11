@@ -1,0 +1,12 @@
+stage,count,note
+PubMed retrieved (Boolean 3-block query),256,2020-2026
+Europe PMC retrieved (Boolean 3-block query),791,2020-2026
+Crossref retrieved (relevance phrase bag),400,top 400 ranked
+Deduplicated unified records (PMID/DOI),1288,"overlap: PM&EPMC=116, PM&CR=34, EPMC&CR=27, all3=18"
+Records with PMCID fetched from PMC,855,816 with full-text <body> XML; 39 outside PMC OA subset
+Records screened on full-text XML body,816,actual full texts audited
+Records screened on abstract/title only,472,433 no PMCID + 39 non-OA PMCID
+Open-set full-text hits (any accession regex near TAK-003 terms),14,7 non-GenBank/UniProt token FPs filtered
+Verified TAK-003 nucleotide-accession studies (all uses),6,5 vaccine-match + 1 TDV-2 lot NGS assay (PMID 38414646); 1 antibody assay (PMID 34769432) excluded
+TAK-003 accession-naming vaccine-match studies,5,4 silent stand-ins + 1 partially declared in-silico reconstruction (PMID 34489965)
+Total audited vaccine-match corpus,12,5 TAK-003 w/ accessions + 2 unnamed TAK-003 + 1 refusal (Letizia 2022) + 4 non-TAK-003

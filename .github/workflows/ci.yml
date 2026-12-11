@@ -1,0 +1,52 @@
+name: dsaudit v2 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unit-tests:
+    name: Unit & Analytical Model Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install biopython numpy scipy pandas matplotlib pytest redis requests pydantic pyyaml msgpack
+
+      - name: Run v1 backward-compatibility and v2 unit tests
+        run: |
+          python -m pytest tests/test_dsaudit.py tests/test_http.py tests/test_models.py -v
+
+  raft-integration-smoke:
+    name: 3-Node Raft & Integration Smoke Test
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system and Python dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends mafft
+          python -m pip install --upgrade pip
+          pip install biopython numpy scipy pandas matplotlib pytest redis requests pydantic pyyaml msgpack
+
+      - name: Run full v2 test suite (including 3-node Raft smoke tests)
+        run: |
+          python -m pytest tests/ -v

@@ -1,0 +1,6 @@
+accession,position,donor_residue,in_use_residue,independent_deposit_residue,verdict
+MW945844,E-130,V,A,V,"agrees with the DONOR record, so the AF180818 residue is specific to the PDK-13 derivative"
+MW945844,E-203,E,K,E,"agrees with the DONOR record, so the AF180818 residue is specific to the PDK-13 derivative"
+MW945844,E-204,R,K,R,"agrees with the DONOR record, so the AF180818 residue is specific to the PDK-13 derivative"
+MW945844,E-225,S,L,S,"agrees with the DONOR record, so the AF180818 residue is specific to the PDK-13 derivative"
+MW945844,E-477,M,V,M,"agrees with the DONOR record, so the AF180818 residue is specific to the PDK-13 derivative"

@@ -1,0 +1,5 @@
+serotype,level,n_circulating,n_haplotypes,spread_median,spread_mean,spread_ci_lo,spread_ci_hi,wilcoxon_p,sign_concordance,cohen_dz
+DENV-1,nucleotide_E,768,516,0.003367,0.003339,0.003367,0.003367,9.243e-131,1.0,15.289
+DENV-1,amino_acid_E,768,198,0.006061,0.005688,0.006061,0.006061,1.112e-131,1.0,5.987
+DENV-2,nucleotide_E,616,399,0.000673,0.000672,0.000673,0.000673,6.404e-72,0.8681,1.083
+DENV-2,amino_acid_E,616,129,0.0,0.0,0.0,0.0,n/a,n/a,n/a

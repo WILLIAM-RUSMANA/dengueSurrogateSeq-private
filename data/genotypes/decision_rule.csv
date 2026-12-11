@@ -1,0 +1,5 @@
+serotype,spread_tak003,iqr_named,ratio,proxy_iqr,proxy_ratio,median_named,ratio_vs_median,proxy_median,proxy_ratio_vs_median,rule_fires
+DENV-1,0.003367,0.006061,0.556,0.059933,0.056,0.092929,0.0362,0.086195,0.0391,yes
+DENV-2,0.000673,0.003367,0.200,0.004040,0.167,0.086869,0.0077,0.086869,0.0077,no
+DENV-3,,0.006085,,0.006085,,0.088573,,0.088573,,not testable: one TAK-003 candidate reference only (M6)
+DENV-4,,0.004040,,0.004040,,0.093603,,0.093603,,not testable: one TAK-003 candidate reference only (M6)

@@ -1,0 +1,12 @@
+{
+  "bootstrap_resamples": 2000,
+  "seed": 20260101,
+  "equivalence_margin_fraction": 0.1,
+  "equivalence_margin_basis": "fraction x the benchmark on each ladder rung",
+  "primary_rung": "B_geno",
+  "sweep_k": [
+    2,
+    30
+  ],
+  "distance": "normalised Hamming over aligned E, columns non-gap in both sequences"
+}

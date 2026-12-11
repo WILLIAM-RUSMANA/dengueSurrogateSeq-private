@@ -1,0 +1,6 @@
+position,donor_residue,in_use_residue,n_circulating_verified,n_donor_full,n_in_use_full,n_other_full,n_unique_aa_haplotypes,n_donor_hap,n_in_use_hap,entropy_full_bits,entropy_hap_bits,n_iedb_epitopes,iedb_density_percentile
+E-130,V,A,768,767,0,1,198,197,0,0.0144,0.0458,13,7.7
+E-203,E,K,768,723,15,30,198,185,6,0.3951,0.4118,16,20.6
+E-204,R,K,768,2,766,0,198,1,197,0.0261,0.0458,17,27.9
+E-225,S,L,768,683,0,85,198,180,0,0.502,0.4395,16,20.6
+E-477,M,V,768,768,0,0,198,198,0,0.0,0.0,10,3.0

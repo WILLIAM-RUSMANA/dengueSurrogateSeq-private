@@ -22,6 +22,12 @@ LEGACY_DIST_DIR = DATA / "distances"
 
 SEROTYPES = ["DENV-1", "DENV-2", "DENV-3", "DENV-4"]
 REGION = "E"
+ANCHORS = {
+    "DENV-1": "NC_001477",
+    "DENV-2": "NC_001474",
+    "DENV-3": "NC_001475",
+    "DENV-4": "NC_002640",
+}
 
 
 @dataclass(frozen=True)
@@ -31,12 +37,17 @@ class Versions:
     pipeline: str = "dsaudit-0.1.0"
     parser: str = "gbparse-1"
     standard: str = "tak003-donors-v1"   # the curated donor table below
+    aligner: str | None = None
 
     def as_dict(self):
-        return asdict(self)
+        d = asdict(self)
+        if d.get("aligner") is None:
+            d.pop("aligner", None)
+        return d
 
     def tag(self) -> str:
-        return f"{self.standard}|{self.pipeline}|{self.parser}"
+        base = f"{self.standard}|{self.pipeline}|{self.parser}"
+        return f"{base}|{self.aligner}" if self.aligner else base
 
 
 DEFAULT_VERSIONS = Versions()

@@ -1,0 +1,8 @@
+labeled_serotype,accession,isolate,country,year,assigned_genotype_m8,dist_denv1_refseq,dist_denv2_refseq,dist_denv3_refseq,dist_denv4_refseq,nearest_serotype,classification
+DENV-1,OQ426572.2,DEN-P-1196-1,Viet Nam: Nha Trang,2018,UNASSIGNED,0.3443,0.0492,0.5981,0.345,DENV-2,cross-serotype mislabel (closest to DENV-2 at 0.0492)
+DENV-1,OQ426675.2,DET-P-0058-1,Viet Nam: Nha Trang,2017,UNASSIGNED,0.3616,0.3535,0.5991,0.0889,DENV-4,cross-serotype mislabel (closest to DENV-4 at 0.0889)
+DENV-2,KY923048.1,D2Sab2015,Malaysia: Sabah,2015,UNASSIGNED,0.3448,0.2168,0.5977,0.3542,DENV-2,sylvatic outlier (own serotype dist 0.2168 > 0.15)
+DENV-2,OQ426855.2,DEN-P-1380-1,Viet Nam: Nha Trang,2018,UNASSIGNED,0.3636,0.3542,0.597,0.0875,DENV-4,cross-serotype mislabel (closest to DENV-4 at 0.0875)
+DENV-4,OQ427011.2,DET-P-0146-1,Viet Nam: Nha Trang,2018,UNASSIGNED,0.3475,0.062,0.6011,0.3414,DENV-2,cross-serotype mislabel (closest to DENV-2 at 0.0620)
+DENV-4,OQ427056.2,DET-P-0259-1,Viet Nam: Nha Trang,2018,UNASSIGNED,0.3437,0.0474,0.5971,0.3451,DENV-2,cross-serotype mislabel (closest to DENV-2 at 0.0474)
+DENV-4,OQ427059.2,DET-P-0329-1,Viet Nam: Nha Trang,2018,UNASSIGNED,0.3437,0.0474,0.5971,0.3451,DENV-2,cross-serotype mislabel (closest to DENV-2 at 0.0474)

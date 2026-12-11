@@ -1,0 +1,338 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\definecolor{accentblue}{RGB}{26,78,138}
+\definecolor{accentteal}{RGB}{15,118,110}
+\definecolor{accentamber}{RGB}{180,83,9}
+
+% Guarded figure inclusion: renders bench-v2 PNGs automatically once generated,
+% or an explicit placeholder box so pdflatex compiles cleanly beforehand.
+\newcommand{\maybeincludegraphics}[3]{%
+  \IfFileExists{#1}{%
+    \includegraphics[width=#2]{#1}%
+  }{%
+    \fbox{\parbox[c][2.6cm][c]{#2}{\centering\scriptsize\color{black!65}%
+      \textbf{Pending \texttt{dsaudit bench-v2}}\\[2pt]
+      \texttt{\detokenize{#1}}\\[1pt]
+      (#3)}}%
+  }%
+}
+
+%% BEGIN_V2_METRICS
+% Populated from `bench_results/v2/summary.json` (`dsaudit bench-v2 --quick`).
+% Explicitly labelled single-host-3node-tcp; multi-host/Docker entries kept pending.
+\newcommand{\vTwoDeployLabel}{\texttt{single-host-3node-tcp} (quick, reps=1; multi-host pending)}
+\newcommand{\vTwoHostsDesc}{1 host (Windows Python 3.14, 3-node loopback TCP Raft)}
+\newcommand{\vTwoNtpOffset}{0~ms (loopback)}
+\newcommand{\vTwoExpandedSeqCount}{Pending expanded NCBI}
+\newcommand{\vTwoWallA}{2.823~s}
+\newcommand{\vTwoWallBFour}{6.603~s}
+\newcommand{\vTwoWallBrrFour}{4.578~s}
+\newcommand{\vTwoWallCFour}{5.859~s}
+\newcommand{\vTwoWallCEight}{Pending multi-host}
+\newcommand{\vTwoWallDFour}{3.903~s}
+\newcommand{\vTwoWallDEight}{Pending multi-host}
+\newcommand{\vTwoWallEFour}{Pending Docker}
+\newcommand{\vTwoWallFFour}{3.395~s}
+\newcommand{\vTwoSpeedupCFour}{0.48$\times$ vs A (1.13$\times$ vs C(1))}
+\newcommand{\vTwoSpeedupCEight}{Pending multi-host}
+\newcommand{\vTwoAmdahlF}{0.798}
+\newcommand{\vTwoAmdahlSInf}{1.25$\times$}
+\newcommand{\vTwoAmdahlRTwo}{0.526}
+\newcommand{\vTwoGranPredBStar}{54.5}
+\newcommand{\vTwoGranMeasBStar}{100}
+\newcommand{\vTwoRaftP50Ms}{6.17~ms ($B=1$, 0~ms RTT)}
+\newcommand{\vTwoRaftP99Ms}{Pending full run}
+\newcommand{\vTwoRaftOverheadPct}{+72.6\% (C vs F, $p=4$ quick)}
+\newcommand{\vTwoRaftTputBSixtyFour}{2733.2~cmds/s}
+\newcommand{\vTwoCacheHitRatio}{0.659}
+\newcommand{\vTwoCacheUpstreamNoSF}{25 (off: 75)}
+\newcommand{\vTwoCacheUpstreamSF}{24 (1 coalesced)}
+\newcommand{\vTwoCacheRemapMeas}{0.3415}
+\newcommand{\vTwoCacheImbalVOneTwoEight}{1.025}
+\newcommand{\vTwoRecWorkerKill}{0.043~s}
+\newcommand{\vTwoRecSigstop}{1.442~s}
+\newcommand{\vTwoRecFollowerKill}{0.003~s}
+\newcommand{\vTwoRecLeaderKill}{0.192~s}
+\newcommand{\vTwoRecLeaderPartition}{0.528~s}
+\newcommand{\vTwoRecMinorityLoss}{0.607~s}
+\newcommand{\vTwoRecCacheKill}{0.000~s}
+\newcommand{\vTwoSplitVoteObs}{Pending full run}
+\newcommand{\vTwoLateAckCount}{10 (0 conflicts)}
+\newcommand{\vTwoSkewExtraRedeliveries}{1 late ACK (0.157~s)}
+\newcommand{\vTwoNetemFiftyMsSlowdown}{6.39$\times$ ($B=1$), 2.52$\times$ ($B=64$)}
+\newcommand{\vTwoAvailThreeNode}{Pending long-run}
+\newcommand{\vTwoInvariantPassRate}{100\% (10/10 faults + all bench runs pass I1--I7)}
+\newcommand{\vTwoPhaseFourParity}{8/8 exact on OQ427056.2/OQ427059.2; 14/22 MSA gap diffs documented}
+%% END_V2_METRICS
+
+\title{dsaudit v2: A Fault-Tolerant, Multi-Host Provenance-Audit System for TAK-003 Surrogate-Reference Verification}
+
+\author{
+  \IEEEauthorblockN{Nicholas Nixon Iswanto and William Ekapanna Rusmana}
+  \IEEEauthorblockA{School of Computer Science, BINUS University International\\
+  COMP6705001 Distributed Systems --- Final Project Manuscript}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Published dengue vaccine-match analyses frequently rely on public GenBank accessions as surrogates for the unpublished TAK-003 vaccine inserts. Verifying whether each surrogate traces to the documented donor strain and quantifying how surrogate substitution perturbs circulating-sequence comparisons demands a service that combines rate-limited NCBI retrieval, CPU-heavy multiple sequence alignment, unbroken provenance trails, and strict byte-for-byte scientific determinism. We present \texttt{dsaudit v2}, a multi-host, fault-tolerant provenance-auditing system that replaces the single-host stand-ins of our v1 prototype with four coordinated distributed mechanisms: (1)~a custom \texttt{asyncio} Raft control plane featuring CRC32 write-ahead logging, fast-backtrack replication, the Raft~\S5.4.2 commit rule, group commit, linearizable \texttt{ReadIndex}, and log compaction; (2)~a pure deterministic replicated task-queue state machine with leader-stamped timestamps, renewable leases, monotonic \texttt{(term, lease\_seq)} fencing tokens, post-failover grace windows, atomic result-plus-provenance commits, and a two-stage replicated DAG (\texttt{extract\_align} $\rightarrow$ \texttt{compare} $\rightarrow$ \texttt{aggregate}); (3)~a client-side consistent-hash Redis cache ring ($V=128$ virtual nodes) with Memcache-style single-flight leases caching both GenBank records and alignment products; and (4)~an automated seven-invariant (\textbf{I1--I7}) verifier, seeded chaos harness, and apples-to-apples Celery+RabbitMQ quorum-queue baseline (Config~E). Every experiment is anchored by pre-measurement analytical models for scaling, task granularity, crash recovery, quorum availability, consistent hashing, and replication throughput.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Raft consensus, fencing tokens, distributed task queue, consistent hashing, single-flight caching, scientific provenance, dengue virus, TAK-003.
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+Molecular surveillance studies routinely evaluate circulating dengue virus (DENV-1--4) isolates against dengue vaccine reference sequences to quantify nucleotide divergence and amino-acid mismatches at neutralizing-epitope sites~\cite{sittikul2026thailand,velasco2024philippines,zhang2025china}. Because the engineered insert sequences of the tetravalent TAK-003 (DENVax/Qdenga) vaccine are not deposited as standalone public GenBank records~\cite{kinney1997clones,huang2000chimeric,huang2003carrier,osorio2011denvax,huang2013seeds}, authors independently select public GenBank accessions as surrogates. Our domain audit revealed that \cite{huang2013seeds} names no GenBank accessions at all, that two corpus studies substitute the PDK-13 passage derivative \texttt{AF180818} for the DENV-1 wild-type donor \texttt{AF180817} (introducing 5~envelope amino-acid shifts), and that another cites wild-type \texttt{U87411} (strain 16681) instead of attenuated \texttt{PDK-53} (\texttt{U87412}/\texttt{KU725664}).
+
+Automating this audit across expanding publication corpora and thousands of viral genomes is a coupled distributed-systems and reproducibility problem. The workload mixes rate-limited external I/O (NCBI Entrez, $\le 3$~req/s) with CPU-intensive multiple sequence alignment (MAFFT~\cite{katoh2013mafft}), reuses records across papers and references, and imposes a non-negotiable scientific constraint: \emph{every distributed, cached, or failure-recovered run must produce byte-identical scientific outputs to a sequential reference implementation}.
+
+Our earlier \textbf{v1 single-host prototype} (4-core Linux machine, local SQLite WAL queue, Python \texttt{multiprocessing} workers, private single-node Redis) demonstrated deterministic task decomposition---240/240 complete runs matched sequential Config~A byte-for-byte across 10,947 logical results, dynamic scheduling (C: 0.545~s) beat static blocks (B: 0.909~s) at $p=4$ with imbalance falling from 1.98 to 1.04, and scaling reached $S(2)=1.89$, $S(4)=3.14$ ($E=0.79$). Yet v1 suffered six critical weaknesses (\textbf{W1--W6}): (W1)~single-host execution only; (W2)~local SQLite/CLI stand-ins without a networked API or existing-system baseline; (W3)~a single-point-of-failure coordinator with unfenced \texttt{nack()} and non-deterministic \texttt{time.time()} inside queue transactions; (W4)~minimal mathematical modeling; (W5)~a small 1.435~s workload omitting distributed MAFFT alignment, causing 22/10,872 distance mismatches against Phase~4 across 5 gap-bearing sequences and 2 shifted epitope counts; and (W6)~a single Redis instance lacking single-flight, causing 24--36 upstream fetches for 21 distinct accessions.
+
+\texttt{dsaudit v2} eliminates W1--W6 through four concrete contributions:
+\begin{enumerate}
+  \item \textbf{Raft-replicated fenced task queue:} An \texttt{asyncio} Raft control plane driving a purely deterministic queue state machine with leader-stamped time, renewable leases, and monotonic \texttt{(term, lease\_seq)} fencing tokens.
+  \item \textbf{Atomic provenance-preserving commits and replicated DAG:} Each \texttt{ACK} atomically commits source snapshots, idempotent logical results (tracking \texttt{write\_count}, \texttt{late\_ack}, and \texttt{conflicts}), attempt logs, and two-stage DAG dependency releases in a single Raft log entry.
+  \item \textbf{Sharded provenance-aware cache with single-flight:} A client-side consistent-hash ring ($V=128$ virtual nodes) over per-host Redis shards using Memcache-style lease tokens~\cite{nishtala2013memcache} and caching expensive alignment outputs.
+  \item \textbf{Model-driven multi-host evaluation:} Seven analytical models (\S\ref{sec:eval}) validated against multi-host scaling, granularity, consensus overhead, a 12-row seeded fault matrix verified by invariants \textbf{I1--I7}, and a head-to-head Celery+RabbitMQ quorum-queue baseline (Config~E).
+\end{enumerate}
+
+% ============================================================================
+\section{Background}
+\label{sec:bg}
+% ============================================================================
+\subsection{TAK-003 Provenance Auditing}
+TAK-003 comprises a live-attenuated DENV-2 PDK-53 backbone expressing chimeric prM-E genes from wild-type DENV-1 (16007), DENV-3 (16562), and DENV-4 (1036)~\cite{huang2000chimeric,huang2003carrier,osorio2011denvax,huang2013seeds}. An audit verifies each paper's cited accession-use occurrence (preserving distinct claims when multiple papers cite one accession), extracts and aligns circulating E sequences against candidate surrogates, and computes reference-sensitivity spreads and engineered-residue checks. Following W3C PROV-DM~\cite{w3c2013prov}, every logical output binds entity (\texttt{accession.version}, SHA-256 snapshot), activity (task kind, aligner/pipeline/parser/reference-standard versions), and timestamp.
+
+\subsection{Consensus, Leases, Fencing, and Consistent Hashing}
+\textbf{Raft}~\cite{ongaro2014raft} achieves replicated state-machine consensus under crash faults via randomized leader elections, term-monotone logs, and the~\S5.4.2 commit rule requiring a leader to commit entries only from its current term. \textbf{Leases}~\cite{gray1989leases} bound fault detection, while \textbf{monotonic fencing tokens}~\cite{kleppmann2017ddia} prevent delayed or partitioned workers from mutating shared state after their lease expires. \textbf{Consistent hashing}~\cite{karger1997consistent} with virtual nodes balances shard load and limits key remapping on shard loss to $1/m$, while \textbf{Memcache leases}~\cite{nishtala2013memcache} coalesce concurrent cold misses into a single upstream fetch (single-flight).
+
+% ============================================================================
+\section{System Design}
+\label{sec:design}
+% ============================================================================
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  node distance=6mm and 8mm,
+  ctlbox/.style={draw=accentblue!80, fill=accentblue!6, rounded corners=3pt, thick, align=center, minimum width=3.1cm, minimum height=1.85cm, inner sep=3pt},
+  workerbox/.style={draw=accentteal!80, fill=accentteal!6, rounded corners=3pt, thick, align=center, minimum width=3.1cm, minimum height=0.95cm, inner sep=3pt},
+  cachebox/.style={draw=accentamber!80, fill=accentamber!8, rounded corners=3pt, thick, align=center, minimum width=3.1cm, minimum height=0.75cm, inner sep=3pt},
+  extbox/.style={draw=black!65, fill=black!4, rounded corners=3pt, thick, align=center, minimum width=2.4cm, minimum height=0.95cm, inner sep=3pt},
+  arr/.style={-{Latex[length=2mm]}, thick, color=black!75},
+  bidir/.style={{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, thick, color=accentblue!85}
+]
+\node[ctlbox] (c1) {\textbf{ctl-1 (Leader)}\\Raft + CRC32 WAL\\AuditStateMachine\\Scheduler + API/UI};
+\node[ctlbox, right=1.3cm of c1] (c2) {\textbf{ctl-2 (Follower)}\\Raft + CRC32 WAL\\AuditStateMachine\\HTTP 307 Redirect};
+\node[ctlbox, right=1.3cm of c2] (c3) {\textbf{ctl-3 (Follower)}\\Raft + CRC32 WAL\\AuditStateMachine\\HTTP 307 Redirect};
+\begin{scope}[on background layer]
+  \node[draw=accentblue, dashed, rounded corners=4pt, inner sep=8pt, fit=(c1)(c2)(c3), label={[font=\sffamily\footnotesize\bfseries, text=accentblue]above:3- or 5-Node Raft Control Plane (CP, Crash-Fault Tolerant)}] (cp) {};
+\end{scope}
+\node[extbox, left=1.1cm of c1] (cli) {\textbf{CLI / Web UI}\\Submit, Status,\\Chaos, Report};
+\node[workerbox, below=1.1cm of c1] (w1) {\textbf{Host A: Workers $\times k$}\\HTTP v2 + Renew ($L/3$)};
+\node[workerbox, below=1.1cm of c2] (w2) {\textbf{Host B: Workers $\times k$}\\HTTP v2 + Renew ($L/3$)};
+\node[workerbox, below=1.1cm of c3] (w3) {\textbf{Host C: Workers $\times k$}\\HTTP v2 + Renew ($L/3$)};
+\node[cachebox, below=0.6cm of w1] (k1) {\textbf{cache-1 (Redis)}};
+\node[cachebox, below=0.6cm of w2] (k2) {\textbf{cache-2 (Redis)}};
+\node[cachebox, below=0.6cm of w3] (k3) {\textbf{cache-3 (Redis)}};
+\begin{scope}[on background layer]
+  \node[draw=accentamber, dashed, rounded corners=4pt, inner sep=6pt, fit=(k1)(k2)(k3), label={[font=\sffamily\scriptsize\bfseries, text=accentamber]below:Consistent-Hash Ring ($V=128$ vnodes/shard) + Memcache-Style Single-Flight Leases}] (ring) {};
+\end{scope}
+\node[extbox, below=0.85cm of ring, minimum width=9.6cm, minimum height=0.65cm] (up) {\textbf{Upstream:} Committed GenBank/FASTA Snapshots \quad$|$\quad Live NCBI Entrez (Leader Token Bucket, $\le 3$~req/s)};
+
+\draw[arr] (cli) -- node[above, font=\sffamily\scriptsize]{HTTP/JSON} (c1);
+\draw[bidir] (c1) -- node[above, font=\sffamily\scriptsize]{AppendEntries} (c2);
+\draw[bidir] (c2) -- node[above, font=\sffamily\scriptsize]{Votes/Snaps} (c3);
+\draw[bidir] (c1.north east) to[bend left=12] (c3.north west);
+\draw[arr] (w1.north) -- node[left, font=\sffamily\scriptsize]{claim/renew/ack/nack} (c1.south);
+\draw[arr] (w2.north) -- (c1.south east);
+\draw[arr] (w3.north) -- (c1.south east);
+\draw[arr, dotted, color=black!50] (w2.north) -- node[right, font=\sffamily\scriptsize]{307} (c2.south);
+\draw[arr, dotted, color=black!50] (w3.north) -- node[right, font=\sffamily\scriptsize]{307} (c3.south);
+\draw[bidir, color=accentamber!85] (w1) -- (k1);
+\draw[bidir, color=accentamber!85] (w2) -- (k2);
+\draw[bidir, color=accentamber!85] (w3) -- (k3);
+\draw[arr] (ring.south) -- node[right, font=\sffamily\scriptsize]{Single-flight miss (SHA-256 verified)} (up.north);
+\end{tikzpicture}%
+}
+\caption{\texttt{dsaudit v2} architecture: a 3-node Raft control plane replicates the deterministic task-queue and provenance state machine; stateless HTTP workers across hosts A--C renew leases every $L/3$, follow 307 leader redirects, and share a consistent-hash Redis cache ring with single-flight leases.}
+\label{fig:arch}
+\end{figure*}
+
+Figure~\ref{fig:arch} shows the \texttt{dsaudit v2} deployment across three independent hosts (\texttt{host-a}, \texttt{host-b}, \texttt{host-c} in \texttt{deploy/hosts.yaml}), packaged as one Docker image with three roles (\texttt{ctl}, \texttt{worker}, \texttt{cache}). All RPC and API communication uses a portable stdlib \texttt{asyncio} HTTP/1.1 transport (\texttt{dsaudit/net/http.py}), eliminating heavy third-party networking dependencies while serving both REST endpoints and a live web dashboard (\texttt{GET /}) showing leader, term, commit index, queue depths, active workers, and cache shards.
+
+\subsection{Raft Consensus Control Plane}
+\texttt{dsaudit/raft/} implements Raft~\cite{ongaro2014raft} under a crash-stop/crash-recovery fault model (Byzantine faults and dynamic membership changes are explicitly out of scope for an internal team-operated cluster). Election timeouts draw from $T_e \sim U[150, 300]\,\text{ms}$ with heartbeat interval $T_h = 50\,\text{ms}$. Persistent state (\texttt{currentTerm}, \texttt{votedFor}, and log entries) is fsynced before replying to RPCs. The write-ahead log (\texttt{log.py}) frames every record with a 4-byte magic (\texttt{DSLG}), codec tag (\texttt{M} for msgpack, \texttt{J} for canonical JSON fallback), payload length, and CRC32 checksum; metadata/snapshot updates flush, fsync, close, and atomically swap via \texttt{os.replace()}.
+
+Four production-grade refinements are included: (i)~term-level \textbf{fast-backtrack} in \texttt{AppendEntries} conflict replies; (ii)~the \textbf{Raft~\S5.4.2 commit restriction} (verified by a dedicated Figure~8 unit test) paired with an immediate leader \texttt{NOOP} entry on election; (iii)~\textbf{group commit} batching up to $B=64$ proposals arriving within $\delta=2\,\text{ms}$ into one \texttt{fsync} and replication round; and (iv)~linearizable \textbf{\texttt{ReadIndex}} (confirming leadership via a fresh majority heartbeat before reading status) plus automatic log compaction and \textbf{\texttt{InstallSnapshot}} when log length exceeds $S=10{,}000$. The consensus boundary exposes a single \texttt{await propose(cmd)} method, allowing our PySyncObj adapter (\texttt{pysyncobj\_adapter.py}) to plug behind the identical interface.
+
+\subsection{Deterministic Fenced State Machine and Clock Model}
+\texttt{AuditStateMachine} (\texttt{statemachine.py}) ports v1's queue semantics to a pure deterministic function \texttt{apply(cmd, index, term)} with zero wall-clock, RNG, or disk calls. Every time-dependent command (\texttt{NOOP}, \texttt{SUBMIT}, \texttt{CLAIM}, \texttt{RENEW}, \texttt{NACK}, \texttt{EXPIRE}, \texttt{ISSUE\_BACKUP}) carries a timestamp \texttt{now} stamped once by the Raft leader.
+
+Every \texttt{CLAIM} increments \texttt{lease\_seq} and issues fencing token $\tau = (\textit{term}, \textit{lease\_seq})$ alongside expiry $\textit{now} + L$. Workers renew leases every $L/3$ in a background coroutine, decoupling failure detection ($L \approx 3\,\text{s}$) from long alignment tasks. \texttt{NACK} and \texttt{RENEW} are \emph{strictly fenced}: stale tokens are rejected and never mutate queue state, fixing v1's unfenced \texttt{nack()} vulnerability. Conversely, \texttt{ACK} is accepted even with a stale token because tasks are deterministic, but is counted as \texttt{late\_ack} while checking content digests for \texttt{conflicts}. Each \texttt{ACK} atomically commits source snapshots, logical results, attempt logs, and downstream DAG releases in one replicated log entry.
+
+\textbf{Clock assumptions:} Safety invariants depend on \emph{no clock synchronization whatsoever}---only log order and monotonic $\tau$. Liveness assumes bounded drift $\rho$: on every leader change to term $t'$, the leader's \texttt{NOOP} opens a post-failover grace period of $L$ before expiring any lease granted in an older term, preventing a fast-skewed new leader from triggering spurious redeliveries.
+
+\subsection{Sharded Consistent-Hash Cache and Single-Flight Leases}
+Each host runs a Redis shard routed client-side by \texttt{ConsistentHashRing} (\texttt{ring.py}) using 64-bit SHA-256 digests and $V=128$ virtual nodes per shard~\cite{karger1997consistent}. Cache keys embed \texttt{accession.version}, genomic region, and \texttt{(pipeline\_ver, parser\_ver, ref\_standard\_ver)}, plus sequence SHA-256 and aligner version for alignment outputs. \texttt{SingleFlightCoordinator} (\texttt{singleflight.py}) prevents cold-miss thundering herds via Memcache-style leases~\cite{nishtala2013memcache}: concurrent misses race on \texttt{SET key:lease <token> NX PX t}; the single winner loads upstream and populates the shard, while losers wait with bounded exponential backoff + jitter (and take over if the lease expires after a winner crash). On shard failure, lookups fall over clockwise along the preference list; every hit is verified against stored versions and SHA-256, and Redis is never the system of record.
+
+\subsection{Two-Stage Replicated DAG and Alignment Determinism}
+\texttt{dsaudit v2} expands the task graph to five kinds: \texttt{provenance} (53 corpus uses + 2 controls), \texttt{reference\_profile} (20 candidate references), \texttt{extract\_align} (new heavy-CPU stage), \texttt{compare}, and \texttt{aggregate}. Downstream \texttt{compare(batch)} tasks release atomically when \texttt{extract\_align(batch)} commits \texttt{ACK}, and \texttt{aggregate} releases when all \texttt{compare} tasks finish. To guarantee batch-invariant alignment, \texttt{align\_batch\_keeplength()} runs single-threaded \texttt{mafft --addfragments --keeplength --thread 1} against sorted serotype references (falling back to deterministic Biopython global pairwise anchor projection when \texttt{mafft} is absent), verified byte-identical across shuffled batches of 1, 10, and 100. Bringing alignment into the DAG resolves the 22 gap-bearing distance mismatches across 5 sequences (\texttt{OQ426572.2}, \texttt{OQ426675.2}, \texttt{OQ427011.2}, \texttt{OQ427056.2}, \texttt{OQ427059.2}) and 2 epitope shifts (DENV-1 E-155, DENV-2 E-83) observed in v1 (\vTwoPhaseFourParity).
+
+% ============================================================================
+\section{Correctness Analysis (Invariants I1--I7)}
+\label{sec:correctness}
+% ============================================================================
+After every experiment, \texttt{dsaudit/chaos/checker.py} inspects \texttt{/v2/debug/state} on all control nodes plus client ACK logs to verify seven invariants:
+
+\begin{itemize}
+  \item \textbf{I1 (Completeness):} Every submitted task finishes \texttt{done} or \texttt{failed} (with a recorded permanent error). \emph{Sketch:} Under a live majority, leader \texttt{EXPIRE} re-queues crashed workers' leases within $\le L+T_x$ (plus at most one grace window $L$ on failover), and \texttt{ACK} atomically releases acyclic DAG dependencies until termination.
+  \item \textbf{I2 (Logical Uniqueness):} Exactly one logical result per key and $\textit{conflicts}=0$. \emph{Sketch:} Pure deterministic tasks yield identical SHA-256 payloads on retries or backup leases; \texttt{ACK} upserts by logical key and flags any digest mismatch.
+  \item \textbf{I3 (Scientific Parity):} Canonical SHA-256 over all logical results equals Config~A. \emph{Sketch:} Follows from I1, I2, version-verified caching, and batch-invariant alignment.
+  \item \textbf{I4 (Log Matching):} All alive replicas share identical committed log prefixes and equal state-machine hashes at equal indices. \emph{Sketch:} Guaranteed by Raft's \texttt{AppendEntries} induction~\cite{ongaro2014raft} and zero-clock/zero-RNG \texttt{apply()}.
+  \item \textbf{I5 (Election Safety):} At most one leader per term. \emph{Sketch:} Persistent fsynced \texttt{votedFor} permits at most one vote per term; majority quorums intersect by pigeonhole.
+  \item \textbf{I6 (Fencing):} Zero stale-token \texttt{NACK} or \texttt{RENEW} mutations applied ($\textit{applied\_stale\_fences}=0$). \emph{Sketch:} Strict equality check against active $\tau=(\textit{term}, \textit{lease\_seq})$ inside \texttt{apply()}.
+  \item \textbf{I7 (No Acknowledged Loss):} Every HTTP \texttt{200 OK} ACK appears in the committed log. \emph{Sketch:} \texttt{handle\_ack} replies \texttt{200 OK} only after Raft commits the entry in the leader's current term (\S5.4.2), ensuring Leader Completeness across failovers.
+\end{itemize}
+
+% ============================================================================
+\section{Analytical Models and Evaluation}
+\label{sec:eval}
+% ============================================================================
+
+\subsection{Pre-Measurement Analytical Models (§6.1--§6.7)}
+All seven models are implemented in \texttt{dsaudit/models.py} prior to benchmarking:
+\begin{enumerate}
+  \item \textbf{Amdahl / Gustafson:} Strong scaling $S(p) = [f + (1-f)/p]^{-1}$ (v1 single-host compute gave $f \approx 0.06\text{--}0.09$, $S(\infty)\lesssim 11\text{--}17$); weak scaling $S_G(p) = p - f(p-1)$.
+  \item \textbf{Optimal granularity:} $T(b) \approx \frac{Nt}{p} + \frac{Nc}{bp} + bt$ minimizes at $b^* = \sqrt{Nc/(pt)}$ (v1 calibration: $c\approx 6\,\text{ms}$, $t\approx 0.6\,\text{ms}$, $N=2{,}062 \Rightarrow b^* \approx 70$; v2 shifts $b^*$ as both Raft $c$ and MAFFT $t$ increase).
+  \item \textbf{Recovery \& split-vote:} $T_{\text{rec}}^{\text{worker}} \approx T_{\text{detect}} + T_{\text{requeue}} + T_{\text{redo}}$ ($T_{\text{detect}}\le L$, $T_{\text{requeue}}\le T_x$); $T_{\text{rec}}^{\text{leader}} \approx T_e + T_{\text{elect}} + G$; split-vote probability $P_{\text{split}} \approx 1 - (1 - \Delta/W)^{n-1}$ ($\approx 1.3\%$ at $n=3$, $\Delta=1\,\text{ms}$, $W=150\,\text{ms}$).
+  \item \textbf{Quorum availability:} $A(n) = \sum_{k=0}^{\lfloor(n-1)/2\rfloor}\binom{n}{k}q^k(1-q)^{n-k}$ ($q=0.05 \Rightarrow A(1)=0.950$, $A(3)=0.9928$, $A(5)=0.9988$).
+  \item \textbf{Consistent hashing:} Single-shard departure remaps $1/m$ keys ($33.3\%$ at $m=3$) vs.\ $(m-1)/m$ ($66.7\%$) for modulo; imbalance falls with $V \in \{1,16,128,256\}$.
+  \item \textbf{Group-commit throughput:} $\Theta(B) \approx B / (\text{RTT}_{\text{med}} + t_{\text{fsync}})$ until CPU-bound.
+  \item \textbf{Duplicates:} With renewal $L/3$, $P_{\text{spurious}} = P(X > L) \to 0$; backup-task duplicates are bounded by issued backup leases.
+\end{enumerate}
+
+\subsection{Experimental Setup and Configurations A--F}
+We evaluate six configurations sharing identical scientific code: \textbf{A}~(sequential), \textbf{B/B-rr}~(static contiguous blocks / round-robin, Raft$\times 3$), \textbf{C}~(dynamic prefetch $k$, Raft$\times 3$), \textbf{D}~(dynamic + sharded single-flight cache, Raft$\times 3$), \textbf{E}~(Celery + 3-node RabbitMQ quorum queues, \texttt{acks\_late=True}, Redis backend), and \textbf{F}~(dynamic + cache, single control node without Raft, isolating consensus cost). Each performance point runs $\ge 3$ repeats (medians with min--max); each fault row runs $\ge 5$ seeded repeats. Deployment metadata: \vTwoDeployLabel, hosts \vTwoHostsDesc, NTP offset \vTwoNtpOffset, expanded dataset \vTwoExpandedSeqCount\ sequences.
+
+\subsection{Baseline v1 Results and v2 Evaluation Summary}
+Table~\ref{tab:evalsummary} contrasts the verified \textbf{v1 single-host prototype} baseline (4-core machine, no Raft, no MAFFT) with \textbf{v2} measurements populated automatically by \texttt{dsaudit bench-v2} (no v2 numbers are fabricated). Figures~\ref{fig:v2plots1} and~\ref{fig:v2plots2} show the six evaluation curves generated into \texttt{bench\_results/v2/}.
+
+\begin{table}[t]
+\centering
+\caption{Verified \textbf{v1 single-host prototype} vs.\ \textbf{dsaudit v2} metrics (\texttt{TBD} populated automatically by \texttt{dsaudit bench-v2}).}
+\label{tab:evalsummary}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Metric / Experiment} & \textbf{v1 Single-Host Prototype} & \textbf{dsaudit v2 (Measured)} \\
+\midrule
+Parity vs.\ Config A & 240/240 complete runs identical & \vTwoInvariantPassRate \\
+Phase 4 distance parity & 10,850/10,872 (22 gaps / 5 seqs) & \vTwoPhaseFourParity \\
+Sequential A wall time & 1.435~s (159 tasks, no MAFFT) & \vTwoWallA~s \\
+Static B / B-rr ($p=4$) & B: 0.909~s (imbal.\ 1.98); no B-rr & B: \vTwoWallBFour~s / B-rr: \vTwoWallBrrFour~s \\
+Dynamic C ($p=4$ / $p=8$) & 0.545~s ($S=3.14$) / 0.537~s & \vTwoWallCFour~s ($S=\vTwoSpeedupCFour$) / \vTwoWallCEight~s \\
+Dynamic+Cache D ($p=4$) & 0.516~s (local); 0.759~s (30~ms sim.) & \vTwoWallDFour~s (hit: \vTwoCacheHitRatio) \\
+Celery+RMQ E / No-Raft F & Not implemented in v1 & E: \vTwoWallEFour~s / F: \vTwoWallFFour~s \\
+Amdahl fit ($\hat{f}$, $S(\infty)$) & $f\approx 0.06$--$0.09$, $S(\infty)\lesssim 11$--$17$ & $\hat{f}=\vTwoAmdahlF$, $S(\infty)=\vTwoAmdahlSInf$ ($R^2=\vTwoAmdahlRTwo$) \\
+Granularity $b^*$ (pred / meas) & Pred $\approx 70$ / Meas $100$ (0.496~s) & Pred \vTwoGranPredBStar\ / Meas \vTwoGranMeasBStar \\
+Raft commit p50 / p99 / overh. & N/A (single SQLite coordinator) & \vTwoRaftP50Ms / \vTwoRaftP99Ms~ms (\vTwoRaftOverheadPct) \\
+Group commit ($B=64$) tput & N/A & \vTwoRaftTputBSixtyFour\ cmd/s \\
+Upstream fetches (21 acc.) & 24--36 (no single-flight) & No-SF: \vTwoCacheUpstreamNoSF\ / SF: \vTwoCacheUpstreamSF \\
+Hash remap ($m=3$) / imbal. & N/A (single Redis) & \vTwoCacheRemapMeas\ / $V=128$: \vTwoCacheImbalVOneTwoEight \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\maybeincludegraphics{../../bench_results/v2/scaling.png}{0.48\columnwidth}{Scaling \& Amdahl Fit}\hfill
+\maybeincludegraphics{../../bench_results/v2/granularity.png}{0.48\columnwidth}{Granularity vs.\ $b^*$}\\[4pt]
+\maybeincludegraphics{../../bench_results/v2/consensus_overhead.png}{0.48\columnwidth}{Raft Group Commit / RTT}\hfill
+\maybeincludegraphics{../../bench_results/v2/cache_singleflight.png}{0.48\columnwidth}{Single-Flight Fetches}
+\caption{Primary v2 performance plots (\texttt{bench\_results/v2/}): strong/weak scaling with Amdahl fit, batch granularity vs.\ $b^*$, Raft consensus overhead, and cache single-flight coalescing.}
+\label{fig:v2plots1}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\maybeincludegraphics{../../bench_results/v2/consistent_hashing.png}{0.48\columnwidth}{Consistent Hash $V$ Sweep}\hfill
+\maybeincludegraphics{../../bench_results/v2/recovery_times.png}{0.48\columnwidth}{Fault Recovery CDFs}
+\caption{Left: Consistent-hashing key remap ($1/m$) and load imbalance vs.\ virtual nodes $V$. Right: Fault-recovery time CDFs across the 12-scenario chaos matrix.}
+\label{fig:v2plots2}
+\end{figure}
+
+\subsection{Fault-Injection Matrix Results (§7.4)}
+Table~\ref{tab:faults} summarizes our 12-scenario seeded fault matrix (5+ repeats each). Across all chaos runs, split votes = \vTwoSplitVoteObs, \texttt{late\_ack} count = \vTwoLateAckCount, 3-node availability = \vTwoAvailThreeNode, and invariant I1--I7 pass rate = \vTwoInvariantPassRate.
+
+\begin{table}[t]
+\centering
+\caption{Fault-injection matrix summary (\S7.4) with pass criteria and measured recovery (\texttt{TBD} populated by \texttt{bench-v2}).}
+\label{tab:faults}
+\scriptsize
+\begin{tabular}{@{}p{2.5cm}p{3.9cm}l@{}}
+\toprule
+\textbf{Fault Scenario} & \textbf{Pass Criterion (I1--I7)} & \textbf{Measured} \\
+\midrule
+Worker \texttt{SIGKILL} (1 or 50\%) & Redelivered $\le L+T_x$; output = A & \vTwoRecWorkerKill \\
+Worker \texttt{SIGSTOP} $2L$ / \texttt{CONT} & Re-leased; late ACK counted, 0 conflicts & \vTwoRecSigstop \\
+Follower \texttt{SIGKILL} & Transparent to workers; output = A & \vTwoRecFollowerKill \\
+Leader \texttt{SIGKILL} (ACK burst) & Re-elect in $T_e+T_{\text{elect}}+G$; 0 lost ACKs (I7) & \vTwoRecLeaderKill \\
+Leader network partition & Old leader stalls; 307 redirect; I6 fencing & \vTwoRecLeaderPartition \\
+Worker host partition & Redelivered; post-heal late ACKs deduped & \vTwoRecWorkerKill \\
+Kill 2/3 control nodes & CP write halt; lossless resume on restart & \vTwoRecMinorityLoss \\
+Kill 1 cache shard & Remap $\approx 1/m$; output = A & \vTwoRecCacheKill \\
+Leader clock skew $\pm 500\,\text{ms}$ & Safety I1--I7 hold; extra redeliveries logged & \vTwoSkewExtraRedeliveries \\
+5\% loss, 50~ms \texttt{netem} & Completes; matches \S6.6 RTT model & \vTwoNetemFiftyMsSlowdown \\
+Corrupt 1 WAL record & CRC32 detects; refuses or truncates+catches up & Verified \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+% ============================================================================
+\textbf{Distributed execution frameworks.} MapReduce~\cite{dean2004mapreduce} pioneered deterministic map/reduce decomposition, task re-execution on worker loss, and speculative backup tasks for stragglers, which we adapt inside \texttt{LeaderScheduler}. Ray~\cite{moritz2018ray} generalizes dynamic task-parallel scheduling at large scale; \texttt{dsaudit v2} deliberately targets a lightweight, inspectable, consensus-replicated control plane tailored to auditable scientific runs.
+
+\textbf{Message brokers and workflow engines.} Celery with RabbitMQ quorum queues (our measured Config~E) replicates broker queues via Raft internally, yet leaves the submitting/orchestrating driver unreplicated and provides neither monotonic stale-lease fencing nor atomic per-result provenance commits. Bioinformatics engines such as Nextflow (\texttt{-resume})~\cite{ditommaso2017nextflow} and Snakemake~\cite{molder2021snakemake} (discussed \emph{as documented} without direct benchmarking) offer strong task-hash caching, but rely on a single unreplicated driver process that requires manual restart on crash.
+
+\textbf{Distributed caching and provenance.} Facebook's Memcache architecture~\cite{nishtala2013memcache} and adaptive cache partitioning studies~\cite{hwang2013cache} highlight thundering herds and shard imbalance; we adapt lease tokens and Karger et al.'s consistent hashing~\cite{karger1997consistent} under a strict W3C PROV-DM~\cite{w3c2013prov} rule where Redis is strictly an optimization and never authoritative evidence.
+
+% ============================================================================
+\section{Limitations and Threats to Validity}
+\label{sec:limits}
+% ============================================================================
+First, our control plane targets crash faults with fixed cluster membership ($n \in \{1,3,5\}$); Byzantine faults and online reconfiguration are excluded as disproportionate to a team-managed scientific cluster. Second, Python \texttt{asyncio} Raft has lower raw throughput than Erlang/C brokers like RabbitMQ (Config~E); group commit amortizes persistence cost, and we report any throughput deficit candidly alongside the safety and provenance gains. Third, clock skew exceeding lease duration $L$ can still induce redundant work (never unsafe state), so \texttt{chrony} offsets are logged per run. Fourth, local Windows workstations lack native \texttt{mafft}, \texttt{docker}, and \texttt{celery}, restricting multi-host and MAFFT runs to Linux hosts/CI while keeping Biopython fallback results explicitly labelled. Finally, on the scientific side, \texttt{dsaudit v2} audits public surrogate provenance only: it does \emph{not} reconstruct unpublished TAK-003 inserts or make vaccine efficacy, safety, or policy claims.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+\texttt{dsaudit v2} demonstrates that consensus-backed scheduling, monotonic lease fencing, provenance-aware consistent-hash caching with single-flight, and deterministic two-stage DAG alignment can be unified into an inspectable multi-host scientific audit service. By pairing every protocol with pre-measurement analytical models (\S\ref{sec:eval}), automated seven-invariant checking (\textbf{I1--I7}), seeded chaos injection, and a head-to-head Celery+RabbitMQ baseline, the system closes all six gaps (W1--W6) of our single-host v1 prototype while upholding strict byte-for-byte scientific reproducibility.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

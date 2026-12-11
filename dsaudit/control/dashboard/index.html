@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dsaudit v2 — Replicated Control Plane Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131b31;
+      --panel-alt: #18223d;
+      --border: #253359;
+      --text: #e6ecf8;
+      --muted: #8b9bc0;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title-group h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .title-group p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.err { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .role-leader { background: rgba(34,197,94,0.18); color: var(--green); border: 1px solid rgba(34,197,94,0.45); }
+    .role-follower { background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.4); }
+    .role-candidate { background: rgba(245,158,11,0.18); color: var(--amber); border: 1px solid rgba(245,158,11,0.45); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .card h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    @media (max-width: 960px) {
+      .col-8, .col-6, .col-4 { grid-column: span 12; }
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi .val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi .val.good { color: var(--green); }
+    .kpi .val.warn { color: var(--amber); }
+    .kpi .val.bad { color: var(--red); }
+    .kpi .val.accent { color: var(--accent); }
+    .kpi .val.purple { color: var(--purple); }
+
+    .progress-bar {
+      display: flex;
+      height: 16px;
+      width: 100%;
+      background: #0a0f1d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .seg-done { background: var(--green); transition: width 0.25s; }
+    .seg-claimed { background: var(--accent); transition: width 0.25s; }
+    .seg-pending { background: var(--amber); transition: width 0.25s; }
+    .seg-blocked { background: var(--purple); transition: width 0.25s; }
+    .seg-failed { background: var(--red); transition: width 0.25s; }
+
+    .checksum-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .btn {
+      background: #1e2d52;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #293d6d; }
+
+    canvas {
+      width: 100%;
+      height: 200px;
+      display: block;
+      background: #0a0f1d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-family: var(--sans);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .list-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      margin: 0 6px 6px 0;
+      border-radius: 6px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .events {
+      max-height: 220px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      background: #0a0f1d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .event-line {
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(37,51,89,0.45);
+      color: #c7d4ef;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-group">
+      <h1>dsaudit v2 — Replicated Control Plane</h1>
+      <p>Raft consensus · fenced leases · atomic DAG commit · provenance audit</p>
+    </div>
+    <div class="status-pill">
+      <span id="connDot" class="dot"></span>
+      <span id="connText">Connecting…</span>
+      <span id="lastPoll" class="muted"></span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Raft Cluster State -->
+    <section class="card col-12">
+      <h2>
+        <span>Raft Consensus State</span>
+        <span id="roleBadge" class="badge role-follower">FOLLOWER</span>
+      </h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="label">Node ID</div><div id="nodeId" class="val accent">—</div></div>
+        <div class="kpi"><div class="label">Current Term</div><div id="termVal" class="val">0</div></div>
+        <div class="kpi"><div class="label">Leader ID</div><div id="leaderId" class="val good">—</div></div>
+        <div class="kpi"><div class="label">Commit Index</div><div id="commitIdx" class="val">0</div></div>
+        <div class="kpi"><div class="label">Last Applied</div><div id="lastApplied" class="val">0</div></div>
+        <div class="kpi"><div class="label">Logical Results</div><div id="logicalResults" class="val accent">0</div></div>
+      </div>
+    </section>
+
+    <!-- Task Pipeline -->
+    <section class="card col-8">
+      <h2>
+        <span>Task Pipeline Progress</span>
+        <span id="pctComplete" class="muted">0.0%</span>
+      </h2>
+      <div class="progress-bar" title="Done / Claimed / Pending / Blocked / Failed">
+        <div id="segDone" class="seg-done" style="width:0%"></div>
+        <div id="segClaimed" class="seg-claimed" style="width:0%"></div>
+        <div id="segPending" class="seg-pending" style="width:0%"></div>
+        <div id="segBlocked" class="seg-blocked" style="width:0%"></div>
+        <div id="segFailed" class="seg-failed" style="width:0%"></div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="label">Blocked (DAG)</div><div id="cntBlocked" class="val purple">0</div></div>
+        <div class="kpi"><div class="label">Pending</div><div id="cntPending" class="val warn">0</div></div>
+        <div class="kpi"><div class="label">Claimed</div><div id="cntClaimed" class="val accent">0</div></div>
+        <div class="kpi"><div class="label">Done</div><div id="cntDone" class="val good">0</div></div>
+        <div class="kpi"><div class="label">Failed</div><div id="cntFailed" class="val bad">0</div></div>
+        <div class="kpi"><div class="label">Total</div><div id="cntTotal" class="val">0</div></div>
+      </div>
+    </section>
+
+    <!-- Fencing & Correctness -->
+    <section class="card col-4">
+      <h2><span>Fencing &amp; Correctness Counters</span></h2>
+      <div class="kpi-row">
+        <div class="kpi"><div class="label">Conflicts (I2)</div><div id="mConflicts" class="val good">0</div></div>
+        <div class="kpi"><div class="label">Late ACKs</div><div id="mLateAcks" class="val warn">0</div></div>
+        <div class="kpi"><div class="label">Rejected NACKs</div><div id="mRejNacks" class="val accent">0</div></div>
+        <div class="kpi"><div class="label">Rejected RENEWs</div><div id="mRejRenews" class="val accent">0</div></div>
+        <div class="kpi"><div class="label">Expired Leases</div><div id="mExpired" class="val">0</div></div>
+        <div class="kpi"><div class="label">Snapshots</div><div id="mSnapshots" class="val">0</div></div>
+      </div>
+    </section>
+
+    <!-- Results Checksum -->
+    <section class="card col-12">
+      <h2><span>Results SHA-256 Checksum (Invariant I3 Parity)</span></h2>
+      <div class="checksum-box">
+        <span id="checksumVal">—</span>
+        <button class="btn" id="copyBtn" type="button">Copy SHA-256</button>
+      </div>
+    </section>
+
+    <!-- Raft Term vs Time Plot -->
+    <section class="card col-8">
+      <h2>
+        <span>Raft Term &amp; Commit Index vs Time</span>
+        <span class="muted">Cyan = Term · Green = Commit Index</span>
+      </h2>
+      <canvas id="raftCanvas" width="760" height="200"></canvas>
+    </section>
+
+    <!-- Cache Ring Nodes -->
+    <section class="card col-4">
+      <h2><span>Consistent-Hash Cache Ring</span></h2>
+      <div id="cacheRing"><span class="muted">No cache shards configured</span></div>
+      <h2 style="margin-top:16px"><span>Control Plane Peers</span></h2>
+      <div id="peersList"><span class="muted">—</span></div>
+    </section>
+
+    <!-- Active Workers -->
+    <section class="card col-6">
+      <h2>
+        <span>Registered Workers</span>
+        <span id="workerCount" class="muted">0</span>
+      </h2>
+      <table>
+        <thead>
+          <tr><th>Worker ID</th><th>Host</th><th>PID</th><th>Last Seen</th></tr>
+        </thead>
+        <tbody id="workersBody">
+          <tr><td colspan="4" class="muted">No workers registered yet</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Recent Events -->
+    <section class="card col-6">
+      <h2><span>Recent Raft Events (last 50)</span></h2>
+      <div id="eventsBox" class="events"><div class="muted">Waiting for events…</div></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const history = [];
+      const MAX_POINTS = 120;
+
+      const $ = (id) => document.getElementById(id);
+
+      $("copyBtn").addEventListener("click", () => {
+        const text = $("checksumVal").textContent || "";
+        if (navigator.clipboard && text && text !== "—") {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      });
+
+      function fmtTime(ts) {
+        if (!ts) return "—";
+        const d = new Date(ts * 1000);
+        return d.toLocaleTimeString();
+      }
+
+      function drawPlot() {
+        const canvas = $("raftCanvas");
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Grid
+        ctx.strokeStyle = "#1c2745";
+        ctx.lineWidth = 1;
+        for (let i = 1; i < 4; i++) {
+          const y = (h / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        if (history.length < 2) {
+          ctx.fillStyle = "#8b9bc0";
+          ctx.font = "12px monospace";
+          ctx.fillText("Collecting samples…", 14, 26);
+          return;
+        }
+
+        const padL = 44, padR = 48, padT = 16, padB = 22;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const maxTerm = Math.max(1, ...history.map((p) => p.term));
+        const maxCommit = Math.max(1, ...history.map((p) => p.commit));
+
+        const xAt = (i) => padL + (i / Math.max(1, history.length - 1)) * plotW;
+
+        // Commit index line (green)
+        ctx.strokeStyle = "#22c55e";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        history.forEach((p, i) => {
+          const x = xAt(i);
+          const y = padT + plotH - (p.commit / maxCommit) * plotH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Term step line (cyan)
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        history.forEach((p, i) => {
+          const x = xAt(i);
+          const y = padT + plotH - (p.term / maxTerm) * plotH;
+          if (i === 0) ctx.moveTo(x, y);
+          else {
+            const prevY = padT + plotH - (history[i - 1].term / maxTerm) * plotH;
+            ctx.lineTo(x, prevY);
+            ctx.lineTo(x, y);
+          }
+        });
+        ctx.stroke();
+
+        // Axis labels
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "11px monospace";
+        ctx.fillText("T=" + maxTerm, 4, padT + 8);
+        ctx.fillText("T=0", 4, padT + plotH);
+
+        ctx.fillStyle = "#22c55e";
+        ctx.fillText("C=" + maxCommit, w - padR + 4, padT + 8);
+        ctx.fillText("C=0", w - padR + 4, padT + plotH);
+      }
+
+      function render(data) {
+        $("connDot").className = "dot ok";
+        $("connText").textContent = "Live";
+        $("lastPoll").textContent = new Date().toLocaleTimeString();
+
+        const role = (data.role || "follower").toLowerCase();
+        const badge = $("roleBadge");
+        badge.textContent = role.toUpperCase();
+        badge.className = "badge role-" + (role === "leader" ? "leader" : role === "candidate" ? "candidate" : "follower");
+
+        $("nodeId").textContent = data.node_id || "—";
+        $("termVal").textContent = String(data.term ?? 0);
+        $("leaderId").textContent = data.leader_id || "none";
+        $("commitIdx").textContent = String(data.commit_index ?? 0);
+        $("lastApplied").textContent = String(data.last_applied ?? 0);
+
+        const c = data.counts || {};
+        const total = c.total || 0;
+        const blocked = c.blocked || 0;
+        const pending = c.pending || 0;
+        const claimed = c.claimed || 0;
+        const done = c.done || 0;
+        const failed = c.failed || 0;
+
+        $("cntBlocked").textContent = String(blocked);
+        $("cntPending").textContent = String(pending);
+        $("cntClaimed").textContent = String(claimed);
+        $("cntDone").textContent = String(done);
+        $("cntFailed").textContent = String(failed);
+        $("cntTotal").textContent = String(total);
+
+        const pct = total > 0 ? ((done + failed) / total) * 100 : 0;
+        $("pctComplete").textContent = pct.toFixed(1) + "%";
+        const wPct = (v) => (total > 0 ? (v / total) * 100 : 0) + "%";
+        $("segDone").style.width = wPct(done);
+        $("segClaimed").style.width = wPct(claimed);
+        $("segPending").style.width = wPct(pending);
+        $("segBlocked").style.width = wPct(blocked);
+        $("segFailed").style.width = wPct(failed);
+
+        const m = data.metrics || {};
+        $("logicalResults").textContent = String(m.logical_results ?? 0);
+        const conflicts = m.conflicts ?? 0;
+        const confEl = $("mConflicts");
+        confEl.textContent = String(conflicts);
+        confEl.className = "val " + (conflicts === 0 ? "good" : "bad");
+
+        $("mLateAcks").textContent = String(m.late_acks ?? 0);
+        $("mRejNacks").textContent = String(m.rejected_nacks ?? 0);
+        $("mRejRenews").textContent = String(m.rejected_renews ?? 0);
+        $("mExpired").textContent = String(m.expired_redeliveries ?? 0);
+        $("mSnapshots").textContent = String(m.snapshots_persisted ?? 0);
+        $("checksumVal").textContent = m.results_checksum || "—";
+
+        // Workers
+        const workers = Object.values(data.workers || {});
+        $("workerCount").textContent = String(workers.length);
+        const wb = $("workersBody");
+        if (workers.length === 0) {
+          wb.innerHTML = '<tr><td colspan="4" class="muted">No workers registered yet</td></tr>';
+        } else {
+          wb.innerHTML = workers
+            .map((w) =>
+              "<tr><td>" + String(w.worker_id) + "</td><td>" +
+              String(w.host || "—") + "</td><td>" +
+              String(w.pid || 0) + "</td><td>" +
+              fmtTime(w.last_seen) + "</td></tr>"
+            )
+            .join("");
+        }
+
+        // Cache ring
+        const caches = data.cache_nodes || [];
+        $("cacheRing").innerHTML = caches.length
+          ? caches.map((n) => '<span class="list-chip">' + String(n) + "</span>").join("")
+          : '<span class="muted">No cache shards configured</span>';
+
+        // Peers
+        const peers = data.peers || {};
+        const peerKeys = Object.keys(peers).sort();
+        $("peersList").innerHTML = peerKeys.length
+          ? peerKeys.map((k) => '<span class="list-chip">' + k + " → " + peers[k] + "</span>").join("")
+          : '<span class="muted">—</span>';
+
+        // Events
+        const events = data.events || [];
+        const eb = $("eventsBox");
+        if (events.length === 0) {
+          eb.innerHTML = '<div class="muted">No Raft events yet</div>';
+        } else {
+          eb.innerHTML = events
+            .slice(-50)
+            .reverse()
+            .map((ev) => '<div class="event-line">' + JSON.stringify(ev) + "</div>")
+            .join("");
+        }
+
+        history.push({ t: Date.now(), term: data.term || 0, commit: data.commit_index || 0 });
+        if (history.length > MAX_POINTS) history.shift();
+        drawPlot();
+      }
+
+      async function poll() {
+        try {
+          const resp = await fetch("/v2/status?stale=1", { cache: "no-store" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const data = await resp.json();
+          render(data);
+        } catch (err) {
+          $("connDot").className = "dot err";
+          $("connText").textContent = "Disconnected (" + err.message + ")";
+        }
+      }
+
+      poll();
+      setInterval(poll, 1000);
+    })();
+  </script>
+</body>
+</html>

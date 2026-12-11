@@ -1,0 +1,5 @@
+serotype,n_reference_classes,n_circulating,ss_total,ss_reference,ss_sequence,ss_residual,eta2_reference,eta2_sequence,note
+DENV-1,2,770,0.29681413,0.00426319,0.2925191,3.183e-05,0.014363,0.98553,
+DENV-2,2,618,0.30725829,7.429e-05,0.30711862,6.537e-05,0.000242,0.999545,
+DENV-3,1,288,0.00912192,0.0,0.00912192,0.0,0.0,1.0,not estimable with one reference class
+DENV-4,1,386,0.28298405,0.0,0.28298405,0.0,0.0,1.0,not estimable with one reference class
