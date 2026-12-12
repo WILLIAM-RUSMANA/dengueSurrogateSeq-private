@@ -18,11 +18,11 @@ Mark off each box only when you have checked it yourself.
 | item | where it comes from | status |
 |---|---|---|
 | PowerPoint (final presentation) | not in this repository; a Stage-2 deck exists, a Stage-3 deck does not | **OUTSTANDING** |
-| Full codebase | `run_all.py`, `phase*.py`, `compare_denv1_refs.py`, `audit.py`, `refsens.py`, `tests/test_refsens.py`, `report/make_figures.py` | ready (M8/M9 files land from sibling milestones) |
+| Full codebase | `run_all.py`, `phase*.py`, `compare_denv1_refs.py`, `audit.py`, `refsens.py`, `m7_*.py`, `tests/test_refsens.py`, `report/make_figures3.py` | ready |
 | README with run instructions | `README.md` | ready |
 | List of additional dependency packages | `requirements.txt` (pinned) plus the MAFFT note inside it and in the README | ready |
 | Datasets, or links to them | `data/` (committed) and, for the gitignored raw data, `phase3_download.py` / `phase1_fetch_fulltext.py` (see README table) | ready; see section 4 |
-| Final report as PDF | compile `report/report.tex` on Overleaf (upload `report/` including `figures/`, `refs.bib`) | **OUTSTANDING** |
+| Final report as PDF | compile **`report/report_4.tex`** on Overleaf (upload `report_4.tex`, `refs4.bib` and `figures_v4/`) | **OUTSTANDING** |
 
 Leave out of the zip: `.git/`, `dsaudit/`, `bench_results/`, `requirements-dsaudit.txt`,
 `distributed_proj.md`, `tests/test_dsaudit.py` (a different course's project), the
@@ -78,35 +78,46 @@ Rehearsal, on the presenting machine, from a fresh unzip of the real submission 
 - [ ] `python run_all.py --dry-run`
 - [ ] `python run_all.py --to phase5` (all stages OK or SKIPPED, exit 0)
 - [ ] `python run_all.py --only tests`
-- [ ] `python report/make_figures.py`
+- [ ] `python report/make_figures3.py`  (writes `report/figures_v3/`; the PNGs in
+      `report/figures_v4/` used by the report are copies of these)
 - [ ] If any large optional input (`data/genotypes/cache/`, raw FASTA) is needed for a stage you plan
       to demo, confirm it is present locally (the course says datasets over 100 MB must be
       pre-downloaded).
 
 ## 5. Report checklist (20 marks)
 
-- [ ] 4-6 pages, double column, IEEE format. The page count is **estimated** at about 5.6 (range
-      5.1-6.2, so **there is a risk of exceeding 6**) in `report/report.tex`; **compile on Overleaf and read the real count.**
-- [ ] Abstract is 100-150 words with no formulas or references (134 words by a script count).
+- [ ] 4-6 pages, double column, IEEE format. `report/report_4.tex` has 5 figures and 6 tables
+      against a hard 6-page limit and **has never been compiled**; the page count is unknown.
+      **Compile on Overleaf and read the real count.**
+- [x] Abstract is 100-150 words with no formulas or references — `report_4.tex` is 141 words,
+      with no inline math and no citations (was 325 words until it was cut).
 - [ ] Sections: Abstract, Introduction, Methodology, Results, Discussion (with limitations),
       Conclusion (with future work), References.
-- [ ] Every package, dataset and external fact is referenced (`report/refs.bib`, 52 entries).
-- [ ] Every `[PENDING ...]` macro at the top of `report/report.tex` has been replaced (grep for
-      `PENDING`), and the text around each still reads correctly.
-- [ ] Second author name, both affiliations and the second student ID filled in.
+- [ ] Every package, dataset and external fact is referenced (`report/refs4.bib`, 29 entries,
+      all 29 cited — verified by `report/build_pdf_v4.py`).
+- [x] No `[PENDING ...]` macros remain in `report/report_4.tex`; verified by `grep`.
+- [x] Second author filled in: Nicholas Nixon Iswanto, 2802546664, Computer Science,
+      Bina Nusantara University, Jakarta — both author blocks complete in `report_4.tex`.
+- [x] Introduction ends with a roadmap sentence and the Conclusion states future work; both
+      are required by the brief and both were added after the first draft.
 
 ## 6. What is still outstanding
 
 1. The Stage-3 PowerPoint.
-2. Compile the report to PDF on Overleaf (it was not compiled where it was written).
-3. Second author name, student ID and both affiliations.
-4. Deadline date and time.
-5. A rehearsal run on the presenting machine (section 4).
+2. Compile **`report/report_4.tex`** to PDF on Overleaf and check the page count against the
+   6-page limit (it has never been compiled anywhere).
+3. Deadline date and time.
+4. A rehearsal run on the presenting machine (section 4).
 
 ### Closed since this file was first written
 
 - **All 14 placeholders are filled.** `report/report.tex` and `report/report_preview.md`
-  contain no `[PENDING …]` tags; verified by `grep`.
+  contain no `[PENDING …]` tags; verified by `grep`. The same holds for `report_4.tex`.
+- **The report to submit is now `report/report_4.tex`, not `report.tex`.** It supersedes three
+  earlier drafts. Its results run on 2,055 serotype-verified genomes (2,168 downloaded, 2,062
+  past the structural gate, 7 quarantined as mislabelled), and the share of distance variance
+  attributable to reference choice is 24.6% at the nucleotide level and 38.1% at the protein
+  level. `README.md` describes all four drafts and how they differ.
 - **Zip versus public repository is decided: use the zip.** Measured, not estimated —
   20.87 MB zipped with the collected literature PDFs, 2.51 MB without them. Exclude them
   (see section 3) and the 10 MB rule is met, so no public repository is needed. That matters

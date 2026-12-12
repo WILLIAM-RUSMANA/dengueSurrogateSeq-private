@@ -1,0 +1,28 @@
+# Keep the build context small: the image needs the dsaudit/baselines code,
+# tests, corpus.csv, provenance.csv and data/{genbank,extracted,distances}.
+.git
+.claude
+**/__pycache__
+**/*.pyc
+runs/
+bench_results/
+graphify-out/
+
+# Large data the distributed prototype does not read
+data/coverage/
+data/genotypes/
+data/fulltext/
+data/aligned/
+data/ncbi_virus/
+data/substitute_search_candidates.csv
+data/epitopes_iedb.csv
+
+# Papers, slides, reports
+*.pdf
+*.pptx
+*.docx
+report/
+Proposal/
+Requirements/
+release/
+docs/

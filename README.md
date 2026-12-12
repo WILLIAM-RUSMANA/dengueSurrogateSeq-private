@@ -5,16 +5,30 @@ TAK-003 (Qdenga) vaccine compare them against GenBank records, because the manuf
 never deposited the vaccine's prM/E sequences. This project audits those stand-in
 ("surrogate") records and measures whether the choice matters.
 
-What it found (full write-up: `findings.md`; report: `report/report.tex`):
+What it found (current report: `report/report_4.tex`; phase-by-phase working: `findings.md`,
+which records the earlier run and so carries some superseded numbers):
 
-- 12 vaccine-match papers, 108 accessions, 6 accessions used as TAK-003 references, and
-  **no paper declares that its reference is a stand-in**.
+- A harmonised PubMed / Europe PMC / Crossref search (2020–2026) returned 1,288 unique
+  papers; of the 816 full texts retrieved, **five name a GenBank accession for TAK-003, four
+  of them without declaring that the record is a stand-in**. The earlier PubMed-only pass in
+  `findings.md` reports 12 vaccine-match papers and 108 accessions.
 - The DENV-1 reference in use (AF180818) is a PDK-13 passage derivative, not the donor;
   the DENV-2 record U87411 is the unattenuated parent (strain 16681). They differ from the
   documented donors by 5 E amino acids (DENV-1) and 1 E nucleotide (DENV-2).
-- Under a decision rule fixed in advance, distance *distributions* are insensitive to the
-  choice (ratio 0.06 for DENV-1, 0.17 for DENV-2; rule does not fire), but an exact published
-  identity count (Sittikul et al. 2026) changes under an equally-cited alternative reference.
+- **No public record is the vaccine.** The construct is documented to differ from its donor
+  strains at four prM/E sites, and every deposit carries the donor residue at all four.
+- **Six mislabelled GenBank genomes were hiding most of the effect.** A serotype-identity gate
+  quarantined seven records (six cross-serotype mislabels from one submission batch, plus one
+  sylvatic DENV-2). After removal, the share of distance variance attributable to reference
+  choice rose from 1.4% to 24.6% at the nucleotide level and 3.2% to 38.1% at the protein level.
+- **The answer depends on the scale.** The DENV-1 reference error is 3.6% of between-genotype
+  nucleotide divergence but 100% of within-genotype protein divergence, and it changes an
+  exact published identity count (Sittikul et al. 2026) outright. The project's original
+  decision rule is reported with every verdict it gives — it does not fire on the earlier
+  uncleaned data (ratio 0.06 for DENV-1), fires on the cleaned data with an IQR denominator
+  (0.556), and does not fire with a median denominator (0.0362). That instability is itself a
+  finding: the denominator moved by a factor of 18.6 as the cluster count varied, which is why
+  `report_4.tex` bases the inference on a benchmark ladder instead.
 - Null, uncertain and contrary-to-background results are reported, not hidden (see the
   last section of `findings.md`).
 
@@ -29,7 +43,7 @@ python run_all.py --list            # the stages, in order, and what each produc
 python run_all.py --dry-run         # what a run WOULD do, runs nothing
 python run_all.py                   # runs only what is not already up to date
 python -m pytest tests/test_refsens.py -q     # offline tests of refsens.py (~30 s)
-python report/make_figures.py       # redraws the report figures into report/figures/
+python report/make_figures3.py      # redraws the current report's figures into report/figures_v3/
 ```
 
 `run_all.py` calls each script by subprocess with the same interpreter, skips a stage whose
@@ -154,41 +168,79 @@ python -m pytest tests/test_refsens.py -q
 
 ## Report
 
-There are two reports. Both are IEEE two-column and compile with `pdflatex`, `bibtex`,
-`pdflatex` twice on Overleaf or any TeX Live install with IEEEtran.
+**`report/report_4.tex` is the report to submit.** It supersedes the three earlier drafts,
+which are kept only as a record of how the analysis changed. All of them are IEEE two-column
+and compile with `pdflatex`, `bibtex`, `pdflatex` twice on Overleaf or any TeX Live install
+with IEEEtran.
 
-| | first report | revised report |
-|---|---|---|
-| source | `report/report.tex` | `report/report_2.tex` |
-| bibliography | `report/refs.bib` (54 entries, 24 cited) | `report/refs2.bib` (65 entries, 35 cited) |
-| Markdown preview | `report/report_preview.md` | `report/report_content_2_preview.md` |
-| content PDF | `report/report_content.pdf` | `report/report_content_2.pdf` |
-| figures | `report/make_figures.py` | both `make_figures.py` and `make_figures2.py` |
+| | source | bibliography | figures | content PDF |
+|---|---|---|---|---|
+| **current** | `report/report_4.tex` | `report/refs4.bib` (29 entries, all 29 cited) | `report/figures_v4/` (5 PNGs, see below) | `report/report_content_4.pdf` |
+| superseded | `report/report_3.tex` | `report/refs3.bib` (52) | `report/figures_v3/` | `report/report_content_3.pdf` |
+| superseded | `report/report_2.tex` | `report/refs2.bib` (65) | `report/figures/` | `report/report_content_2.pdf` |
+| superseded | `report/report.tex` | `report/refs.bib` (54) | `report/figures/` | `report/report_content.pdf` |
 
-`report_2.tex` revises the first report in four substantive ways: it replaces the RQ4
-statistic with a group-count-invariant benchmark ladder carrying bootstrap intervals and an
-equivalence test; it separates the vaccine construct from the documented donor strains and
-from the deposited stand-ins, and shows that no deposit carries the construct residue at any
-documented position; it harmonises the literature search across three databases and estimates
-its coverage by capture-recapture; and it tests, rather than prefers, the passage explanation
-for the DENV-1 substitutions.
+`report_4.tex` carries 5 figures and 6 tables against a hard 6-page limit, so **the Overleaf
+compile is a real check, not a formality** — read the true page count there before submitting.
 
-**The reference list of `report_2.tex` keeps the first report's arrangement exactly.**
-References [1]–[24] are the first report's, in its order; the eleven sources new to the
-revision are [25]–[35]. This is enforced by the `\nocite{...}` block immediately after
-`\maketitle`, which fixes those twenty-four keys in order while printing nothing. It must stay
-after `\maketitle` and must not be reordered — a `\nocite` placed above `\title` is ignored by
-the preview builder and silently renumbers every reference.
+### How the report evolved
 
-The previews and content PDFs are generated by `report/build_pdf.py`, which checks that every
-`\cite` key resolves and numbers references by order of first appearance exactly as IEEEtran
+`report.tex` (first) used a PubMed-only corpus and an RQ4 statistic whose denominator was an
+IQR over clusters cut from the project's own distance tree.
+
+`report_2.tex` replaced that denominator with a group-count-invariant benchmark ladder
+carrying bootstrap intervals and an equivalence test, separated the vaccine construct from the
+documented donor strains and from the deposited stand-ins, harmonised the literature search
+across three databases with a capture-recapture coverage estimate, and tested rather than
+preferred the passage explanation for the DENV-1 substitutions.
+
+`report_3.tex` fixed the input data: a serotype-identity gate screens every genome against all
+four RefSeq anchors and quarantines records whose nearest anchor contradicts their label.
+Seven records failed — six cross-serotype mislabels from one submission batch plus one
+sylvatic DENV-2 — and removing them raised the share of distance variance attributable to
+reference choice from 1.4% to 24.6% at the nucleotide level and 3.2% to 38.1% at the protein
+level.
+
+`report_4.tex` keeps those results and rewrites the paper in plain language around three
+regimes (nucleotide phylogeny, protein comparison, exact identity count), closing with a
+five-point reporting checklist.
+
+### Regenerating the figures
+
+**`report/figures_v4/` has no generator script of its own.** Its five PNGs are byte-identical
+copies of the ones in `report/figures_v3/`, which `report/make_figures3.py` produces from the
+committed `data/audit_v3/` CSVs. To rebuild them:
+
+```
+python report/make_figures3.py                 # writes report/figures_v3/*.pdf and *.png
+cp report/figures_v3/*.png report/figures_v4/  # Windows: copy report\figures_v3\*.png report\figures_v4\
+```
+
+`report_4.tex` includes the `.png` files; `figures_v3/` also holds vector `.pdf` versions,
+which give a better result in a real LaTeX compile if you switch the include paths.
+`make_figures.py` and `make_figures2.py` belong to the first and second reports and write to
+`report/figures/`; they do not affect `report_4.tex`.
+
+### Building the preview
+
+`report/build_pdf_v4.py` renders `report_4.tex` with `refs4.bib` and `figures_v4/`. It checks
+that every `\cite` key resolves, that no bib entry is left uncited, and that no unsupported
+LaTeX macro is used, then numbers references by order of first appearance exactly as IEEEtran
 will:
 
 ```
-python report/build_pdf.py --md                                   # first report preview
-python report/build_pdf.py --tex report_2.tex --bib refs2.bib \
-       --md -o report/report_content_2_preview.md                 # revised preview
+python report/build_pdf_v4.py            # writes report/report_content_4.pdf
 ```
+
+It needs `reportlab`, which is **not** in `requirements.txt` (`pip install reportlab`). The
+builder is a preview tool only — the submitted PDF should come from a real LaTeX compile.
+
+Earlier drafts use their own builders: `report/build_pdf.py` for `report.tex` and
+`report_2.tex`, `report/build_pdf_v3.py` for `report_3.tex`.
+
+Note for anyone editing an older draft: `report_2.tex` pins its reference order with a
+`\nocite{...}` block immediately after `\maketitle`, which must not be moved above `\title` or
+reordered. `report_4.tex` does not use `\nocite` and has no such constraint.
 
 ## Layout
 
@@ -206,3 +258,25 @@ dsaudit/, bench_results/, requirements-dsaudit.txt   other project, see below
 `dsaudit/` (with `bench_results/`, `requirements-dsaudit.txt`, `distributed_proj.md`,
 `tests/test_dsaudit.py`) is a distributed-systems course project that reuses this audit as its
 workload. It is **out of scope for this submission** and is not part of the pipeline above.
+
+### Running `dsaudit` in Docker
+
+`deploy/compose.local-3node.yml` runs the distributed prototype on one machine: three Raft
+control nodes (`ctl-1..3`, dashboard and API on host ports 8001-8003), three Redis cache
+shards and three long-lived workers, all from one image (`deploy/Dockerfile`, which includes
+MAFFT). From the repository root:
+
+```
+docker compose -f deploy/compose.local-3node.yml up -d --build
+docker compose -f deploy/compose.local-3node.yml run --rm client submit --max-seqs 20
+docker compose -f deploy/compose.local-3node.yml down -v
+```
+
+`submit` builds the task DAG, sends it to the leader, waits for it to finish, then reruns the
+same tasks sequentially and checks that the results checksum matches (`--max-seqs 0` uses the
+full dataset; `--no-parity` skips the check). Tasks are content-addressed: tasks the cluster
+already finished in an earlier run are reused, not run again, and the check covers the
+results the new run produced. `make docker-up-local`, `make docker-submit`,
+`make docker-test` and `make docker-down-local` wrap the same commands. For three separate
+machines, use `deploy/compose.ctl.yml`, `compose.cache.yml` and `compose.worker.yml` on each
+host, with `PEERS` listing every control node as `id=http://<host>:8000`.

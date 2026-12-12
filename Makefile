@@ -2,7 +2,7 @@ PYTHON ?= python3
 DOCKER ?= docker
 COMPOSE ?= $(DOCKER) compose
 
-.PHONY: test test-v2 verify-v2 bench-v2 bench-all docker-build docker-up-local docker-down-local
+.PHONY: test test-v2 verify-v2 bench-v2 bench-all docker-build docker-up-local docker-down-local docker-submit docker-test docker-logs
 
 test:
 	$(PYTHON) -m pytest tests/test_dsaudit.py tests/test_http.py tests/test_models.py -v
@@ -27,3 +27,12 @@ docker-up-local:
 
 docker-down-local:
 	$(COMPOSE) -f deploy/compose.local-3node.yml down -v
+
+docker-submit:
+	$(COMPOSE) -f deploy/compose.local-3node.yml run --rm client submit --max-seqs 20
+
+docker-test:
+	$(COMPOSE) -f deploy/compose.local-3node.yml run --rm --no-deps client python -m pytest tests/ -q
+
+docker-logs:
+	$(COMPOSE) -f deploy/compose.local-3node.yml logs -f --tail 50

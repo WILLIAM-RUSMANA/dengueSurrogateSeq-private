@@ -1,5 +1,11 @@
 # Per-host Raft control-plane node (deploy/compose.ctl.yml)
-# Usage: NODE_ID=ctl-1 PEERS=ctl-1=10.0.0.1:9000,ctl-2=10.0.0.2:9000,ctl-3=10.0.0.3:9000 docker compose -f deploy/compose.ctl.yml up -d
+# Each node serves its HTTP API and Raft RPC on one port (8000 in the container).
+# PEERS lists every node as id=http://<reachable host>:<published port>; a node
+# advertises its own entry to the others.
+# Usage:
+#   NODE_ID=ctl-1 \
+#   PEERS=ctl-1=http://10.0.0.1:8000,ctl-2=http://10.0.0.2:8000,ctl-3=http://10.0.0.3:8000 \
+#   docker compose -f deploy/compose.ctl.yml up -d
 
 services:
   ctl:
@@ -13,13 +19,12 @@ services:
       ROLE: "ctl"
       NODE_ID: "${NODE_ID:-ctl-1}"
       BIND_HOST: "0.0.0.0"
-      API_PORT: "${API_PORT:-8000}"
-      RAFT_PORT: "${RAFT_PORT:-9000}"
-      PEERS: "${PEERS:-ctl-1=ctl-1:9000,ctl-2=ctl-2:9000,ctl-3=ctl-3:9000}"
+      API_PORT: "8000"
+      PEERS: "${PEERS:-ctl-1=http://ctl-1:8000,ctl-2=http://ctl-2:8000,ctl-3=http://ctl-3:8000}"
+      CACHE_NODES: "${CACHE_SHARDS:-}"
       DATA_DIR: "/var/lib/dsaudit"
     ports:
       - "${API_PORT:-8000}:8000"
-      - "${RAFT_PORT:-9000}:9000"
     volumes:
       - ctl-data:/var/lib/dsaudit
     cap_add:

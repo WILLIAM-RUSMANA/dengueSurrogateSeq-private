@@ -1,4 +1,5 @@
 # dsaudit v2 unified container image supporting ROLE=ctl|worker|cache|celery-worker
+# Build from the repository root:  docker build -f deploy/Dockerfile -t dsaudit:v2 .
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -21,7 +22,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Install Python dependencies for dsaudit v2 + Celery Config E baseline
+# Python dependencies for dsaudit v2 + Celery Config E baseline
 RUN pip install --no-cache-dir \
     biopython \
     numpy \
@@ -38,56 +39,12 @@ RUN pip install --no-cache-dir \
 
 COPY . /app
 
-RUN cat <<'EOF' > /usr/local/bin/dsaudit-entrypoint.sh
-#!/usr/bin/env bash
-set -euo pipefail
+# The checkout may have CRLF line endings on Windows; bash needs LF.
+RUN sed -i 's/\r$//' deploy/entrypoint.sh \
+    && install -m 0755 deploy/entrypoint.sh /usr/local/bin/dsaudit-entrypoint.sh \
+    && mkdir -p /var/lib/dsaudit
 
-if [ "$#" -gt 0 ]; then
-    exec "$@"
-fi
-
-case "${ROLE:-ctl}" in
-  ctl)
-    exec python -m dsaudit ctl \
-      --node-id "${NODE_ID:-ctl-1}" \
-      --host "${BIND_HOST:-0.0.0.0}" \
-      --api-port "${API_PORT:-8000}" \
-      --raft-port "${RAFT_PORT:-9000}" \
-      --peers "${PEERS:-}" \
-      --data-dir "${DATA_DIR:-/var/lib/dsaudit}"
-    ;;
-  worker)
-    exec python -m dsaudit worker \
-      --worker-id "${WORKER_ID:-$(hostname)}" \
-      --control-urls "${CONTROL_URLS:-http://ctl-1:8000,http://ctl-2:8000,http://ctl-3:8000}" \
-      --cache-shards "${CACHE_SHARDS:-}" \
-      --prefetch "${PREFETCH:-1}" \
-      --lease-s "${LEASE_S:-3.0}"
-    ;;
-  cache)
-    exec redis-server \
-      --bind 0.0.0.0 \
-      --port "${CACHE_PORT:-6379}" \
-      --save "" \
-      --appendonly no \
-      --maxmemory "${CACHE_MAXMEMORY:-512mb}" \
-      --maxmemory-policy allkeys-lru
-    ;;
-  celery-worker)
-    exec celery -A baselines.celery_app worker \
-      --loglevel=info \
-      --concurrency="${CELERY_CONCURRENCY:-1}" \
-      --prefetch-multiplier=1 \
-      -Q dsaudit.tasks
-    ;;
-  *)
-    echo "Unknown ROLE=${ROLE}; expected ctl|worker|cache|celery-worker" >&2
-    exit 2
-    ;;
-esac
-EOF
-RUN chmod +x /usr/local/bin/dsaudit-entrypoint.sh
-
-EXPOSE 8000 9000 6379
+# 8000: control API + Raft RPC (same port), 6379: Redis when ROLE=cache
+EXPOSE 8000 6379
 
 ENTRYPOINT ["/usr/local/bin/dsaudit-entrypoint.sh"]

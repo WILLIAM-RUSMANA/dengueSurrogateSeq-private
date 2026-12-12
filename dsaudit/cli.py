@@ -229,6 +229,29 @@ def cmd_bench_v2(a):
     return 0 if summary["all_invariants_passed"] else 1
 
 
+def cmd_submit(a):
+    """Submit a run to an already-running cluster (e.g. Docker) and wait."""
+    import asyncio
+    from .submit import submit_remote
+
+    urls = [u.strip() for u in a.control_urls.split(",") if u.strip()]
+    res = asyncio.run(
+        submit_remote(
+            urls,
+            max_seqs=a.max_seqs or None,
+            batch_size=a.batch_size,
+            workers=a.workers,
+            mode="dynamic",
+            include_extract_align=not a.no_extract_align,
+            run_id=a.run_id,
+            timeout_s=a.timeout_s,
+            check_parity=not a.no_parity,
+        )
+    )
+    print(json.dumps(res, indent=2, default=str))
+    return 0 if res["ok"] else 1
+
+
 def cmd_models(a):
     """Print §6 analytical model predictions as JSON."""
     from .models import summarize_models
@@ -338,6 +361,27 @@ def _add_v2_subcommands(sub):
     p_b2.add_argument("--out", default="bench_results/v2")
     p_b2.add_argument("--reps", type=int, default=None)
     p_b2.set_defaults(fn=cmd_bench_v2)
+
+    # submit (to a running cluster, e.g. the Docker deployment)
+    p_sub = sub.add_parser(
+        "submit", help="submit a run to a running cluster and wait for it"
+    )
+    p_sub.add_argument(
+        "--control-urls",
+        default=os.environ.get(
+            "CONTROL_URLS", "http://ctl-1:8000,http://ctl-2:8000,http://ctl-3:8000"
+        ),
+    )
+    p_sub.add_argument("--max-seqs", type=int, default=20,
+                       help="circulating seqs per serotype (0 = all)")
+    p_sub.add_argument("--batch-size", type=int, default=25)
+    p_sub.add_argument("--workers", type=int, default=3)
+    p_sub.add_argument("--no-extract-align", action="store_true", default=False)
+    p_sub.add_argument("--run-id", default=None)
+    p_sub.add_argument("--timeout-s", type=float, default=600.0)
+    p_sub.add_argument("--no-parity", action="store_true", default=False,
+                       help="skip the in-process sequential parity check")
+    p_sub.set_defaults(fn=cmd_submit)
 
     # models
     p_mod = sub.add_parser("models", help="print §6 analytical model predictions")
