@@ -17,13 +17,23 @@ fi
 
 case "${ROLE:-ctl}" in
   ctl)
+    # Raft timings default to values tuned for a LAN on bare metal
+    # (150-300 ms election timeout). Container networking and volume fsync are
+    # slower than that, so a heartbeat can arrive late and trigger a needless
+    # election. ELECTION_MIN_MS / ELECTION_MAX_MS / HEARTBEAT_MS widen them;
+    # deploy/compose.local-3node.yml sets values that suit a single host.
+    ctl_timing=()
+    if [ -n "${ELECTION_MIN_MS:-}" ]; then ctl_timing+=(--election-min-ms "${ELECTION_MIN_MS}"); fi
+    if [ -n "${ELECTION_MAX_MS:-}" ]; then ctl_timing+=(--election-max-ms "${ELECTION_MAX_MS}"); fi
+    if [ -n "${HEARTBEAT_MS:-}" ]; then ctl_timing+=(--heartbeat-ms "${HEARTBEAT_MS}"); fi
     exec python -m dsaudit ctl \
       --id "${NODE_ID:-ctl-1}" \
       --host "${BIND_HOST:-0.0.0.0}" \
       --port "${API_PORT:-8000}" \
       --peers "${PEERS:-}" \
       --data-dir "${DATA_DIR:-/var/lib/dsaudit}" \
-      --cache-nodes "${CACHE_NODES:-}"
+      --cache-nodes "${CACHE_NODES:-}" \
+      "${ctl_timing[@]}"
     ;;
   worker)
     cache_args=(--cache off)

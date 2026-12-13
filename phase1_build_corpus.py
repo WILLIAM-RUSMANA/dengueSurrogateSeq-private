@@ -49,7 +49,7 @@ CORPUS = {
                  "TAK-003/QDENGA + Dengvaxia"),
     "42135747": ("Sittikul 2026 Thailand (Virol J)",
                  "TAK-003 + CYD-TDV + Butantan-DV"),
-    "40266131": ("Ferdinand 2025 French Territories (Vaccines)",
+    "40266131": ("Lagrave 2025 French Territories (Vaccines)",
                  "Qdenga + Dengvaxia CYD-2"),
     "40862147": ("Lin 2025 SE coastal China (Front Microbiol)",
                  "TAK-003 + CYD-TDV"),

@@ -1,6 +1,6 @@
 """Optional PySyncObj consensus fallback behind the same interface as RaftNode.
 
-Per ``distributed_proj.md`` §3.1 and §4.1, this adapter wraps ``pysyncobj``
+Per the v2 design, §3.1 and §4.1, this adapter wraps ``pysyncobj``
 when installed and raises a clear ``ImportError`` with installation guidance
 otherwise.
 """

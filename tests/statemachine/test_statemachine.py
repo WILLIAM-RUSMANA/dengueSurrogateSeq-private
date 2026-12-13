@@ -1030,7 +1030,9 @@ def test_control_api_http_redirects_readindex_and_lifecycle():
             html = body.decode("utf-8")
             assert "dsaudit v2" in html
             assert "/v2/status?stale=1" in html
-            assert "raftCanvas" in html
+            # The dashboard draws live throughput on a canvas (it used to plot
+            # the Raft term and commit index on `raftCanvas`).
+            assert "rateCanvas" in html
         finally:
             await srv_leader.stop()
             await srv_follower.stop()

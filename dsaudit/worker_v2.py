@@ -1,7 +1,7 @@
 """Networked HTTP worker v2 with renewable leases, 307 redirect following,
 cluster-wide NCBI rate limiting, pause simulation, and idempotent ACK retry.
 
-Implements distributed_proj.md §4.3 (leases & fencing), §4.4 (scheduling &
+Implements the v2 design §4.3 (leases & fencing), §4.4 (scheduling &
 cluster rate limiting), and §5.1 (DAG upstream output fetching).
 """
 

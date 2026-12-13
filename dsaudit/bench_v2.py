@@ -1,6 +1,6 @@
 """v2 Benchmark, 3-node TCP cluster harness, verification, chaos runner, and plotting suite.
 
-Implements distributed_proj.md §7 (evaluation, fault matrix, I1–I7 verification)
+Implements the v2 design §7 (evaluation, fault matrix, I1–I7 verification)
 and §6 (model vs measurement comparisons).
 
 All single-machine runs are honestly labelled ``single-host-3node-tcp``.

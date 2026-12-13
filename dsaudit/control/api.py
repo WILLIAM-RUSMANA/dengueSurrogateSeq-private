@@ -73,6 +73,11 @@ class ControlAPI:
         server.add_route("GET", "/v2/debug/state", self.handle_debug_state)
         server.add_route("GET", "/", self.handle_dashboard)
 
+        # Dashboard demo: start runs, verify parity, inject container faults.
+        from .demo import DemoAPI
+
+        DemoAPI(self).mount_routes(server)
+
     @staticmethod
     def _bad_request_on_conversion(handler: Any) -> Any:
         async def wrapped(req: Request) -> Response:
@@ -249,6 +254,10 @@ class ControlAPI:
             "versions": body.get("versions") or {},
             "config": body.get("config") or {},
             "now": now,
+            # Discard previous tasks and results first, atomically with this
+            # insert. Absent/false keeps the normal behaviour, where tasks an
+            # earlier run already finished are not scheduled again.
+            "reset": bool(body.get("reset", False)),
         }
         res, err_resp = await self._propose_or_error(req, cmd)
         if err_resp is not None:

@@ -1,0 +1,17 @@
+# Entry point so the cluster runs with plain commands from the repo root:
+#
+#   docker compose up -d          start the cluster (builds the image the first time)
+#   docker compose up -d --build  rebuild after changing the code, then start
+#   docker compose run --rm client submit --max-seqs 20   send a test job
+#   docker compose down           stop and remove the containers (keeps Raft data)
+#   docker compose down -v        same, and wipe the Raft data volumes
+#
+# Dashboard: http://localhost:8001/ (also :8002, :8003)
+#
+# The services themselves are defined, with comments on how they connect, in
+# deploy/compose.local-3node.yml. Paths inside it stay relative to deploy/.
+
+name: dsaudit
+
+include:
+  - deploy/compose.local-3node.yml

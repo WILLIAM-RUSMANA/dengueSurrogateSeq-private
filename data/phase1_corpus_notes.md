@@ -18,7 +18,7 @@ Corpus inclusion rule, fixed before any distance was computed: include a paper i
 - Required-term grep hits: `PDK-53|16681|substitut|unavailable`
 - VACCINE REFERENCE accessions: AF180818.1, AF326827.1, AY145123.1, AY656170.1, AY744149.1, KU725665.1, KX239894.1, KX239895.1, KX239896.1, KX239897.1, U18429.1, U87412.1
 
-## Ferdinand 2025 French Territories (Vaccines)
+## Lagrave 2025 French Territories (Vaccines)
 
 - PMID 40266131 | DOI 10.3390/vaccines13030264 | 2025 | Vaccines (Basel)
 - Vaccines compared, per the paper: Qdenga + Dengvaxia CYD-2

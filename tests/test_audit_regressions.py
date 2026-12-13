@@ -1,4 +1,4 @@
-"""Regression tests for audit findings F1 and F2 (docs/DS_AUDIT_2026-12-11.md).
+"""Regression tests for audit findings F1 and F2 (the 2026-12-11 internal audit).
 
 F1: a malformed command must never stall the replicated log. The API rejects it
     with 400 before proposing, and if one reaches the log anyway, apply() rejects

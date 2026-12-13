@@ -1,4 +1,4 @@
-# dsaudit v2 fault-injection matrix (distributed_proj.md §7.4)
+# dsaudit v2 fault-injection matrix (the v2 design §7.4)
 # All 12 scenarios with seeded timing (5 repeats minimum) and pass criteria.
 schedule: tier1_faults
 version: 2

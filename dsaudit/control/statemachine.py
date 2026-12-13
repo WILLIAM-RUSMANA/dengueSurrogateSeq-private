@@ -103,6 +103,8 @@ def validate_command(command: Any) -> None:
         _need_num(command, "grace_s", optional=True)
     elif op == "SUBMIT":
         _need_num(command, "now", optional=True)
+        if command.get("reset") is not None and not isinstance(command["reset"], bool):
+            raise CommandError("field 'reset' must be a boolean")
         for f in ("versions", "config"):
             if command.get(f) is not None and not isinstance(command[f], dict):
                 raise CommandError(f"field {f!r} must be an object")
@@ -289,6 +291,32 @@ class AuditStateMachine:
         now = float(command.get("now", 0.0))
         versions = _deep_copy(command.get("versions") or {})
         config = _deep_copy(command.get("config") or {})
+
+        # `reset` clears the previous audit's work in the SAME log entry that
+        # inserts the new tasks, so every replica sees one atomic transition and
+        # the run really starts from nothing (used by the dashboard, which runs
+        # the audit fresh each time instead of reusing earlier results).
+        # Deliberately kept: Raft bookkeeping (last_applied_*), `lease_seq` —
+        # fencing tokens must never go backwards, or a lease issued before the
+        # reset could be replayed — registered workers, and
+        # `applied_stale_fences`, which is a safety invariant that must stay 0
+        # for the life of the cluster rather than be zeroed on demand.
+        if bool(command.get("reset")):
+            self.tasks = {}
+            self.runs = {}
+            self.results = {}
+            self.snapshots = {}
+            self.task_log = []
+            self.task_outputs = {}
+            self.kind_stats = {}
+            self.acked_task_ids = []
+            self._acked_set = set()
+            self.fencing_events = []
+            self.late_acks = 0
+            self.rejected_nacks = 0
+            self.rejected_renews = 0
+            self.expired_redeliveries = 0
+            self.backup_leases_issued = 0
 
         run = self.runs.get(run_id)
         if run is None:
@@ -1068,6 +1096,10 @@ class AuditStateMachine:
             out[k] = json.loads(r["data"])
         return out
 
+    def results_raw(self) -> dict[str, str]:
+        """Map logical_key -> the stored canonical JSON string of its content."""
+        return {k: r["data"] for k, r in self.results.items()}
+
     def results_checksum(self, run_id: str | None = None) -> str:
         """SHA-256 over key-sorted logical results; matches dsaudit.coordinator.results_checksum."""
         h = hashlib.sha256()
@@ -1109,10 +1141,36 @@ class AuditStateMachine:
             res_vals = [r for r in self.results.values() if r.get("run_id") == run_id]
         conflicts = sum(int(r["conflicts"]) for r in res_vals)
         extra_writes = sum(max(0, int(r["write_count"]) - 1) for r in res_vals)
+
+        # Read-only views for the dashboard: what each worker is doing now and
+        # how many tasks it has finished, plus mean duration per task kind.
+        busy: dict[str, str] = {}
+        done_by: dict[str, int] = {}
+        for t in self.tasks.values():
+            w = t.get("claimed_by")
+            if not w:
+                continue
+            if t["state"] == "claimed":
+                busy[w] = t["kind"]
+            elif t["state"] == "done":
+                done_by[w] = done_by.get(w, 0) + 1
+        workers = {}
+        for k, v in sorted(self.workers.items()):
+            workers[k] = {**dict(v), "current_kind": busy.get(k), "tasks_done": done_by.get(k, 0)}
+
+        kind_stats = {}
+        for kind, ks in sorted(self.kind_stats.items()):
+            n = int(ks.get("count", 0)) or 1
+            kind_stats[kind] = {
+                "count": int(ks.get("count", 0)),
+                "mean_s": float(ks.get("sum_dur", 0.0)) / n,
+            }
+
         return {
             "counts": c,
-            "workers": {k: dict(v) for k, v in sorted(self.workers.items())},
+            "workers": workers,
             "metrics": {
+                "kind_stats": kind_stats,
                 "logical_results": len(res_vals),
                 "results_checksum": self.results_checksum(run_id=run_id),
                 "snapshots_persisted": len(self.snapshots),

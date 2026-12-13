@@ -1,9 +1,112 @@
-data/fulltext/
-data/ncbi_virus/*.fasta
+# =============================================================================
+# What this repository tracks
+# =============================================================================
+# Tracked:   pipeline code, the dsaudit cluster, tests, Docker/compose files,
+#            and the input data needed to run both of them offline.
+# Ignored:   everything the pipeline generates (reports, figures, releases,
+#            benchmark runs, caches) and all working/course documents.
+# Regenerate the generated files with `python main.py`.
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# Editor / OS
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---------------------------------------------------------------------------
+# Runtime state (cluster data dirs, local databases, run scratch)
+# ---------------------------------------------------------------------------
 runs/
+data/ctl/
 *.db
 *.db-wal
 *.db-shm
-bench_results/runs/
+*.log
+
+# ---------------------------------------------------------------------------
+# Generated pipeline output  ->  `python main.py`
+#
+# Only final write-ups and run artefacts are ignored. The small per-stage CSVs
+# under data/ stay tracked: later stages (phase7, phase11) consume them, and the
+# stages that produce them need network access, so dropping them would break the
+# offline run.
+# ---------------------------------------------------------------------------
+audit_report.md
+findings.md
+findings.html
+research_proposal.html
+release/
+bench_results/
+
+data/CONSTRUCT_GAP.md
+data/M2_M7_REPORT.md
+data/audit_v3/AUDIT_SUMMARY.md
+data/phase3_*.log
+data/phase4_*.log
+data/phase5_*.md
+
+# Upstream fetch caches (~255 MB of PubMed/Europe PMC/Crossref/NCBI responses).
+# Re-fetch with `python run_all.py --only phase6,phase9 --allow-network`.
+data/coverage/cache/
+data/genotypes/cache/
+
+# ---------------------------------------------------------------------------
+# Report build (LaTeX sources, figures and PDFs are generated/submitted apart)
+# ---------------------------------------------------------------------------
+report/build_pdf*.py
+report/figures/
+report/figures_v*/
+report/report3/
+report/*.tex
+report/*.bib
+report/*.pdf
+report/*_preview.md
+
+# ---------------------------------------------------------------------------
+# Downloaded third-party material (papers, bulk sequence dumps)
+# ---------------------------------------------------------------------------
+data/fulltext/
+data/huang2013_report.md
+data/ncbi_virus/*.fasta
+*.pdf
+
+# Duplicate GenBank downloads kept loose in the repo root; the pipeline reads
+# surrogates.gb and data/genbank/ instead.
+/*.gb
+!surrogates.gb
+
+# ---------------------------------------------------------------------------
+# Course material, submissions, notes and working documents
+# ---------------------------------------------------------------------------
+Proposal/
+Requirements/
+presentation/
+docs/manuscript/
+docs/meetings/
+docs/report/
+docs/slides/
+docs/DS_AUDIT_*.md
+*.pptx
+*.docx
+SUBMISSION.md
+instructions.md
+distributed_proj.md
+notes/
+scratch/
+graphify-out/

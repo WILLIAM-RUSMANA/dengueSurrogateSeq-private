@@ -40,7 +40,7 @@ def test_align_batch_determinism_100_denv1(aligner_kind):
     """Align 100 real DENV-1 E sequences in batches of 1, 10, 100 across 3 shuffles.
 
     Every sequence must produce byte-identical aligned output regardless of
-    batch size or batch ordering (distributed_proj.md §5.1).
+    batch size or batch ordering (the v2 design §5.1).
     """
     ds = Dataset(max_seqs=100)
     circ, refs = ds.load("DENV-1")

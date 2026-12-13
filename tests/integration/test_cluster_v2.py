@@ -1,4 +1,4 @@
-"""End-to-end 3-node TCP cluster integration tests and fault matrix (distributed_proj.md §7.4–§7.5).
+"""End-to-end 3-node TCP cluster integration tests and fault matrix (the v2 design §7.4–§7.5).
 
 Every test runs real TCP ``ControlNodeServer`` instances on ephemeral loopback
 ports (``127.0.0.1:0``) with ``NetworkWorker``s, ``ShardedCache``,

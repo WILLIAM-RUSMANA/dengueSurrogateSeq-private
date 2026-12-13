@@ -875,7 +875,7 @@ def main():
           f"{cc['conflict']} | {cc['none']} | {PROPOSAL_ESTIMATE[sero]} | "
           f"{cc['label'] / PROPOSAL_ESTIMATE[sero]:.2f} |")
     L("")
-    L("Proposal estimate (`research_proposal.html` 8.1: ~1,530 / 1,580 / "
+    L("Proposal estimate (proposal §8.1: ~1,530 / 1,580 / "
       "294 / 182, no method recorded) compared with the labelled counts "
       "above (last column = labelled / estimate). Labelled counts here are "
       "counted under the pre-declared grammar, which discards Arabic-digit "
