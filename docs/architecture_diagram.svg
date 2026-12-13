@@ -1,0 +1,404 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 924" width="1440" height="924">
+  <defs>
+    <style>
+      .sans { font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace; }
+    </style>
+
+    <!-- Subtle modern card shadow -->
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="nodeShadow" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+
+    <!-- Clip paths so left accent bars conform cleanly to rounded card corners -->
+    <clipPath id="clipClient"><rect x="170" y="112" width="310" height="64" rx="10"/></clipPath>
+    <clipPath id="clipDash"><rect x="560" y="112" width="310" height="64" rx="10"/></clipPath>
+    <clipPath id="clipLeader"><rect x="408" y="300" width="224" height="86" rx="9"/></clipPath>
+    <clipPath id="clipStorage"><rect x="92" y="838" width="858" height="52" rx="10"/></clipPath>
+    <clipPath id="clipCard1"><rect x="1002" y="262" width="394" height="158" rx="11"/></clipPath>
+    <clipPath id="clipCard2"><rect x="1002" y="454" width="394" height="182" rx="11"/></clipPath>
+    <clipPath id="clipCard3"><rect x="1002" y="666" width="394" height="152" rx="11"/></clipPath>
+
+    <!-- Arrowhead markers -->
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowCoral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C2410C"/>
+    </marker>
+  </defs>
+
+  <!-- Clean Alabaster Canvas -->
+  <rect x="0" y="0" width="1440" height="924" fill="#F8FAFC"/>
+
+  <!-- Subtle architectural dot grid in background -->
+  <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="12" cy="12" r="0.9" fill="#CBD5E1" opacity="0.45"/>
+  </pattern>
+  <rect x="0" y="0" width="1440" height="924" fill="url(#dotGrid)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="44" y="54" class="sans" font-size="24" font-weight="700" fill="#0F172A" letter-spacing="-0.4">Distributed System Architecture</text>
+  <text x="44" y="78" class="sans" font-size="13.5" font-weight="400" fill="#64748B">dsaudit 3-node Docker cluster — Raft controllers, stateless workers, and Redis caches</text>
+  <line x1="44" y1="94" x2="1396" y2="94" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- ==================== TOP ENTRY POINTS ==================== -->
+  <!-- Client Box (center x=325) -->
+  <g filter="url(#cardShadow)">
+    <g clip-path="url(#clipClient)">
+      <rect x="170" y="112" width="310" height="64" rx="10" fill="#FFFFFF"/>
+      <rect x="170" y="112" width="5" height="64" fill="#334155"/>
+    </g>
+    <rect x="170" y="112" width="310" height="64" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+    <!-- Minimal Terminal Icon -->
+    <g transform="translate(192, 130)" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="24" height="20" rx="3"/>
+      <polyline points="7,10 11,13.5 7,17"/>
+      <line x1="14" y1="17" x2="20" y2="17"/>
+    </g>
+    <text x="232" y="138" class="sans" font-size="15" font-weight="700" fill="#0F172A">Client</text>
+    <rect x="284" y="123" width="76" height="19" rx="9.5" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="322" y="136" class="sans" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">on demand</text>
+    <text x="232" y="160" class="mono" font-size="12" fill="#475569">submit --max-seqs 20</text>
+  </g>
+
+  <!-- Web Dashboard Box (center x=715) -->
+  <g filter="url(#cardShadow)">
+    <g clip-path="url(#clipDash)">
+      <rect x="560" y="112" width="310" height="64" rx="10" fill="#FFFFFF"/>
+      <rect x="560" y="112" width="5" height="64" fill="#334155"/>
+    </g>
+    <rect x="560" y="112" width="310" height="64" rx="10" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+    <!-- Minimal Browser Window Icon -->
+    <g transform="translate(582, 130)" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="24" height="20" rx="3"/>
+      <line x1="2" y1="9" x2="26" y2="9"/>
+      <circle cx="6.5" cy="6" r="0.8" fill="#334155"/>
+      <circle cx="10" cy="6" r="0.8" fill="#334155"/>
+      <line x1="7" y1="14.5" x2="14" y2="14.5"/>
+      <line x1="7" y1="18.5" x2="20" y2="18.5"/>
+    </g>
+    <text x="622" y="138" class="sans" font-size="15" font-weight="700" fill="#0F172A">Web Dashboard</text>
+    <text x="622" y="160" class="mono" font-size="12" fill="#475569">localhost:8001 / 8002 / 8003</text>
+  </g>
+
+  <!-- ==================== DOCKER NETWORK CONTAINER ==================== -->
+  <rect x="44" y="232" width="930" height="588" rx="14" fill="#FFFFFF" fill-opacity="0.88" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
+
+  <!-- Docker Network Pill Badge on Border (widened for crisp padding) -->
+  <rect x="64" y="219" width="424" height="26" rx="13" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="80" y="236" class="sans" font-size="12" font-weight="700" fill="#334155">Docker network: <tspan class="mono" font-weight="600" fill="#0F172A">dsaudit-net</tspan><tspan font-weight="400" fill="#64748B">  ·  containers connect by name (DNS)</tspan></text>
+
+  <!-- ==================== TOP CONNECTORS (ENTRY -> CONTROL PLANE) ==================== -->
+  <path d="M 325 182 L 325 205 L 715 205 L 715 182" fill="none" stroke="#475569" stroke-width="1.8" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+  <line x1="520" y1="205" x2="520" y2="255" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+  <!-- Label Pill -->
+  <rect x="400" y="191" width="240" height="26" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="520" y="208" class="sans" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">Submit jobs &amp; check status (HTTP)</text>
+
+  <!-- ==================== PLANE 1: CONTROL PLANE ==================== -->
+  <g>
+    <rect x="92" y="262" width="858" height="142" rx="12" fill="#EEF2FF" fill-opacity="0.65" stroke="#A5B4FC" stroke-width="1.5"/>
+    <text x="114" y="286" class="sans" font-size="14.5" font-weight="700" fill="#312E81">Control Plane — Raft Cluster</text>
+    <text x="928" y="286" class="sans" font-size="12.5" font-weight="500" fill="#4F46E5" text-anchor="end">Shared task queue, time limits &amp; results</text>
+
+    <!-- ctl-1 (Follower) -->
+    <g filter="url(#nodeShadow)">
+      <rect x="114" y="300" width="224" height="86" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <!-- Minimal Server Icon -->
+      <g transform="translate(132, 326)" fill="none" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="22" height="10" rx="2"/>
+        <rect x="2" y="16" width="22" height="10" rx="2"/>
+        <circle cx="7" cy="7" r="1" fill="#6366F1"/>
+        <circle cx="7" cy="21" r="1" fill="#6366F1"/>
+      </g>
+      <text x="172" y="330" class="mono" font-size="14.5" font-weight="700" fill="#1E1B4B">ctl-1</text>
+      <text x="172" y="350" class="sans" font-size="12.5" fill="#64748B">Follower</text>
+      <text x="172" y="369" class="mono" font-size="11.5" fill="#6366F1">:8000</text>
+    </g>
+
+    <!-- Raft Sync Arrow 1 <-> 2 -->
+    <line x1="344" y1="348" x2="402" y2="348" stroke="#4F46E5" stroke-width="1.8" marker-start="url(#arrowIndigo)" marker-end="url(#arrowIndigo)"/>
+    <text x="373" y="337" class="sans" font-size="11" font-weight="600" fill="#4338CA" text-anchor="middle">Raft sync</text>
+
+    <!-- ctl-2 (Leader) -->
+    <g filter="url(#nodeShadow)">
+      <g clip-path="url(#clipLeader)">
+        <rect x="408" y="300" width="224" height="86" rx="9" fill="#FFFFFF"/>
+        <rect x="408" y="300" width="224" height="5" fill="#4F46E5"/>
+      </g>
+      <rect x="408" y="300" width="224" height="86" rx="9" fill="none" stroke="#4F46E5" stroke-width="2.1"/>
+      <!-- Minimal Leader Server Icon -->
+      <g transform="translate(426, 326)" fill="none" stroke="#4F46E5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="22" height="10" rx="2" fill="#EEF2FF"/>
+        <rect x="2" y="16" width="22" height="10" rx="2" fill="#EEF2FF"/>
+        <circle cx="7" cy="7" r="1.2" fill="#4F46E5"/>
+        <circle cx="7" cy="21" r="1.2" fill="#4F46E5"/>
+      </g>
+      <text x="466" y="330" class="mono" font-size="14.5" font-weight="700" fill="#1E1B4B">ctl-2</text>
+      <rect x="520" y="315" width="60" height="19" rx="9.5" fill="#4F46E5"/>
+      <text x="550" y="328" class="sans" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.4">LEADER</text>
+      <text x="466" y="350" class="sans" font-size="12" fill="#4338CA">Coordinates cluster</text>
+      <text x="466" y="369" class="mono" font-size="11.5" font-weight="600" fill="#4F46E5">:8000</text>
+    </g>
+
+    <!-- Raft Sync Arrow 2 <-> 3 -->
+    <line x1="638" y1="348" x2="696" y2="348" stroke="#4F46E5" stroke-width="1.8" marker-start="url(#arrowIndigo)" marker-end="url(#arrowIndigo)"/>
+    <text x="667" y="337" class="sans" font-size="11" font-weight="600" fill="#4338CA" text-anchor="middle">Raft sync</text>
+
+    <!-- ctl-3 (Follower) -->
+    <g filter="url(#nodeShadow)">
+      <rect x="702" y="300" width="224" height="86" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <!-- Minimal Server Icon -->
+      <g transform="translate(720, 326)" fill="none" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="22" height="10" rx="2"/>
+        <rect x="2" y="16" width="22" height="10" rx="2"/>
+        <circle cx="7" cy="7" r="1" fill="#6366F1"/>
+        <circle cx="7" cy="21" r="1" fill="#6366F1"/>
+      </g>
+      <text x="760" y="330" class="mono" font-size="14.5" font-weight="700" fill="#1E1B4B">ctl-3</text>
+      <text x="760" y="350" class="sans" font-size="12.5" fill="#64748B">Follower</text>
+      <text x="760" y="369" class="mono" font-size="11.5" fill="#6366F1">:8000</text>
+    </g>
+  </g>
+
+  <!-- ==================== CONNECTORS: CONTROL <-> WORKER ==================== -->
+  <line x1="226" y1="410" x2="226" y2="470" stroke="#0F766E" stroke-width="1.8" marker-start="url(#arrowTeal)" marker-end="url(#arrowTeal)"/>
+  <line x1="520" y1="410" x2="520" y2="470" stroke="#0F766E" stroke-width="1.8" marker-start="url(#arrowTeal)" marker-end="url(#arrowTeal)"/>
+  <line x1="814" y1="410" x2="814" y2="470" stroke="#0F766E" stroke-width="1.8" marker-start="url(#arrowTeal)" marker-end="url(#arrowTeal)"/>
+
+  <!-- Clean Center Pill Label -->
+  <rect x="330" y="418" width="380" height="44" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="520" y="436" class="sans" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">HTTP: request, renew &amp; return tasks</text>
+  <text x="520" y="453" class="sans" font-size="11.5" fill="#64748B" text-anchor="middle">Any controller works — followers redirect to leader</text>
+
+  <!-- ==================== PLANE 2: WORKER PLANE ==================== -->
+  <g>
+    <rect x="92" y="476" width="858" height="126" rx="12" fill="#F0FDFA" fill-opacity="0.75" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="114" y="500" class="sans" font-size="14.5" font-weight="700" fill="#115E59">Worker Plane</text>
+    <text x="928" y="500" class="sans" font-size="12.5" font-weight="500" fill="#0F766E" text-anchor="end">Stateless workers (no exposed ports)</text>
+
+    <!-- worker-1 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="114" y="514" width="224" height="72" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+      <!-- Minimal CPU/Compute Icon -->
+      <g transform="translate(132, 536)" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="5" width="16" height="16" rx="2.5"/>
+        <rect x="10" y="10" width="6" height="6" rx="1" fill="#CCFBF1"/>
+        <line x1="9" y1="2" x2="9" y2="5"/><line x1="17" y1="2" x2="17" y2="5"/>
+        <line x1="9" y1="21" x2="9" y2="24"/><line x1="17" y1="21" x2="17" y2="24"/>
+        <line x1="2" y1="9" x2="5" y2="9"/><line x1="2" y1="17" x2="5" y2="17"/>
+        <line x1="21" y1="9" x2="24" y2="9"/><line x1="21" y1="17" x2="24" y2="17"/>
+      </g>
+      <text x="172" y="545" class="mono" font-size="14.5" font-weight="700" fill="#134E4A">worker-1</text>
+      <text x="172" y="566" class="sans" font-size="12" fill="#64748B">Runs audit tasks</text>
+    </g>
+
+    <!-- worker-2 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="408" y="514" width="224" height="72" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+      <g transform="translate(426, 536)" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="5" width="16" height="16" rx="2.5"/>
+        <rect x="10" y="10" width="6" height="6" rx="1" fill="#CCFBF1"/>
+        <line x1="9" y1="2" x2="9" y2="5"/><line x1="17" y1="2" x2="17" y2="5"/>
+        <line x1="9" y1="21" x2="9" y2="24"/><line x1="17" y1="21" x2="17" y2="24"/>
+        <line x1="2" y1="9" x2="5" y2="9"/><line x1="2" y1="17" x2="5" y2="17"/>
+        <line x1="21" y1="9" x2="24" y2="9"/><line x1="21" y1="17" x2="24" y2="17"/>
+      </g>
+      <text x="466" y="545" class="mono" font-size="14.5" font-weight="700" fill="#134E4A">worker-2</text>
+      <text x="466" y="566" class="sans" font-size="12" fill="#64748B">Runs audit tasks</text>
+    </g>
+
+    <!-- worker-3 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="702" y="514" width="224" height="72" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+      <g transform="translate(720, 536)" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="5" width="16" height="16" rx="2.5"/>
+        <rect x="10" y="10" width="6" height="6" rx="1" fill="#CCFBF1"/>
+        <line x1="9" y1="2" x2="9" y2="5"/><line x1="17" y1="2" x2="17" y2="5"/>
+        <line x1="9" y1="21" x2="9" y2="24"/><line x1="17" y1="21" x2="17" y2="24"/>
+        <line x1="2" y1="9" x2="5" y2="9"/><line x1="2" y1="17" x2="5" y2="17"/>
+        <line x1="21" y1="9" x2="24" y2="9"/><line x1="21" y1="17" x2="24" y2="17"/>
+      </g>
+      <text x="760" y="545" class="mono" font-size="14.5" font-weight="700" fill="#134E4A">worker-3</text>
+      <text x="760" y="566" class="sans" font-size="12" fill="#64748B">Runs audit tasks</text>
+    </g>
+  </g>
+
+  <!-- ==================== CONNECTORS: WORKER <-> CACHE ==================== -->
+  <line x1="226" y1="608" x2="226" y2="668" stroke="#C2410C" stroke-width="1.8" marker-start="url(#arrowCoral)" marker-end="url(#arrowCoral)"/>
+  <line x1="520" y1="608" x2="520" y2="668" stroke="#C2410C" stroke-width="1.8" marker-start="url(#arrowCoral)" marker-end="url(#arrowCoral)"/>
+  <line x1="814" y1="608" x2="814" y2="668" stroke="#C2410C" stroke-width="1.8" marker-start="url(#arrowCoral)" marker-end="url(#arrowCoral)"/>
+
+  <!-- Clean Center Pill Label (generous vertical clearance) -->
+  <rect x="330" y="624" width="380" height="28" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="520" y="642" class="sans" font-size="12" font-weight="600" fill="#334155" text-anchor="middle">Redis get / set  ·  each key hashed to one shard</text>
+
+  <!-- ==================== PLANE 3: CACHE PLANE ==================== -->
+  <g>
+    <rect x="92" y="674" width="858" height="128" rx="12" fill="#FFF7ED" fill-opacity="0.8" stroke="#FDBA74" stroke-width="1.5"/>
+    <text x="114" y="698" class="sans" font-size="14.5" font-weight="700" fill="#9A3412">Cache Plane — Redis Shards</text>
+    <text x="928" y="698" class="sans" font-size="12.5" font-weight="500" fill="#C2410C" text-anchor="end">3 separate in-memory caches</text>
+
+    <!-- cache-1 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="114" y="712" width="224" height="72" rx="9" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/>
+      <!-- Minimal Memory/Layer Icon -->
+      <g transform="translate(132, 734)" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13,3 24,9 13,15 2,9" fill="#FFEDD5"/>
+        <polyline points="2,14.5 13,20.5 24,14.5"/>
+        <polyline points="2,19.5 13,25.5 24,19.5"/>
+      </g>
+      <text x="172" y="743" class="mono" font-size="14.5" font-weight="700" fill="#7C2D12">cache-1</text>
+      <text x="172" y="764" class="mono" font-size="12" fill="#C2410C">Redis :6379</text>
+    </g>
+
+    <!-- cache-2 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="408" y="712" width="224" height="72" rx="9" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/>
+      <g transform="translate(426, 734)" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13,3 24,9 13,15 2,9" fill="#FFEDD5"/>
+        <polyline points="2,14.5 13,20.5 24,14.5"/>
+        <polyline points="2,19.5 13,25.5 24,19.5"/>
+      </g>
+      <text x="466" y="743" class="mono" font-size="14.5" font-weight="700" fill="#7C2D12">cache-2</text>
+      <text x="466" y="764" class="mono" font-size="12" fill="#C2410C">Redis :6379</text>
+    </g>
+
+    <!-- cache-3 -->
+    <g filter="url(#nodeShadow)">
+      <rect x="702" y="712" width="224" height="72" rx="9" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/>
+      <g transform="translate(720, 734)" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13,3 24,9 13,15 2,9" fill="#FFEDD5"/>
+        <polyline points="2,14.5 13,20.5 24,14.5"/>
+        <polyline points="2,19.5 13,25.5 24,19.5"/>
+      </g>
+      <text x="760" y="743" class="mono" font-size="14.5" font-weight="700" fill="#7C2D12">cache-3</text>
+      <text x="760" y="764" class="mono" font-size="12" fill="#C2410C">Redis :6379</text>
+    </g>
+  </g>
+
+  <!-- ==================== PERSISTENT STORAGE (CONTROLLERS ONLY) ==================== -->
+  <!-- Subtle routed connector from Control Plane left edge down to Persistent Storage -->
+  <path d="M 92 333 L 68 333 L 68 864 L 86 864" fill="none" stroke="#6366F1" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowIndigo)"/>
+  <circle cx="92" cy="333" r="3.5" fill="#4F46E5"/>
+
+  <g filter="url(#cardShadow)">
+    <g clip-path="url(#clipStorage)">
+      <rect x="92" y="838" width="858" height="52" rx="10" fill="#FFFFFF"/>
+      <rect x="92" y="838" width="5" height="52" fill="#4F46E5"/>
+    </g>
+    <rect x="92" y="838" width="858" height="52" rx="10" fill="none" stroke="#C7D2FE" stroke-width="1.5"/>
+    <!-- Minimal Database Cylinder Icon -->
+    <g transform="translate(114, 851)" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="11" cy="5.5" rx="9" ry="3.5" fill="#EEF2FF"/>
+      <path d="M 2 5.5 L 2 20.5 C 2 22.5 6 24 11 24 C 16 24 20 22.5 20 20.5 L 20 5.5"/>
+      <path d="M 2 13 C 2 15 6 16.5 11 16.5 C 16 16.5 20 15 20 13"/>
+    </g>
+    <text x="148" y="869" class="sans" font-size="13.5" font-weight="700" fill="#1E1B4B">Persistent Storage <tspan font-size="12.5" font-weight="500" fill="#6366F1">(Controllers only):</tspan></text>
+
+    <!-- Volume pills -->
+    <rect x="394" y="852" width="82" height="24" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="435" y="868" class="mono" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">ctl1-data</text>
+
+    <rect x="484" y="852" width="82" height="24" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="525" y="868" class="mono" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">ctl2-data</text>
+
+    <rect x="574" y="852" width="82" height="24" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="615" y="868" class="mono" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">ctl3-data</text>
+
+    <text x="672" y="869" class="sans" font-size="12.5" fill="#64748B">Saved Raft logs &amp; cluster state</text>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: SUMMARY CARDS ==================== -->
+  <!-- Horizontal alignment connectors from planes to cards -->
+  <line x1="950" y1="333" x2="1002" y2="333" stroke="#A5B4FC" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="950" cy="333" r="3.5" fill="#4F46E5"/>
+
+  <line x1="950" y1="539" x2="1002" y2="539" stroke="#5EEAD4" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="950" cy="539" r="3.5" fill="#0F766E"/>
+
+  <line x1="950" y1="738" x2="1002" y2="738" stroke="#FDBA74" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="950" cy="738" r="3.5" fill="#C2410C"/>
+
+  <!-- Card 1: Controllers -->
+  <g filter="url(#cardShadow)">
+    <g clip-path="url(#clipCard1)">
+      <rect x="1002" y="262" width="394" height="158" rx="11" fill="#FFFFFF"/>
+      <rect x="1002" y="262" width="5" height="158" fill="#4F46E5"/>
+    </g>
+    <rect x="1002" y="262" width="394" height="158" rx="11" fill="none" stroke="#E2E8F0" stroke-width="1.4"/>
+    <text x="1024" y="290" class="sans" font-size="15" font-weight="700" fill="#1E1B4B">Controllers <tspan class="mono" font-size="13" font-weight="600" fill="#4F46E5">(ctl)</tspan></text>
+    <line x1="1024" y1="302" x2="1376" y2="302" stroke="#F1F5F9" stroke-width="1.2"/>
+
+    <circle cx="1030" cy="322" r="2.8" fill="#4F46E5"/>
+    <text x="1042" y="326" class="sans" font-size="13" fill="#334155">Elect 1 leader and sync state via Raft</text>
+
+    <circle cx="1030" cy="348" r="2.8" fill="#4F46E5"/>
+    <text x="1042" y="352" class="sans" font-size="13" fill="#334155">Survive 1 controller crash without losing data</text>
+
+    <circle cx="1030" cy="374" r="2.8" fill="#4F46E5"/>
+    <text x="1042" y="378" class="sans" font-size="13" fill="#334155">Manage task queue, time limits, and results</text>
+
+    <circle cx="1030" cy="400" r="2.8" fill="#4F46E5"/>
+    <text x="1042" y="404" class="sans" font-size="13" fill="#334155">Host HTTP API &amp; dashboard (ports 8001–8003)</text>
+  </g>
+
+  <!-- Card 2: Workers -->
+  <g filter="url(#cardShadow)">
+    <g clip-path="url(#clipCard2)">
+      <rect x="1002" y="454" width="394" height="182" rx="11" fill="#FFFFFF"/>
+      <rect x="1002" y="454" width="5" height="182" fill="#0F766E"/>
+    </g>
+    <rect x="1002" y="454" width="394" height="182" rx="11" fill="none" stroke="#E2E8F0" stroke-width="1.4"/>
+    <text x="1024" y="482" class="sans" font-size="15" font-weight="700" fill="#134E4A">Workers <tspan class="mono" font-size="13" font-weight="600" fill="#0F766E">(worker)</tspan></text>
+    <line x1="1024" y1="494" x2="1376" y2="494" stroke="#F1F5F9" stroke-width="1.2"/>
+
+    <circle cx="1030" cy="514" r="2.8" fill="#0F766E"/>
+    <text x="1042" y="518" class="sans" font-size="13" fill="#334155">Pick up 1 task at a time (3 s time limit)</text>
+
+    <circle cx="1030" cy="540" r="2.8" fill="#0F766E"/>
+    <text x="1042" y="544" class="sans" font-size="13" fill="#334155">Extend time limit while running (reassigned if lost)</text>
+
+    <circle cx="1030" cy="566" r="2.8" fill="#0F766E"/>
+    <text x="1042" y="570" class="sans" font-size="13" fill="#334155">Check Redis cache before loading sequence data</text>
+
+    <circle cx="1030" cy="592" r="2.8" fill="#0F766E"/>
+    <text x="1042" y="596" class="sans" font-size="13" fill="#334155">Run sequence alignment (MAFFT) &amp; comparisons</text>
+
+    <circle cx="1030" cy="618" r="2.8" fill="#0F766E"/>
+    <text x="1042" y="622" class="sans" font-size="13" fill="#334155">Send finished results back to the leader</text>
+  </g>
+
+  <!-- Card 3: Cache -->
+  <g filter="url(#cardShadow)">
+    <g clip-path="url(#clipCard3)">
+      <rect x="1002" y="666" width="394" height="152" rx="11" fill="#FFFFFF"/>
+      <rect x="1002" y="666" width="5" height="152" fill="#C2410C"/>
+    </g>
+    <rect x="1002" y="666" width="394" height="152" rx="11" fill="none" stroke="#E2E8F0" stroke-width="1.4"/>
+    <text x="1024" y="694" class="sans" font-size="15" font-weight="700" fill="#7C2D12">Cache <tspan class="mono" font-size="13" font-weight="600" fill="#C2410C">(Redis)</tspan></text>
+    <line x1="1024" y1="706" x2="1376" y2="706" stroke="#F1F5F9" stroke-width="1.2"/>
+
+    <circle cx="1030" cy="726" r="2.8" fill="#C2410C"/>
+    <text x="1042" y="730" class="sans" font-size="13" fill="#334155">3 independent Redis instances (not a cluster)</text>
+
+    <circle cx="1030" cy="752" r="2.8" fill="#C2410C"/>
+    <text x="1042" y="756" class="sans" font-size="13" fill="#334155">Workers pick the shard by hashing each key</text>
+
+    <circle cx="1030" cy="778" r="2.8" fill="#C2410C"/>
+    <text x="1042" y="782" class="sans" font-size="13" fill="#334155">256 MB memory limit each (drops least-used)</text>
+
+    <circle cx="1030" cy="804" r="2.8" fill="#C2410C"/>
+    <text x="1042" y="808" class="sans" font-size="13" fill="#334155">Speed-up only — losing a cache loses no results</text>
+  </g>
+</svg>
